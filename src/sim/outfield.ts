@@ -39,6 +39,7 @@ function updateOffsideLine(m: MatchState, team: TeamState): void {
   const first = (1 - team.side) * 11;
   let last = 0;
   for (let i = first + 1; i < first + 11; i++) {
+    if (m.players[i].sentOff) continue;
     const u = (m.players[i].x - team.ownGoalX) * team.dir;
     if (u > last) last = u;
   }
@@ -54,7 +55,7 @@ function pickSupport(m: MatchState, team: TeamState): void {
   let bestA = 1e9;
   let bestB = 1e9;
   for (let i = team.first + 1; i < team.first + 11; i++) {
-    if (i === holder) continue;
+    if (i === holder || m.players[i].sentOff) continue;
     const p = m.players[i];
     const dx = p.x - h.x;
     const dy = p.y - h.y;
@@ -208,10 +209,13 @@ function thinkCarrier(m: MatchState, p: Footballer, team: TeamState): void {
 
   // Удар.
   const dist = Math.sqrt(dx * dx + offY * offY);
-  const range = 215 + 95 * p.n.pow;
+  let range = 215 + 95 * p.n.pow;
+  if (p.has('power_shot') || p.has('curve_shot')) range += 45;
   if (dist < range && offY < 50 + dx * 0.9) {
     const q = 1 - dist / range;
     let want = q * (0.25 + 0.5 * p.n.sho);
+    // Мастера дальнего удара пробуют и издали, если есть место.
+    if (dist > 185 && press > 30) want += p.has('power_shot') || p.has('curve_shot') ? 0.14 : 0.04 * p.n.pow;
     if (laneRisk(m, p.team, p.x, p.y, gx, PITCH_CY, 450, true) > 0.6) want *= 0.3;
     if (m.rng.chance(want)) {
       aiShot(m, p);
@@ -330,6 +334,7 @@ function findRunner(m: MatchState, p: Footballer, team: TeamState): number {
   for (let i = team.first + 1; i < team.first + 11; i++) {
     const r = m.players[i];
     if (i === p.index || r.runTimer <= 0.2 || r.grounded) continue;
+    if (m.rules.offsides && m.isOffside(r) && !m.rng.chance(0.25 * (1.3 - p.n.awr))) continue;
     const dx = (r.x - p.x) * team.dir;
     const dy = r.y - p.y;
     const d = Math.sqrt(dx * dx + dy * dy);
@@ -446,7 +451,7 @@ function thinkDefend(m: MatchState, p: Footballer, team: TeamState, theyHaveBall
   let best = -1;
   let bestD = zone;
   for (let i = first + 1; i < first + 11; i++) {
-    if (i === m.owner) continue;
+    if (i === m.owner || m.players[i].sentOff) continue;
     const o = m.players[i];
     const dx = o.x - ax;
     const dy = o.y - ay;
@@ -518,7 +523,9 @@ function pressCarrier(m: MatchState, p: Footballer, team: TeamState, dt: number)
   const by = m.ball.y - p.y;
   const d = Math.sqrt(bx * bx + by * by);
   p.shoulder = d < 20;
-  const eagerness = (0.5 + p.n.agg) * team.skill;
+  // С жёлтой карточкой играют осторожнее.
+  const careful = m.squadYellow[p.squadIndex] > 0 ? 0.55 : 1;
+  const eagerness = (0.5 + p.n.agg) * team.skill * careful;
   if (d < PRESS_TACKLE_DIST) {
     if (m.rng.chance(3.2 * eagerness * dt)) standTackle(m, p);
   } else if (d < 36 && c.speed > 105 && !near && m.rng.chance(0.35 * eagerness * p.n.agg * dt)) {
@@ -526,7 +533,7 @@ function pressCarrier(m: MatchState, p: Footballer, team: TeamState, dt: number)
   }
 }
 
-function setTask(p: Footballer, task: Footballer['task'], x: number, y: number): void {
+export function setTask(p: Footballer, task: Footballer['task'], x: number, y: number): void {
   p.task = task;
   p.targetX = x;
   p.targetY = y;

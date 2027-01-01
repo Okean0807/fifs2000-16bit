@@ -1,4 +1,4 @@
-import type { PlayerData, PlayerStats, Position } from '../types/contracts';
+import type { PlayerData, PlayerStats, PlayerTrait, Position } from '../types/contracts';
 import { BOARD_DIST, PITCH_H, PITCH_W } from '../core/constants';
 
 /**
@@ -16,14 +16,27 @@ export type Action =
   | 'stumble' // потеря равновесия стоя
   | 'down' //    сбит с ног
   | 'dive' //    бросок вратаря
-  | 'hold'; //   вратарь держит мяч в руках
+  | 'hold' //    вратарь держит мяч в руках
+  | 'throw' //   вбрасывание
+  | 'off'; //    удалён: уходит с поля и больше не участвует
 
 /** Состояние конечного автомата ИИ. */
 export type Task =
   | 'anchor' | 'support' | 'runForward' | 'overlap' | 'cover'
-  | 'press' | 'contain' | 'mark' | 'chase' | 'receive' | 'carry' | 'keeper';
+  | 'setPiece' | 'press' | 'contain' | 'mark' | 'chase' | 'receive' | 'carry' | 'keeper';
 
 const BOARD_GAP = 5;
+/** За этой чертой удалённый считается ушедшим. */
+const LEFT_PITCH = BOARD_DIST - BOARD_GAP - 1;
+
+/** Общие для всех условия: стиль игры и правила. */
+export interface BodyEnv {
+  speed: number;
+  accel: number;
+  drain: number;
+  fatigueRate: number;
+  fatigue: boolean;
+}
 
 const SPEED_BASE = 90;
 const SPEED_STAT = 40;
@@ -46,7 +59,18 @@ const SKILL_COOLDOWN = 0.8;
 const SKILL_COST = 0.07;
 const SKILL_SPEED = 265;
 
+/** Потери к концу матча при полной усталости. */
+const FATIGUE_SPEED = 0.16;
+const FATIGUE_ACCEL = 0.28;
+const FATIGUE_STAMINA = 0.4;
+/** Усталость за игровую минуту: база и добавка за интенсивность. */
+const FATIGUE_BASE = 0.002;
+const FATIGUE_EFFORT = 0.009;
+const INJURED_SPEED = 0.78;
+const WALK_OFF_SPEED = 130;
+
 const KICK_TIME = 0.22;
+const THROW_TIME = 0.3;
 const TACKLE_TIME = 0.2;
 const TACKLE_SPEED = 175;
 const TACKLE_COOLDOWN = 0.45;
@@ -81,8 +105,16 @@ export class Footballer {
   /** Подкат уже задел мяч или игрока — второй раз не срабатывает. */
   slideSpent = false;
 
-  /** 0..1 */
+  /** Запас на рывки, 0..1. */
   stamina = 1;
+  /** Накопленная за матч усталость, 0..1. */
+  fatigue = 0;
+  /** Остался на поле с травмой: замен нет. */
+  injured = false;
+  /** Ушёл за бровку после удаления. */
+  hidden = false;
+  /** Ускоренный шаг при расстановке на стандарт. */
+  hustle = 1;
   sprinting = false;
   private exhausted = false;
   private skillCooldown = 0;
@@ -114,24 +146,52 @@ export class Footballer {
   /** Характеристики, приведённые к 0..1. */
   readonly n: PlayerStats;
   /** Скорость бега без спринта и со спринтом, u/с. */
-  readonly runSpeed: number;
-  readonly sprintSpeed: number;
+  runSpeed = 0;
+  sprintSpeed = 0;
 
   constructor(
-    readonly data: PlayerData,
+    public data: PlayerData,
+    /** Номер в общем списке заявленных `MatchState.squad`. */
+    public squadIndex: number,
     readonly index: number,
     /** 0 — хозяева, 1 — гости. */
     readonly team: 0 | 1,
-    private readonly fatigue: boolean,
   ) {
     const n: PlayerStats = { ...data.stats };
-    for (const key of Object.keys(n) as (keyof PlayerStats)[]) n[key] /= 99;
     this.n = n;
+    this.assign(data, squadIndex);
+  }
+
+  /** Вышел другой футболист (замена): тело то же, характеристики и силы — новые. */
+  assign(data: PlayerData, squadIndex: number): void {
+    this.data = data;
+    this.squadIndex = squadIndex;
+    const s = data.stats;
+    const n = this.n;
+    for (const key in n) n[key as keyof PlayerStats] = s[key as keyof PlayerStats] / 99;
     this.runSpeed = SPEED_BASE + SPEED_STAT * n.spd;
     this.sprintSpeed = this.runSpeed * SPRINT_MULT;
+    this.stamina = 1;
+    this.fatigue = 0;
+    this.injured = false;
+  }
+
+  sendOff(): void {
+    this.action = 'off';
+    this.actionTimer = 0;
+    this.moveX = this.moveY = 0;
+  }
+
+  get sentOff(): boolean {
+    return this.action === 'off';
+  }
+
+  has(trait: PlayerTrait): boolean {
+    return this.data.traits.includes(trait);
   }
 
   place(x: number, y: number, faceX: number): void {
+    if (this.action === 'off') return;
     this.x = this.prevX = x;
     this.y = this.prevY = y;
     this.z = 0;
@@ -158,17 +218,23 @@ export class Footballer {
     return this.action === 'run';
   }
 
+  /** Лежит или удалён: в эпизоде не участвует. */
   get grounded(): boolean {
-    return this.action === 'slide' || this.action === 'recover' || this.action === 'down';
+    return this.action === 'off' || this.action === 'slide' || this.action === 'recover' || this.action === 'down';
   }
 
   private begin(action: Action, time: number): void {
+    if (this.action === 'off') return;
     this.action = action;
     this.actionTimer = this.actionTime = time;
   }
 
   startKick(): void {
     this.begin('kick', KICK_TIME);
+  }
+
+  startThrow(): void {
+    this.begin('throw', THROW_TIME);
   }
 
   startHold(): void {
@@ -227,7 +293,8 @@ export class Footballer {
     this.faceY = dirY / len;
   }
 
-  update(dt: number, hasBall: boolean, charging: boolean): void {
+  /** `gameMinutes` — сколько игровых минут прошло за шаг: усталость не зависит от длины тайма. */
+  update(dt: number, gameMinutes: number, hasBall: boolean, charging: boolean, env: BodyEnv): void {
     this.prevX = this.x;
     this.prevY = this.y;
     if (this.skillCooldown > 0) this.skillCooldown -= dt;
@@ -242,7 +309,8 @@ export class Footballer {
 
     let targetVx = 0;
     let targetVy = 0;
-    let accel = ACCEL_BASE + ACCEL_STAT * this.n.acc;
+    const tired = env.fatigue ? this.fatigue : 0;
+    let accel = (ACCEL_BASE + ACCEL_STAT * this.n.acc) * env.accel * (1 - FATIGUE_ACCEL * tired);
     switch (this.action) {
       case 'run':
         if (moving) {
@@ -252,7 +320,8 @@ export class Footballer {
           // Техничные почти не теряют скорость с мячом.
           if (hasBall) max *= 0.84 + 0.11 * this.n.dri;
           if (charging) max *= CHARGE_SLOWDOWN;
-          max *= this.contactSlow;
+          max *= this.contactSlow * env.speed * this.hustle * (1 - FATIGUE_SPEED * tired);
+          if (this.injured) max *= INJURED_SPEED;
           targetVx = this.moveX * max;
           targetVy = this.moveY * max;
         }
@@ -281,10 +350,15 @@ export class Footballer {
         this.z = DIVE_JUMP * 4 * t * (1 - t);
         break;
       }
+      case 'off':
+        targetVy = this.y < PITCH_H / 2 ? -WALK_OFF_SPEED : WALK_OFF_SPEED;
+        this.turnTo(0, targetVy);
+        break;
       default:
-        break; // kick, recover, stumble, down, hold — торможение до нуля
+        break; // kick, throw, recover, stumble, down, hold — торможение до нуля
     }
     this.contactSlow = 1;
+    this.hustle = 1;
 
     const dvx = targetVx - this.vx;
     const dvy = targetVy - this.vy;
@@ -294,11 +368,18 @@ export class Footballer {
     this.vy += dvy * k;
 
     if (this.sprinting) {
-      if (this.fatigue) this.stamina -= (SPRINT_DRAIN - SPRINT_DRAIN_STAT * this.n.sta) * dt;
+      if (env.fatigue) this.stamina -= (SPRINT_DRAIN - SPRINT_DRAIN_STAT * this.n.sta) * env.drain * dt;
       if (this.stamina < 0) this.stamina = 0;
     } else {
-      this.stamina = Math.min(1, this.stamina + STAMINA_REGEN * (0.6 + 0.6 * this.n.sta) * dt);
+      this.stamina += STAMINA_REGEN * (0.6 + 0.6 * this.n.sta) * dt;
     }
+    if (env.fatigue) {
+      const effort = this.speed / this.sprintSpeed;
+      this.fatigue += (FATIGUE_BASE + FATIGUE_EFFORT * effort) * (1.35 - 0.85 * this.n.sta) * env.fatigueRate * gameMinutes;
+      if (this.fatigue > 1) this.fatigue = 1;
+    }
+    const cap = 1 - FATIGUE_STAMINA * tired;
+    if (this.stamina > cap) this.stamina = cap;
 
     this.x += this.vx * dt;
     this.y += this.vy * dt;
@@ -313,6 +394,10 @@ export class Footballer {
   }
 
   private advanceAction(dt: number): void {
+    if (this.action === 'off') {
+      if (this.y <= -LEFT_PITCH || this.y >= PITCH_H + LEFT_PITCH) this.hidden = true;
+      return;
+    }
     if (this.action === 'run' || this.action === 'hold') return;
     this.actionTimer -= dt;
     if (this.actionTimer > 0) return;

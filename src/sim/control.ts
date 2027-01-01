@@ -15,6 +15,7 @@ const THROUGH_COS = 0.55;
 
 export function controlHuman(m: MatchState, input: InputManager): void {
   if (m.humanTeam < 0) return;
+  if (m.controlled >= 0 && m.players[m.controlled].sentOff) m.controlled = -1;
   if (m.owner >= 0 && m.players[m.owner].team === m.humanTeam) m.controlled = m.owner;
   if (m.controlled < 0) m.controlled = bestDefender(m, -1);
   const p = m.players[m.controlled];
@@ -147,7 +148,7 @@ export function bestDefender(m: MatchState, except: number): number {
   let best = -1;
   let bestScore = 1e9;
   for (let i = team.first + 1; i < team.first + 11; i++) {
-    if (i === except) continue;
+    if (i === except || m.players[i].sentOff) continue;
     const p = m.players[i];
     let score: number;
     if (m.owner >= 0) {

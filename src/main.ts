@@ -6,6 +6,7 @@ import { Camera } from './render/camera';
 import { MatchRenderer } from './render/matchRenderer';
 import { MatchSim } from './sim/match';
 import { Hud } from './ui/hud';
+import { PauseMenu } from './ui/menu';
 
 /** Композиционный корень: только здесь sim, render и ui знают друг о друге. */
 
@@ -39,39 +40,70 @@ input.attach(window);
 input.attachTouch(document.getElementById('touch') as HTMLElement);
 
 const camera = new Camera();
-const sim = new MatchSim(createExhibition(Date.now() & 0x7fffffff));
-const match = sim.state;
-const renderer = new MatchRenderer(match);
-camera.mode = match.request.camera;
+let sim = new MatchSim(createExhibition(Date.now() & 0x7fffffff));
+// Команды в выставочном матче не меняются, поэтому рендерер переживает новый матч.
+const renderer = new MatchRenderer(sim.state);
+camera.mode = sim.state.request.camera;
 const hud = new Hud(!hasTouch);
-camera.snapTo(match.ball.x, match.ball.y);
+const menu = new PauseMenu();
+camera.snapTo(sim.state.ball.x, sim.state.ball.y);
 
 let paused = false;
-/** Знак горизонтали крестовины на прошлом шаге: одно нажатие — одно переключение. */
-let lastMenuDir = 0;
+/** На стандарте камера заглядывает вперёд по прицелу, u: на угловом — до штрафной. */
+const AIM_LOOK = 60;
+const AIM_LOOK_CORNER = 130;
+
+/** Новый матч с настройками и схемой, выбранными в меню. */
+function newMatch(): void {
+  const old = sim.state;
+  const request = createExhibition(Date.now() & 0x7fffffff);
+  request.rules = { ...old.rules };
+  request.style = old.style;
+  request.difficulty = old.difficulty;
+  sim = new MatchSim(request);
+  if (old.humanTeam !== -1) sim.state.setFormation(old.humanTeam, old.teams[old.humanTeam].formation);
+  paused = false;
+  camera.snapTo(sim.state.ball.x, sim.state.ball.y);
+}
 
 function update(dt: number): void {
   input.poll(camera);
-  if (input.start.justPressed) paused = !paused;
   if (input.toggleCamera.justPressed) camera.toggle();
+  const m = sim.state;
+  if (m.phase === 'fullTime' && !paused) {
+    if (input.start.justPressed) newMatch();
+    return;
+  }
+  if (input.start.justPressed) {
+    paused = !paused;
+    menu.open();
+  }
   if (paused) {
-    const dir = input.screenDirX > 0.5 ? 1 : input.screenDirX < -0.5 ? -1 : 0;
-    if (dir !== 0 && dir !== lastMenuDir) sim.cycleFormation(dir);
-    lastMenuDir = dir;
+    const action = menu.update(input, sim);
+    if (action === 'resume') paused = false;
+    else if (action === 'newMatch') newMatch();
     return;
   }
   sim.update(dt, input);
-  camera.follow(match.ball.x, match.ball.y, match.ball.vx, match.ball.vy);
+  const b = m.ball;
+  const look = m.phase !== 'setPiece' ? 0 : m.setKind === 'corner' ? AIM_LOOK_CORNER : AIM_LOOK;
+  camera.follow(b.x + m.aimX * look, b.y + m.aimY * look, b.vx, b.vy);
 }
 
 function render(alpha: number): void {
+  const m = sim.state;
   // На паузе состояние стоит: интерполяция дала бы дрожание между двумя шагами.
-  renderer.render(ctx, camera, match, paused ? 1 : alpha);
-  hud.render(ctx, match, camera, loop.fps, paused);
+  const frozen = paused || m.phase === 'fullTime';
+  renderer.render(ctx, camera, m, frozen ? 1 : alpha);
+  hud.render(ctx, m, camera, loop.fps, paused);
+  if (paused) menu.render(ctx, sim);
 }
 
 const loop = new GameLoop(update, render);
 loop.start();
 
 // Доступ из консоли и автотестов, в production-сборку не попадает.
-if (import.meta.env.DEV) Object.assign(window, { game: { sim, match, camera, input, loop } });
+if (import.meta.env.DEV) {
+  const game = { camera, input, loop, get sim() { return sim; }, get match() { return sim.state; } };
+  Object.assign(window, { game });
+}

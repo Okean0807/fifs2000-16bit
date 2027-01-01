@@ -9,7 +9,7 @@ import {
   LAYER_BEHIND_GOAL, LAYER_FRONT, LAYER_IN_GOAL, PitchRenderer, goalLayer,
 } from './pitchRenderer';
 import {
-  FRAME_KICK, FRAME_LYING, FRAME_SLIDE, SPRITE_ANCHOR_X, SPRITE_ANCHOR_Y, SPRITE_H, SPRITE_W,
+  FRAME_KICK, FRAME_LYING, FRAME_SLIDE, FRAME_THROW, SPRITE_ANCHOR_X, SPRITE_ANCHOR_Y, SPRITE_H, SPRITE_W,
   buildPlayerSheet, directionRow,
 } from './playerSprites';
 import { SpriteQueue } from './spriteQueue';
@@ -105,7 +105,9 @@ function pickAwayKit(home: TeamData, away: TeamData): KitColors {
 
 export class MatchRenderer {
   private readonly pitch = new PitchRenderer();
-  private readonly sheets: HTMLCanvasElement[];
+  /** Листы по индексу заявки: в полевой и во вратарской форме. */
+  private readonly fieldSheets: HTMLCanvasElement[];
+  private readonly keeperSheets: HTMLCanvasElement[];
   private readonly ballSheet = buildBallSheet();
   private readonly playerShadow = buildShadow(14, 6);
   private readonly ballShadow = buildShadow(8, 4);
@@ -119,15 +121,17 @@ export class MatchRenderer {
     const { home, away } = m.request;
     const awayKit = pickAwayKit(home, away);
     const cache = new Map<string, HTMLCanvasElement>();
-    this.sheets = m.players.map((p) => {
-      const team = p.team === 0 ? home : away;
-      const kit = p.index % 11 === 0 ? team.kitKeeper : p.team === 0 ? home.kitHome : awayKit;
-      const { skinColor: skin, hairColor: hair } = p.data;
-      const key = `${p.team}|${p.index % 11 === 0}|${skin}|${hair}`;
+    const sheetOf = (index: number, keeper: boolean): HTMLCanvasElement => {
+      const side = m.sideOfSquad(index);
+      const kit = keeper ? (side === 0 ? home : away).kitKeeper : side === 0 ? home.kitHome : awayKit;
+      const { skinColor: skin, hairColor: hair } = m.squad[index];
+      const key = `${side}|${keeper}|${skin}|${hair}`;
       let sheet = cache.get(key);
       if (!sheet) cache.set(key, (sheet = buildPlayerSheet({ kit, skin, hair })));
       return sheet;
-    });
+    };
+    this.fieldSheets = m.squad.map((_, i) => sheetOf(i, false));
+    this.keeperSheets = m.squad.map((_, i) => sheetOf(i, true));
   }
 
   render(ctx: CanvasRenderingContext2D, camera: Camera, m: MatchState, alpha: number): void {
@@ -145,8 +149,13 @@ export class MatchRenderer {
 
     this.queue.clear();
     const second = this.secondPresser(m);
+    const thrower = m.phase === 'setPiece' && m.setKind === 'throwIn' && m.setReady ? m.taker : -1;
+    if (m.phase === 'setPiece' && m.setReady && m.setKind !== 'penalty' && m.humanTeam === m.setSide) {
+      drawAim(ctx, camera, m, bx, by);
+    }
     for (let i = 0; i < 22; i++) {
       const p = m.players[i];
+      if (p.hidden) continue;
       const x = p.prevX + (p.x - p.prevX) * alpha;
       const y = p.prevY + (p.y - p.prevY) * alpha;
       const sx = camera.toScreenX(x, y);
@@ -158,7 +167,8 @@ export class MatchRenderer {
       ctx.drawImage(this.playerShadow, sx - 7, sy - 3);
       const row = directionRow(projectX(mode, p.faceX, p.faceY), projectY(mode, p.faceX, p.faceY, 0));
       this.queue.add(
-        this.sheets[i], frameOf(p) * SPRITE_W, row * SPRITE_H, SPRITE_W, SPRITE_H,
+        (i % 11 === 0 ? this.keeperSheets : this.fieldSheets)[p.squadIndex],
+        (i === thrower ? FRAME_THROW : frameOf(p)) * SPRITE_W, row * SPRITE_H, SPRITE_W, SPRITE_H,
         sx - SPRITE_ANCHOR_X, sy - SPRITE_ANCHOR_Y - (p.z | 0),
         depthOf(mode, x, y), goalLayer(mode, x, y, 0),
       );
@@ -177,6 +187,12 @@ export class MatchRenderer {
     this.pitch.drawGoalsFront(ctx, camera);
     this.queue.drawLayer(ctx, LAYER_FRONT);
 
+    if (m.cardIndex >= 0) {
+      const p = m.players[m.cardIndex];
+      const cx = camera.toScreenX(p.x, p.y) + 6;
+      const cy = camera.toScreenY(p.x, p.y, 0) - 40;
+      drawCard(ctx, cx, cy, m.noticeCard);
+    }
     if (second >= 0) this.drawMarker(ctx, camera, m.players[second], alpha, this.pressMarker);
     if (m.controlled >= 0) {
       const p = m.players[m.controlled];
@@ -215,6 +231,34 @@ export class MatchRenderer {
   }
 }
 
+const AIM_DOTS = 7;
+
+/** Пунктир прицела на газоне; длина растёт вместе со шкалой силы. */
+function drawAim(
+  ctx: CanvasRenderingContext2D, camera: Camera, m: MatchState, x: number, y: number,
+): void {
+  const step = 11 + 9 * m.power;
+  for (let i = 1; i <= AIM_DOTS; i++) {
+    const wx = x + m.aimX * step * i;
+    const wy = y + m.aimY * step * i;
+    const size = i === AIM_DOTS ? 5 : 3;
+    const sx = camera.toScreenX(wx, wy) - (size >> 1);
+    const sy = camera.toScreenY(wx, wy, 0) - (size >> 1);
+    ctx.fillStyle = '#14161e';
+    ctx.fillRect(sx - 1, sy - 1, size + 2, size + 2);
+    ctx.fillStyle = '#ffe14a';
+    ctx.fillRect(sx, sy, size, size);
+  }
+}
+
+/** `card`: 1 — жёлтая, 2 — красная. */
+export function drawCard(ctx: CanvasRenderingContext2D, x: number, y: number, card: number): void {
+  ctx.fillStyle = '#14161e';
+  ctx.fillRect(x, y, 8, 11);
+  ctx.fillStyle = card === 2 ? '#e83030' : '#ffd820';
+  ctx.fillRect(x + 1, y + 1, 6, 9);
+}
+
 function frameOf(p: Footballer): number {
   switch (p.action) {
     case 'kick':
@@ -222,6 +266,8 @@ function frameOf(p: Footballer): number {
       return FRAME_KICK;
     case 'slide':
       return FRAME_SLIDE;
+    case 'throw':
+      return FRAME_THROW;
     case 'dive':
     case 'down':
     case 'recover':

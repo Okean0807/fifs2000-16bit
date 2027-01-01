@@ -1,15 +1,34 @@
-import type { Difficulty, Formation, MatchRequest, PlayerData, TeamData } from '../types/contracts';
+import type {
+  Difficulty, Formation, GameplayStyle, MatchRequest, MatchRules, PlayerData, TeamData,
+} from '../types/contracts';
 import { PITCH_CX, PITCH_W } from '../core/constants';
 import { Ball } from './ball';
-import { Footballer } from './footballer';
+import { EventLog } from './eventLog';
+import { type BodyEnv, Footballer } from './footballer';
 import { FORMATIONS, type Slot } from './formations';
 import { GoalFrame } from './goal';
 import { Rng } from './rng';
+import { DIFFICULTIES, type DifficultyProfile, STYLES, type StyleProfile } from './tuning';
 
 /** Общее состояние матча. Модули `sim/` — функции, которые читают и мутируют его на месте. */
 
-export type MatchPhase = 'play' | 'goal' | 'out';
+/**
+ * play — мяч в игре; goal/out/foul — пауза после свистка; setPiece — стандарт готовится;
+ * break — перерыв; fullTime — матч окончен.
+ */
+export type MatchPhase = 'play' | 'goal' | 'out' | 'foul' | 'setPiece' | 'break' | 'fullTime';
+export type SetPieceKind = 'throwIn' | 'corner' | 'goalKick' | 'freeKick' | 'penalty';
 export type ChargeKind = 'none' | 'lob' | 'shot';
+/** Коды `EventLog.detail` для голов. */
+export const GOAL_KINDS = ['openPlay', 'header', 'freeKick', 'penalty', 'ownGoal'] as const;
+export const SHOT_OPEN = 0;
+export const SHOT_HEADER = 1;
+export const SHOT_FREE_KICK = 2;
+export const SHOT_PENALTY = 3;
+export const SHOT_OWN_GOAL = 4;
+
+export const MAX_SHOOTOUT_KICKS = 40;
+const MAX_SUBSTITUTIONS = 3;
 
 /** До этой высоты мяч берётся ногами. */
 export const CONTROL_HEIGHT = 14;
@@ -18,16 +37,16 @@ const GRAVITY = 300;
 const ROLL_K = 0.45;
 const ROLL_V = 48 / ROLL_K;
 
-const SKILL_BY_DIFFICULTY: Readonly<Record<Difficulty, number>> = {
-  amateur: 0.5, semiPro: 0.68, professional: 0.84, worldClass: 1,
-};
 
 export class TeamState {
   slots: readonly Slot[];
   readonly anchorX = new Float32Array(11);
   readonly anchorY = new Float32Array(11);
-  /** Мастерство ИИ 0..1: частота решений и агрессия. Для партнёров человека тоже действует. */
+  /** Мастерство ИИ 0..1: частота решений и агрессия. Партнёры человека всегда `pro`. */
   skill = 1;
+  level: DifficultyProfile = DIFFICULTIES.pro;
+  readonly env: BodyEnv = { speed: 1, accel: 1, drain: 1, fatigueRate: 1, fatigue: true };
+  substitutions = 0;
 
   /** Роли фазы, индексы футболистов или −1. */
   chaser = -1;
@@ -42,7 +61,7 @@ export class TeamState {
     readonly data: TeamData,
     readonly side: 0 | 1,
     /** Направление атаки по x. */
-    readonly dir: 1 | -1,
+    public dir: 1 | -1,
     public formation: Formation,
   ) {
     this.slots = FORMATIONS[formation];
@@ -86,6 +105,94 @@ export class MatchState {
   /** Мяч нельзя отбирать: только что введён в игру. */
   protectTimer = 0;
 
+  // ── Правила и стиль: меняются на паузе, применяются через `applySettings()` ──
+  readonly rules: MatchRules;
+  style: GameplayStyle;
+  difficulty: Difficulty;
+  tune: StyleProfile;
+
+  // ── Судейство ──
+  /** Бит i — игрок i был вне игры в момент последнего паса своей команды. */
+  offsideMask = 0;
+  /** Ближайшее касание не создаёт офсайда: аут, угловой, удар от ворот. */
+  offsideExempt = false;
+  /** Исполнитель стандарта не может коснуться мяча вторым подряд. */
+  noRetouch = -1;
+  noRetouchTimer = 0;
+  /** Отдавший последний пас — кандидат в ассистенты. */
+  passer = -1;
+  assist = -1;
+  /** Автор последнего удара: гол после рикошета засчитывается ему. */
+  shooter = -1;
+  shotTimer = 0;
+  shotKind = SHOT_OPEN;
+  /** 0..1 — насколько удар неудобен вратарю (дальность, сила, закрутка). */
+  shotSting = 0;
+  readonly log = new EventLog();
+
+  // ── Стандарт ──
+  setKind: SetPieceKind = 'throwIn';
+  setSide: 0 | 1 = 0;
+  setX = 0;
+  setY = 0;
+  setTimer = 0;
+  setReady = false;
+  taker = -1;
+  aimX = 1;
+  aimY = 0;
+  /** Задержка ИИ перед ударом. */
+  aiDelay = 0;
+  /** Пока > 0, в воздухе пенальти: исход решает `keeperContact` по угаданному углу. */
+  penaltyTimer = 0;
+  penaltyHigh = false;
+  penaltyGuessHigh = false;
+  penaltyPower = 0;
+
+  // ── Часы ──
+  /** 1–2 таймы, 3–4 дополнительное время, 5 серия пенальти. */
+  period = 1;
+  /** Игровые минуты от начала матча. */
+  minute = 0;
+  /** Игровые минуты простоя в текущем периоде. */
+  stoppage = 0;
+  /** Добавленные минуты; −1 — табло ещё не показали. */
+  added = -1;
+
+  // ── Серия пенальти ──
+  shootout = false;
+  /** Результаты по порядку ударов: 0 — не бит, 1 — гол, 2 — промах. Чётные — первая команда. */
+  readonly shootoutKicks = new Uint8Array(MAX_SHOOTOUT_KICKS);
+  shootoutCount = 0;
+  shootoutFirst: 0 | 1 = 0;
+  homePens = 0;
+  awayPens = 0;
+  decidedBy: 'regular' | 'extraTime' | 'goldenGoal' | 'penalties' = 'regular';
+
+  // ── Сообщение для HUD ──
+  notice = '';
+  /** Индекс в `squad` или −1: игрок может уже уйти с поля. */
+  noticePlayer = -1;
+  /** 0 — нет, 1 — жёлтая, 2 — красная. */
+  noticeCard = 0;
+  /** Индекс нарушителя на поле — над ним рисуется карточка. */
+  cardIndex = -1;
+
+  /** Вынужденная замена для HUD: кто вышел (−1 — замен не осталось) и вместо кого. */
+  subOut = -1;
+  subIn = -1;
+  subTimer = 0;
+
+  // ── Заявка ──
+  /** Все заявленные: старт и запас хозяев, затем гостей. */
+  readonly squad: PlayerData[] = [];
+  readonly squadYellow: Uint8Array;
+  /** 0 — запасной, 1 — на поле, 2 — заменён, 3 — удалён. */
+  readonly squadStatus: Uint8Array;
+  readonly squadFatigue: Float32Array;
+  private readonly awayBenchStart: number;
+  private readonly homeBenchStart: number;
+  private readonly awayStart: number;
+
   /** 0/1 — команда человека, −1 — матч ИИ. */
   readonly humanTeam: 0 | 1 | -1;
   controlled = -1;
@@ -128,23 +235,159 @@ export class MatchState {
       new TeamState(away, 1, -1, away.formation),
     ];
     this.humanTeam = request.humanSide === 'home' ? 0 : request.humanSide === 'away' ? 1 : -1;
-    const skill = SKILL_BY_DIFFICULTY[request.difficulty];
-    this.teams[0].skill = this.humanTeam === 0 ? SKILL_BY_DIFFICULTY.professional : skill;
-    this.teams[1].skill = this.humanTeam === 1 ? SKILL_BY_DIFFICULTY.professional : skill;
+    this.rules = { ...request.rules };
+    this.style = request.style;
+    this.difficulty = request.difficulty;
+    this.tune = STYLES[request.style];
 
     for (const id of request.homeLineup) this.addPlayer(home, id, 0);
+    this.homeBenchStart = this.squad.length;
+    for (const id of request.homeBench) this.squad.push(findPlayer(home, id));
+    this.awayStart = this.squad.length;
     for (const id of request.awayLineup) this.addPlayer(away, id, 1);
+    this.awayBenchStart = this.squad.length;
+    for (const id of request.awayBench) this.squad.push(findPlayer(away, id));
+    this.squadYellow = new Uint8Array(this.squad.length);
+    this.squadStatus = new Uint8Array(this.squad.length);
+    this.squadFatigue = new Float32Array(this.squad.length);
+    for (const p of this.players) this.squadStatus[p.squadIndex] = 1;
+    this.applySettings();
     if (this.players.length !== 22) throw new Error('В стартовом составе должно быть по 11 игроков');
     this.setFormation(0, home.formation);
     this.setFormation(1, away.formation);
   }
 
   private addPlayer(team: TeamData, id: string, side: 0 | 1): void {
-    this.players.push(
-      new Footballer(findPlayer(team, id), this.players.length, side, this.request.rules.fatigue),
-    );
+    const data = findPlayer(team, id);
+    this.players.push(new Footballer(data, this.squad.length, this.players.length, side));
+    this.squad.push(data);
   }
 
+  /** Вызывать после любого изменения `style`, `difficulty` или `rules`. */
+  applySettings(): void {
+    this.tune = STYLES[this.style];
+    for (let i = 0; i < 2; i++) {
+      const team = this.teams[i];
+      team.level = this.humanTeam === i ? DIFFICULTIES.pro : DIFFICULTIES[this.difficulty];
+      team.skill = team.level.skill;
+      const env = team.env;
+      env.speed = this.tune.speed * team.level.speed;
+      env.accel = this.tune.accel;
+      env.drain = this.tune.drain;
+      env.fatigueRate = this.tune.fatigueRate;
+      env.fatigue = this.rules.fatigue;
+    }
+  }
+
+  sideOfSquad(squadIndex: number): 0 | 1 {
+    return squadIndex < this.awayStart ? 0 : 1;
+  }
+
+  /** Запасной на позицию `data` или −1. Вратаря меняет только вратарь. */
+  findSubstitute(side: 0 | 1, data: PlayerData): number {
+    if (this.teams[side].substitutions >= MAX_SUBSTITUTIONS) return -1;
+    const from = side === 0 ? this.homeBenchStart : this.awayBenchStart;
+    const to = side === 0 ? this.awayStart : this.squad.length;
+    let fallback = -1;
+    for (let i = from; i < to; i++) {
+      if (this.squadStatus[i] !== 0) continue;
+      const keeper = this.squad[i].position === 'GK';
+      if (keeper !== (data.position === 'GK')) continue;
+      if (this.squad[i].position === data.position) return i;
+      fallback = i;
+    }
+    return fallback;
+  }
+
+  /** Выпускает заявленного `next` на место `p`; `status` — судьба ушедшего (2 или 3). */
+  replacePlayer(p: Footballer, next: number, status: number): void {
+    this.squadFatigue[p.squadIndex] = p.fatigue;
+    this.squadStatus[p.squadIndex] = status;
+    this.squadStatus[next] = 1;
+    p.assign(this.squad[next], next);
+  }
+
+  activeCount(side: 0 | 1): number {
+    let n = 0;
+    for (let i = side * 11; i < side * 11 + 11; i++) if (!this.players[i].sentOff) n++;
+    return n;
+  }
+
+  /** Свисток: пауза с сообщением, затем стандарт. */
+  award(
+    kind: SetPieceKind, side: 0 | 1, x: number, y: number,
+    phase: 'out' | 'foul', pause: number, notice: string,
+  ): void {
+    this.stopPlay(phase, pause, notice);
+    this.setKind = kind;
+    this.setSide = side;
+    this.setX = x;
+    this.setY = y;
+    this.taker = -1;
+    this.setReady = false;
+  }
+
+  stopPlay(phase: MatchPhase, pause: number, notice: string): void {
+    this.phase = phase;
+    this.phaseTimer = pause;
+    this.owner = this.receiver = -1;
+    this.charge = 'none';
+    this.power = 0;
+    this.ball.aftertouch = 0;
+    this.offsideMask = 0;
+    this.notice = notice;
+    this.noticePlayer = -1;
+    this.noticeCard = 0;
+    this.cardIndex = -1;
+  }
+
+  /** Мяч снова в игре. */
+  resumePlay(): void {
+    this.phase = 'play';
+    this.phaseTimer = 0;
+    this.notice = '';
+    this.noticePlayer = -1;
+    this.noticeCard = 0;
+    this.cardIndex = -1;
+    this.leftGoal.reset();
+    this.rightGoal.reset();
+  }
+
+  /** Дальше от своих ворот, чем предпоследний соперник, мяч и середина поля. */
+  isOffside(p: Footballer): boolean {
+    const team = this.teams[p.team];
+    const u = (p.x - team.ownGoalX) * team.dir;
+    if (u <= PITCH_CX || u <= (this.ball.x - team.ownGoalX) * team.dir) return false;
+    const first = (1 - p.team) * 11;
+    let last = -1e9;
+    let second = -1e9;
+    for (let i = first; i < first + 11; i++) {
+      const o = this.players[i];
+      if (o.sentOff) continue;
+      const d = (o.x - team.ownGoalX) * team.dir;
+      if (d > last) {
+        second = last;
+        last = d;
+      } else if (d > second) {
+        second = d;
+      }
+    }
+    // Запас в корпус: «на одной линии» — не офсайд.
+    return u > second + 4;
+  }
+
+  /** Снимок положений вне игры в момент касания мяча игроком `from`. */
+  private snapshotOffside(from: Footballer): void {
+    this.offsideMask = 0;
+    if (this.offsideExempt || !this.rules.offsides || this.shootout) {
+      this.offsideExempt = false;
+      return;
+    }
+    for (let i = from.team * 11; i < from.team * 11 + 11; i++) {
+      const p = this.players[i];
+      if (i !== from.index && !p.sentOff && this.isOffside(p)) this.offsideMask |= 1 << i;
+    }
+  }
   setFormation(side: 0 | 1, formation: Formation): void {
     const team = this.teams[side];
     team.formation = formation;
@@ -246,11 +489,14 @@ export class MatchState {
   release(
     from: Footballer, vx: number, vy: number, vz: number, aftertouch: number, receiver: number,
   ): void {
-    this.ball.kick(vx, vy, vz, aftertouch, 0.5 + 0.5 * from.n.cur);
+    this.snapshotOffside(from);
+    this.ball.kick(vx, vy, vz, aftertouch, (0.5 + 0.5 * from.n.cur) * this.tune.aftertouch);
     from.startKick();
     from.touchCooldown = 0.35;
     this.owner = -1;
     this.lastTouch = from.index;
+    this.passer = from.index;
+    this.shotSting = 0;
     this.receiver = receiver;
     this.receiveTimer = 3.5;
     this.leadRun = false;
@@ -260,6 +506,13 @@ export class MatchState {
   }
 
   gain(p: Footballer): void {
+    // Ассист — только если мяч дошёл от партнёра без касаний соперника.
+    const last = this.players[this.lastTouch];
+    if (last.team !== p.team) this.assist = this.passer = -1;
+    else if (this.passer >= 0 && this.passer !== p.index) this.assist = this.passer;
+    this.offsideMask = 0;
+    this.noRetouch = -1;
+    this.shotTimer = 0;
     this.owner = p.index;
     this.lastTouch = p.index;
     this.receiver = -1;
@@ -273,6 +526,8 @@ export class MatchState {
 
   /** Мяч выбит у владельца и свободен. */
   spill(vx: number, vy: number, vz: number, toucher: Footballer): void {
+    if (this.offsideMask !== 0 && this.players[this.lastTouch].team === toucher.team) this.snapshotOffside(toucher);
+    this.noRetouch = -1;
     this.ball.kick(vx, vy, vz, 0, 1);
     this.owner = -1;
     this.receiver = -1;

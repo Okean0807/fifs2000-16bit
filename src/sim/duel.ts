@@ -1,7 +1,9 @@
 import { PITCH_CY } from '../core/constants';
 import type { Footballer } from './footballer';
+import { inOwnBox } from './keeper';
 import { CONTROL_HEIGHT, type MatchState } from './matchState';
 import { clearBall, headerShot } from './kicking';
+import { flagOffside, judgeContact } from './rules';
 
 /** Борьба: столкновения корпусом, отбор, подкат, приём и перехват мяча, игра головой. */
 
@@ -11,6 +13,8 @@ const SLIDE_REACH = 12;
 const HEADER_MAX_Z = 31;
 const HEADER_RADIUS = 11;
 const CHEST_SPACE = 20;
+/** До этой высоты корпус (и стенка) перекрывает сильный удар. */
+const BLOCK_HEIGHT = 20;
 /** Быстрее этого мяч не принять чужому — только заблокировать. */
 const BLOCK_SPEED = 330;
 
@@ -74,6 +78,11 @@ export function standTackle(m: MatchState, p: Footballer): boolean {
   if (o.action === 'skill') chance -= 0.3;
   if (!m.rng.chance(Math.max(0.06, chance))) {
     p.stumble(0.3);
+    // Опоздал: по ногам чаще попадают сзади. В своей штрафной играют осторожнее.
+    const clumsy = (behind ? 0.3 : 0.1) * (inOwnBox(m.teams[p.team], o.x, o.y) ? 0.5 : 1);
+    if (m.rng.chance(clumsy) && judgeContact(m, p, o, 0.25 + 0.25 * m.rng.next() + (behind ? 0.15 : 0))) {
+      o.knockDown(0.7);
+    }
     return true;
   }
   o.stumble(0.35);
@@ -110,6 +119,9 @@ export function resolveSlides(m: MatchState): void {
     const o = m.players[m.owner];
     if (o.team === p.team || o.action === 'hold' || m.protectTimer > 0) continue;
 
+    // Сзади: подкат идёт в ту же сторону, куда бежит владелец.
+    const behind = p.faceX * o.faceX + p.faceY * o.faceY > 0.45;
+    const rash = 0.25 * m.rng.next() + 0.1 * p.n.agg;
     if (onBall) {
       p.slideSpent = true;
       let chance = 0.6 + 0.4 * (p.n.tac - o.n.dri);
@@ -119,17 +131,28 @@ export function resolveSlides(m: MatchState): void {
         o.touchCooldown = 0.7;
         p.touchCooldown = 0.5;
         m.spill(p.faceX * 170 + m.rng.spread() * 60, p.faceY * 170 + m.rng.spread() * 60, 20, p);
+        // Мяч сыгран, но сзади через ноги — судья может решить иначе.
+        if (behind && m.rng.chance(0.55 * m.tune.strictness)) judgeContact(m, p, o, 0.4 + rash);
+      } else if (behind) {
+        // Сзади и без мяча — только по ногам.
+        o.knockDown(0.7);
+        o.touchCooldown = 0.8;
+        m.spill(o.vx * 0.5, o.vy * 0.5, 0, o);
+        judgeContact(m, p, o, 0.6 + rash);
       }
+      if (m.phase !== 'play') return;
       continue;
     }
     const bx = o.x - p.x;
     const by = o.y - p.y;
     if (bx * bx + by * by < 90 && o.action !== 'skill') {
-      // Сбил игрока мимо мяча. В Спринте 1.3 это место станет фолом.
+      // Сбил игрока мимо мяча.
       p.slideSpent = true;
       o.knockDown(0.7);
       o.touchCooldown = 0.8;
       m.spill(o.vx * 0.5, o.vy * 0.5, 0, o);
+      judgeContact(m, p, o, 0.45 + (behind ? 0.3 : 0) + rash);
+      if (m.phase !== 'play') return;
     }
   }
 }
@@ -137,7 +160,7 @@ export function resolveSlides(m: MatchState): void {
 /** Кто из 22 первым дотянулся до свободного мяча на этом шаге. */
 export function resolveTouches(m: MatchState): void {
   const ball = m.ball;
-  if (m.owner >= 0 || ball.z > HEADER_MAX_Z) return;
+  if (m.owner >= 0 || ball.z > HEADER_MAX_Z || m.penaltyTimer > 0) return;
   const header = ball.z >= CONTROL_HEIGHT;
   const speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
   const passTeam = m.receiver >= 0 ? m.players[m.receiver].team : -1;
@@ -149,13 +172,15 @@ export function resolveTouches(m: MatchState): void {
   let bestScore = 1e9;
   for (let i = 0; i < 22; i++) {
     const p = m.players[i];
-    if (p.touchCooldown > 0) continue;
+    if (p.touchCooldown > 0 || i === m.noRetouch) continue;
     if (p.action !== 'run' && p.action !== 'tackle' && p.action !== 'skill') continue;
     // Свой пас и свой удар партнёры пропускают.
     if (speed > 190 && i !== m.receiver) {
       if (p.team === passTeam) continue;
       if (speed > BLOCK_SPEED && p.team === m.players[m.lastTouch].team) continue;
     }
+    // Сильный удар головой не остановить — только заслонить корпусом, стоя на пути.
+    if (header && speed > BLOCK_SPEED && ball.z > BLOCK_HEIGHT) continue;
     // Расстояние до отрезка, который мяч прошёл за шаг.
     let t = len2 > 0 ? ((p.x - ball.prevX) * sx + (p.y - ball.prevY) * sy) / len2 : 1;
     t = t < 0 ? 0 : t > 1 ? 1 : t;
@@ -172,7 +197,8 @@ export function resolveTouches(m: MatchState): void {
   }
   if (best < 0) return;
   const p = m.players[best];
-  if (header) headBall(m, p);
+  if (flagOffside(m, p)) return;
+  if (header && speed <= BLOCK_SPEED) headBall(m, p);
   else controlBall(m, p, speed);
 }
 
@@ -182,7 +208,14 @@ function controlBall(m: MatchState, p: Footballer, speed: number): void {
   if (foreign && speed > BLOCK_SPEED) {
     // Удар в упор: защитник либо подставляет ногу, либо не успевает.
     p.touchCooldown = 0.3;
-    if (m.rng.chance(0.35 + 0.3 * p.n.awr)) {
+    if (m.rng.chance(p.task === 'setPiece' ? 0.9 : 0.3 + 0.28 * p.n.awr)) {
+      // Рикошет за лицевую — угловой.
+      const deflect = inOwnBox(m.teams[p.team], p.x, p.y) && m.rng.chance(0.4);
+      if (deflect) {
+        const side = ball.y < PITCH_CY ? -1 : 1;
+        m.spill(ball.vx * 0.55, side * (190 + 90 * m.rng.next()), 90 + 60 * m.rng.next(), p);
+        return;
+      }
       const back = -0.15 - 0.2 * m.rng.next();
       m.spill(
         ball.vx * back + m.rng.spread() * 130, ball.vy * back + m.rng.spread() * 130,
@@ -192,7 +225,7 @@ function controlBall(m: MatchState, p: Footballer, speed: number): void {
     return;
   }
   // Тяжёлое первое касание.
-  const rough = speed > 200 ? ((speed - 200) / 300) * (1.25 - p.n.dri) : 0;
+  const rough = speed > 200 ? ((speed - 200) / 300) * (1.25 - p.n.dri) * m.tune.roughTouch : 0;
   if (m.rng.chance(rough)) {
     p.touchCooldown = 0.25;
     m.spill(ball.vx * 0.3 + p.vx * 0.5, ball.vy * 0.3 + p.vy * 0.5, 0, p);
@@ -216,6 +249,11 @@ function headBall(m: MatchState, p: Footballer): void {
     return;
   }
   if (toOwn < 260 && m.receiver !== p.index) {
+    // Под давлением у своих ворот безопаснее выбить за лицевую.
+    if (toOwn < 75 && Math.abs(p.y - PITCH_CY) > 55 && m.rng.chance(0.5)) {
+      m.spill(-team.dir * 170, Math.sign(p.y - PITCH_CY) * 90, 60, p);
+      return;
+    }
     clearBall(m, p);
     m.ball.vx *= 0.55;
     m.ball.vy *= 0.55;

@@ -21,11 +21,11 @@ export function createExhibition(
     awayBench: ids(away, 11),
     humanSide,
     rules: {
-      halfMinutes: 4, offsides: false, fouls: false, cards: false, injuries: false,
+      halfMinutes: 4, offsides: true, fouls: true, cards: true, injuries: true,
       fatigue: true, knockout: false, goldenGoal: false,
     },
     style: 'arcade',
-    difficulty: 'professional',
+    difficulty: 'pro',
     weather: 'clear',
     camera: 'iso',
   };

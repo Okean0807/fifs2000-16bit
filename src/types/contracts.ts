@@ -13,7 +13,8 @@ export type PlayerTrait =
   | 'poacher'
   | 'speedster'
   | 'dribbler'
-  | 'longShot'
+  | 'power_shot'
+  | 'curve_shot'
   | 'freeKick'
   | 'penaltyTaker'
   | 'aerial'
@@ -115,7 +116,7 @@ export interface TeamData {
 
 export type CameraMode = 'iso' | 'side';
 export type GameplayStyle = 'arcade' | 'simulation';
-export type Difficulty = 'amateur' | 'semiPro' | 'professional' | 'worldClass';
+export type Difficulty = 'rookie' | 'amateur' | 'pro' | 'world_class';
 export type WeatherType = 'clear' | 'overcast' | 'rain' | 'snow' | 'night';
 export type HalfMinutes = 2 | 4 | 6 | 8 | 10 | 20 | 45;
 export type TeamSide = 'home' | 'away';
@@ -193,6 +194,6 @@ export interface MatchResult {
   goals: MatchGoalEvent[];
   cards: MatchCardEvent[];
   injuries: MatchInjuryEvent[];
-  /** Остаток сил 0..1 по id игрока — для усталости между турами. */
-  staminaLeft: Record<string, number>;
+  /** Накопленная за матч усталость 0..1 по id всех, кто выходил на поле. Пусто без `rules.fatigue`. */
+  fatigueDelta: Record<string, number>;
 }

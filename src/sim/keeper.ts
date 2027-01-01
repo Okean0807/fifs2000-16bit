@@ -3,6 +3,7 @@ import {
 } from '../core/constants';
 import type { Footballer } from './footballer';
 import type { MatchState, TeamState } from './matchState';
+import { judgeContact } from './rules';
 import { findPass, kickForward, lobTo, passScore, shortPass } from './kicking';
 
 /** Вратарь: позиция, выходы, броски, фиксация или отбитый мяч, ввод в игру. */
@@ -13,6 +14,8 @@ const STAND_REACH = 11;
 const DIVE_REACH = 17;
 const DIVE_TIME = 0.42;
 /** Глубина створа, по которой бросок ещё имеет смысл. */
+/** Дальше этого от линии на верховой мяч в борьбе не выходит. */
+const CLAIM_DEPTH = 48;
 const SAVE_MARGIN = 9;
 const HOLD_MIN = 1.6;
 const HOLD_HUMAN = 3.5;
@@ -34,7 +37,7 @@ export function thinkKeeper(m: MatchState, gk: Footballer, dt: number): void {
     distribute(m, gk, team);
     return;
   }
-  if (!gk.ready) return;
+  if (!gk.ready || m.penaltyTimer > 0) return;
   if (m.owner === gk.index) {
     // Мяч в ногах за пределами штрафной — сразу избавиться.
     if (m.humanTeam !== gk.team || gk.carryTime > 1.2) kickOut(m, gk, team);
@@ -51,6 +54,13 @@ export function thinkKeeper(m: MatchState, gk: Footballer, dt: number): void {
     return;
   }
   holdPosition(gk, team, ball.x, ball.y);
+}
+
+/** Стойка на стандарте: на углу — у линии, иначе по биссектрисе. */
+export function keeperStance(m: MatchState, gk: Footballer): void {
+  const team = m.teams[gk.team];
+  if (m.setKind === 'corner' && m.setSide !== gk.team) goTo(gk, team.ownGoalX + team.dir * 12, PITCH_CY, false);
+  else holdPosition(gk, team, m.ball.x, m.ball.y);
 }
 
 /**
@@ -108,7 +118,21 @@ function reactToShot(m: MatchState, gk: Footballer, team: TeamState, dt: number)
   gk.moveX = 0;
   gk.moveY = 0;
   gk.turnTo(ball.x - gk.x, ball.y - gk.y);
-  if (gk.reactTimer < 0.28 - 0.2 * gk.n.ref) return true;
+  const delay = 0.28 - 0.2 * gk.n.ref + team.level.keeperDelay + m.tune.keeperDelay + 0.2 * m.shotSting;
+  if (gk.reactTimer < Math.max(0.03, delay)) return true;
+  // Верхний мяч перелетит вышедшего вратаря: пятится к линии.
+  const crossZ = ball.z + ball.vz * t - 0.5 * GRAVITY * t * t;
+  const depth = (gk.x - team.ownGoalX) * team.dir;
+  // Запас на инерцию, чтобы не закатиться за линию.
+  const coast = Math.max(0, -gk.vx * team.dir) * 0.16;
+  if (crossZ > 18 && depth - coast > 8) {
+    gk.moveX = -team.dir;
+    gk.wantsSprint = true;
+    if (t > 0.3) {
+      gk.moveY = Math.abs(off) > 3 ? Math.sign(off) * 0.5 : 0;
+      return true;
+    }
+  }
   if (need <= 0) return true;
   const maxDive = 115 + 110 * gk.n.ref;
   if (t < DIVE_TIME) {
@@ -142,6 +166,11 @@ function shouldRush(m: MatchState, gk: Footballer, team: TeamState): boolean {
   }
   // Свободный мяч: выходим, только если успеваем первыми.
   const mine = m.interceptTime(gk);
+  // Навес в толпу за вратарской площадью оставляет защитникам.
+  const drop = (m.predX - team.ownGoalX) * team.dir;
+  if (m.ballLandTime > 0.2 && drop > CLAIM_DEPTH && m.nearestOpponent(gk.team, m.predX, m.predY, false) < 35) {
+    return false;
+  }
   const rival = m.teams[1 - gk.team].chaser;
   return rival < 0 || mine < m.interceptTime(m.players[rival]) - 0.05;
 }
@@ -150,7 +179,7 @@ function shouldRush(m: MatchState, gk: Footballer, team: TeamState): boolean {
 export function keeperContact(m: MatchState, gk: Footballer): void {
   const team = m.teams[gk.team];
   const ball = m.ball;
-  if (gk.touchCooldown > 0 || !inOwnBox(team, gk.x, gk.y)) return;
+  if (gk.touchCooldown > 0 || gk.index === m.noRetouch || !inOwnBox(team, gk.x, gk.y)) return;
   if (gk.action !== 'run' && gk.action !== 'dive') return;
   const diving = gk.action === 'dive';
   const dx = ball.x - gk.x;
@@ -168,6 +197,8 @@ export function keeperContact(m: MatchState, gk: Footballer): void {
       hold(m, gk);
     } else {
       gk.stumble(0.4);
+      // Не достал мяч и снёс нападающего.
+      if (m.rng.chance(0.16) && judgeContact(m, gk, o, 0.35 + 0.2 * m.rng.next())) o.knockDown(0.7);
     }
     return;
   }
@@ -180,17 +211,51 @@ export function keeperContact(m: MatchState, gk: Footballer): void {
     return;
   }
   gk.touchCooldown = 0.3;
+  if (m.penaltyTimer > 0) {
+    savePenalty(m, gk, team, dy);
+    return;
+  }
   // Мощный или крайний мяч может пройти под рукой.
   const stretch = Math.abs(dy) / reach;
-  const miss = (speed - 260) / 520 + 0.3 * stretch - 0.42 * gk.n.ref;
-  if (m.rng.chance(Math.max(0.03, miss))) return;
+  const top = ball.z > 15 ? 0.2 * stretch : 0;
+  const miss = (speed - 260) / 520 + 0.3 * stretch + top + m.shotSting - 0.42 * gk.n.ref;
+  if (m.rng.chance(Math.min(0.85, Math.max(0.03, miss)))) return;
 
   const catchChance = 1.15 * gk.n.hnd - (speed - 200) / 420 - (diving ? 0.18 : 0) - 0.15 * stretch;
   if (m.rng.chance(catchChance)) {
     hold(m, gk);
     return;
   }
+  if ((stretch > 0.35 || ball.z > 15) && m.rng.chance(0.6)) tipBehind(m, gk, team);
   // Отбил перед собой — возможно добивание.
+  else parry(m, gk, team, dy);
+}
+
+/** Пенальти: угадан угол — решает ещё и высота. */
+function savePenalty(m: MatchState, gk: Footballer, team: TeamState, dy: number): void {
+  const sameHeight = m.penaltyHigh === m.penaltyGuessHigh;
+  const chance = (sameHeight ? 0.9 : 0.35) * (0.45 + 0.6 * gk.n.ref) - 0.3 * m.penaltyPower;
+  if (!m.rng.chance(chance)) return;
+  if (m.rng.chance(0.55 * gk.n.hnd)) hold(m, gk);
+  else parry(m, gk, team, dy);
+}
+
+/** Переводит мяч на угловой: верхний — над перекладиной, крайний — мимо стойки. */
+function tipBehind(m: MatchState, gk: Footballer, team: TeamState): void {
+  const ball = m.ball;
+  const depth = Math.max(1, Math.abs(ball.x - team.ownGoalX));
+  const off = ball.y - PITCH_CY;
+  if (ball.z > 15) {
+    // Поднять мяч выше перекладины раньше, чем он дойдёт до линии.
+    m.spill(-team.dir * Math.min(140, depth / 0.16), (off < 0 ? -1 : 1) * 40, 200, gk);
+    return;
+  }
+  const side = off < 0 ? -1 : 1;
+  const rest = Math.max(0, GOAL_HALF_W + 12 - Math.abs(off));
+  m.spill(-team.dir * Math.min(150, (depth * 240) / (rest + 12)), side * 300, 25, gk);
+}
+
+function parry(m: MatchState, gk: Footballer, team: TeamState, dy: number): void {
   const side = dy === 0 ? m.rng.spread() : Math.sign(dy);
   m.spill(team.dir * (60 + 90 * m.rng.next()), side * (40 + 130 * m.rng.next()), 30 + 50 * m.rng.next(), gk);
 }
@@ -209,7 +274,7 @@ function distribute(m: MatchState, gk: Footballer, team: TeamState): void {
 }
 
 /** Пас свободному ближнему, иначе длинный вынос нападающему. */
-function kickOut(m: MatchState, gk: Footballer, team: TeamState): void {
+export function kickOut(m: MatchState, gk: Footballer, team: TeamState): void {
   const near = findPass(m, gk, 0, 0, -1);
   const open = near >= 0 ? m.nearestOpponent(gk.team, m.players[near].x, m.players[near].y, true) : 0;
   if (open > 75 && passScore.value > 0.25) {
@@ -225,7 +290,7 @@ export function longKick(m: MatchState, gk: Footballer, team: TeamState): void {
   for (let i = team.first + 5; i < team.first + 11; i++) {
     const p = m.players[i];
     const d = Math.abs(p.x - gk.x);
-    if (d < 180 || d > 620) continue;
+    if (d < 180 || d > 620 || p.grounded) continue;
     const open = m.nearestOpponent(gk.team, p.x, p.y, true) + 40 * p.n.hea;
     if (open > bestOpen) {
       bestOpen = open;

@@ -2,9 +2,10 @@ import type { KitColors } from '../types/contracts';
 import { createBuffer } from './buffer';
 
 /**
- * Процедурный спрайт-лист футболиста: 8 направлений × 8 кадров.
+ * Процедурный спрайт-лист футболиста: 8 направлений × 9 кадров.
  * Строки: 0 S, 1 SE, 2 E, 3 NE, 4 N, 5 NW, 6 W, 7 SW (S — лицом к зрителю).
- * Кадры: 0 стойка, 1–4 бег, 5 удар, 6 подкат (ногами вперёд), 7 лёжа/бросок (головой вперёд).
+ * Кадры: 0 стойка, 1–4 бег, 5 удар, 6 подкат (ногами вперёд), 7 лёжа/бросок (головой вперёд),
+ * 8 руки над головой (вбрасывание).
  */
 
 export const SPRITE_W = 28;
@@ -15,7 +16,8 @@ export const SPRITE_ANCHOR_Y = 25;
 export const FRAME_KICK = 5;
 export const FRAME_SLIDE = 6;
 export const FRAME_LYING = 7;
-const FRAMES = 8;
+export const FRAME_THROW = 8;
+const FRAMES = 9;
 /** Кадры стоя рисуются в координатах шириной 20 и сдвигаются к центру ячейки. */
 const STAND_OFFSET = 4;
 const VIEWS = 5;
@@ -71,11 +73,11 @@ function drawFrame(ctx: CanvasRenderingContext2D, look: Look, view: number, fram
   const lean = running && profile > 0 ? 1 : 0;
 
   // Ноги: в профиль расходятся по x, анфас попеременно поднимаются.
-  const swing = STRIDE[frame] * profile;
+  const swing = frame === FRAME_THROW ? 2 * profile : STRIDE[frame] * profile;
   const gap = profile === 1 ? 1 : 2;
   const frontal = 1 - profile;
-  let liftA = LIFT_A[frame] + (frame === 1 ? Math.round(3 * frontal) : 0);
-  const liftB = LIFT_B[frame] + (frame === 3 ? Math.round(3 * frontal) : 0);
+  let liftA = (LIFT_A[frame] ?? 0) + (frame === 1 ? Math.round(3 * frontal) : 0);
+  const liftB = (LIFT_B[frame] ?? 0) + (frame === 3 ? Math.round(3 * frontal) : 0);
   let footA = 9 - gap + swing;
   const footB = 9 + gap - swing;
   if (frame === FRAME_KICK) {
@@ -92,6 +94,14 @@ function drawFrame(ctx: CanvasRenderingContext2D, look: Look, view: number, fram
   // Дальняя рука — до торса, ближняя — после.
   const arm = running ? Math.round(STRIDE[frame] / 2) : frame === FRAME_KICK ? 2 : 0;
   const drawArm = (x: number, reach: number): void => {
+    if (frame === FRAME_THROW) {
+      // Вверх вдоль головы.
+      ctx.fillStyle = kit.shirt;
+      ctx.fillRect(x, 7, 2, 3);
+      ctx.fillStyle = look.skin;
+      ctx.fillRect(x, 2, 2, 5);
+      return;
+    }
     ctx.fillStyle = kit.shirt;
     ctx.fillRect(x, 9 + bob, 2, 2);
     ctx.fillStyle = look.skin;
@@ -205,7 +215,7 @@ function drawLying(
 }
 
 function drawCell(ctx: CanvasRenderingContext2D, look: Look, view: number, frame: number): void {
-  if (frame < FRAME_SLIDE) {
+  if (frame < FRAME_SLIDE || frame === FRAME_THROW) {
     ctx.save();
     ctx.translate(STAND_OFFSET, 0);
     drawFrame(ctx, look, view, frame);
