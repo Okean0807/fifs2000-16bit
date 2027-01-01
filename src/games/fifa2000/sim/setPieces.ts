@@ -1,4 +1,4 @@
-import type { InputManager } from '../core/input';
+import type { InputManager } from '../../../console/input';
 import {
   GOAL_HALF_W, PENALTY_AREA_D, PENALTY_SPOT_D, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W,
 } from '../core/constants';

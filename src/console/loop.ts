@@ -1,4 +1,4 @@
-import { FIXED_DT, MAX_FRAME_TIME } from './constants';
+import { FIXED_DT, MAX_FRAME_TIME } from './config';
 
 export type UpdateFn = (dt: number) => void;
 /** `alpha` 0..1 — доля шага, накопленная после последнего `update` (для интерполяции). */

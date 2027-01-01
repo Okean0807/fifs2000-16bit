@@ -1,5 +1,5 @@
 import type { KitColors } from '../types/contracts';
-import { createBuffer } from './buffer';
+import { createBuffer } from '../../../console/buffer';
 
 /**
  * Процедурный спрайт-лист футболиста: 8 направлений × 9 кадров.

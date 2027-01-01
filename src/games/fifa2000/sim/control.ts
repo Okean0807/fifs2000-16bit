@@ -1,4 +1,4 @@
-import type { InputManager } from '../core/input';
+import type { InputManager } from '../../../console/input';
 import type { Footballer } from './footballer';
 import type { MatchState } from './matchState';
 import {

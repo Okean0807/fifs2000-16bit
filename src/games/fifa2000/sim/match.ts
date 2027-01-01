@@ -1,5 +1,5 @@
 import type { Formation, MatchRequest, MatchResult } from '../types/contracts';
-import type { InputManager } from '../core/input';
+import type { InputManager } from '../../../console/input';
 import {
   BOARD_DIST, GOAL_AREA_HALF_W, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W,
 } from '../core/constants';

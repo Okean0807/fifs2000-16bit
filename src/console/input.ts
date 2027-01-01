@@ -1,4 +1,4 @@
-import { FIXED_DT } from './constants';
+import { FIXED_DT } from './config';
 
 /**
  * Единый слой ввода: клавиатура + мультитач + Gamepad API.
@@ -11,7 +11,7 @@ export interface Vec2 {
   y: number;
 }
 
-/** Реализуется камерой: переводит экранное направление ввода в координаты поля. */
+/** Реализуется камерой картриджа: переводит экранное направление ввода в координаты мира. */
 export interface ViewTransform {
   screenDirToWorld(sx: number, sy: number, out: Vec2): void;
 }
@@ -22,6 +22,12 @@ export class ButtonState {
   justReleased = false;
   /** Секунды удержания. На шаге `justReleased` ещё хранит итоговое значение. */
   holdTime = 0;
+
+  /** @internal */
+  clear(): void {
+    this.down = this.justPressed = this.justReleased = false;
+    this.holdTime = 0;
+  }
 
   /** @internal Вызывается только из `InputManager.poll()`. */
   step(isDown: boolean): void {
@@ -85,7 +91,13 @@ const OCTANT = 0.41421356;
 const DIAGONAL = Math.SQRT1_2;
 
 export class InputManager {
-  /** Направление движения в координатах ПОЛЯ, длина 0..1. */
+  /**
+   * Камера картриджа. Ставится в `init()`; `null` — направление остаётся экранным.
+   * Сбрасывается в `reset()`.
+   */
+  view: ViewTransform | null = null;
+
+  /** Направление движения в координатах МИРА (через `view`), длина 0..1. */
   dirX = 0;
   dirY = 0;
   /** То же направление в координатах ЭКРАНА (для меню). */
@@ -105,6 +117,8 @@ export class InputManager {
   private keyBits = 0;
   private touchBits = 0;
   private padBits = 0;
+  /** Кнопки геймпада, зажатые в момент `reset()`: молчат, пока их не отпустят. */
+  private padMuted = 0;
   /** Нажатия между двумя `poll()`: короткий тап не теряется. */
   private latch = 0;
   private padX = 0;
@@ -135,9 +149,30 @@ export class InputManager {
     }
   }
 
-  /** Вызывать ровно один раз в начале каждого фиксированного шага. */
-  poll(view: ViewTransform): void {
+  /**
+   * Смена экрана: забывает камеру и всё зажатое. Кнопка, которой запустили картридж,
+   * не сработает в нём, пока её не нажмут заново.
+   */
+  reset(): void {
+    this.view = null;
+    this.releaseAll();
+    this.padMuted = ~0;
+    this.dirX = this.dirY = this.screenDirX = this.screenDirY = 0;
+    this.A.clear();
+    this.B.clear();
+    this.C.clear();
+    this.X.clear();
+    this.Y.clear();
+    this.Z.clear();
+    this.start.clear();
+    this.toggleCamera.clear();
+  }
+
+  /** Вызывает только оболочка, ровно один раз в начале каждого фиксированного шага. */
+  poll(): void {
     this.pollGamepad();
+    this.padMuted &= this.padBits;
+    this.padBits &= ~this.padMuted;
 
     let bits = this.touchBits | this.padBits | this.latch;
     this.latch = 0;
@@ -166,7 +201,12 @@ export class InputManager {
     this.screenDirX = sx;
     this.screenDirY = sy;
 
-    view.screenDirToWorld(sx, sy, this.worldDir);
+    if (this.view === null) {
+      this.dirX = sx;
+      this.dirY = sy;
+      return;
+    }
+    this.view.screenDirToWorld(sx, sy, this.worldDir);
     this.dirX = this.worldDir.x;
     this.dirY = this.worldDir.y;
   }
@@ -268,6 +308,7 @@ export class InputManager {
         if (ay > ax * OCTANT) bits |= dy < 0 ? UP : DOWN;
       }
       this.touchBits = (this.touchBits & ~DIR_MASK) | bits;
+      this.latch |= bits;
     };
 
     el.addEventListener('pointerdown', (e) => {

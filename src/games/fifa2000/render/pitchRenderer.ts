@@ -7,7 +7,7 @@ import {
 import {
   type Camera, FOCUS_BOUNDS, depthOf, projectX, projectY, unprojectX, unprojectY,
 } from './camera';
-import { createBuffer, pixelLine } from './buffer';
+import { createBuffer, pixelLine, releaseBuffer } from '../../../console/buffer';
 
 /**
  * Газон и ворота рисуются один раз при старте — отдельный буфер на каждый вид камеры.
@@ -265,6 +265,16 @@ export class PitchRenderer {
     this.ground = { side: buildGround('side'), iso: buildGround('iso') };
     this.leftGoal = { side: buildGoal('side', false), iso: buildGoal('iso', false) };
     this.rightGoal = { side: buildGoal('side', true), iso: buildGoal('iso', true) };
+  }
+
+  destroy(): void {
+    for (const mode of ['side', 'iso'] as const) {
+      releaseBuffer(this.ground[mode].canvas);
+      for (const goal of [this.leftGoal[mode], this.rightGoal[mode]]) {
+        releaseBuffer(goal.back);
+        releaseBuffer(goal.front);
+      }
+    }
   }
 
   drawGround(ctx: CanvasRenderingContext2D, camera: Camera): void {

@@ -1,5 +1,5 @@
 import type { CameraMode } from '../types/contracts';
-import type { Vec2, ViewTransform } from '../core/input';
+import type { Vec2, ViewTransform } from '../../../console/input';
 import { FIXED_DT, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W, VIEW_H, VIEW_W } from '../core/constants';
 
 /**

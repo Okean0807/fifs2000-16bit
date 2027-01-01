@@ -4,34 +4,59 @@
 
 ```
 src/
-  main.ts        композиционный корень: связывает ввод, симуляцию, рендер и HUD
-  types/         contracts.ts — общие типы, без логики и импортов
-  core/          constants.ts, loop.ts (60 Гц), input.ts (клавиатура + тач + геймпад)
-  sim/           матч 11v11, по модулям — ниже
-  season/        турниры, экономика, трансферы (пусто)
-  render/        camera.ts, pitchRenderer.ts, playerSprites.ts, spriteQueue.ts, pixelFont.ts, matchRenderer.ts
-  audio/         Web Audio (пусто)
-  ui/            hud.ts, menu.ts (меню паузы)
-  data/          teams.ts (Real Madrid, Juventus), exhibition.ts (сборка MatchRequest)
+  main.ts          композиционный корень: список слотов, холст, ввод, запуск оболочки
+  console/         оболочка — не знает ни об одной игре
+    cartridge.ts   контракты ConsoleHost и GameCartridge
+    shell.ts       владелец цикла и ввода, запуск и закрытие картриджей
+    launcher.ts    экран выбора
+    loop.ts        фиксированный шаг 60 Гц
+    input.ts       клавиатура + тач + геймпад
+    config.ts      разрешение экрана и тайминг
+    screen.ts      холст и масштаб
+    buffer.ts, pixelFont.ts   общие примитивы рисования
+    audio/         микшер (Этап 2.2, пусто)
+  games/
+    fifa2000/
+      index.ts     Fifa2000 implements GameCartridge
+      session.ts   один запуск: связывает sim, render, ui и камеру
+      core/constants.ts   размеры поля
+      types/contracts.ts  типы без логики и импортов
+      sim/         матч 11v11
+      season/      турниры, экономика (пусто)
+      render/      камера, поле, спрайты, рендер матча
+      ui/          hud.ts, menu.ts
+      data/        составы и выставочный матч
 ```
 
 ## Кто кого импортирует
 
-- `types` — никого. `core` — только `types`.
-- `sim` — `core`, `types`. `season` — `types`, `data`. Друг друга они **не видят**.
+- `console` — только себя. Импорт из `games/*` запрещён.
+- Игра — `console` и свои модули. Другие игры она **не видит**.
+- Внутри футбола: `types` — никого; `sim` — `core`, `types`, `console` (тип ввода); `season` — `types`,
+  `data`. `sim` и `season` друг друга не видят: `season` создаёт `MatchRequest`, `sim` возвращает `MatchResult`.
 - `render` и `ui` читают состояние `sim`, но не меняют его. Исключение — `menu.ts`: пишет настройки
   (`style`, `difficulty`, `rules`) и вызывает `MatchState.applySettings()`.
-- `main.ts` — единственное место, где встречаются все.
+- `main.ts` — единственное место, где оболочка встречается с играми.
 
-Мост: `season` создаёт `MatchRequest`, `sim` возвращает `MatchResult`.
+## Картридж
+
+- Экземпляр создаётся один раз в `main.ts`; `init(host)` и `destroy()` чередуются сколько угодно раз.
+- Всё состояние запуска — в одном объекте (`Session`), `destroy()` бросает ссылку на него и обнуляет
+  размеры своих холстов (`releaseBuffer`): на iOS память холстов мала.
+- Картридж не вешает обработчики на DOM и не запускает `requestAnimationFrame`.
+- `render(ctx)` берёт долю шага из `host.alpha`, ввод — из `host.input`.
+- `returnToLauncher()` только помечает выход: `destroy()` вызывается после текущего `update()`.
+- `input.reset()` на каждой смене экрана забывает камеру (`input.view`) и всё зажатое, поэтому кнопка
+  запуска не срабатывает внутри игры.
 
 ## Кадр
 
 ```
 rAF → GameLoop: accumulator += min(elapsed, 0.1)
-  while accumulator ≥ 1/60:  update(1/60)
-      input.poll(camera) → sim.update(dt, input) → camera.follow(мяч)
-  render(alpha):  газон → тени → спрайты и ворота по слоям → HUD
+  while accumulator ≥ 1/60:  shell.update → input.poll() → лаунчер или cartridge.update(dt)
+  shell.render(alpha):       лаунчер или cartridge.render(ctx)
+футбол:  update: sim.update(dt, input) → camera.follow(мяч)
+         render: газон → тени → спрайты и ворота по слоям → HUD → меню
 ```
 
 - `poll()` вызывается один раз за шаг; короткий тап между шагами сохраняется в защёлке.
@@ -41,7 +66,8 @@ rAF → GameLoop: accumulator += min(elapsed, 0.1)
 ## Единицы
 
 1 u ≈ 1/11.4 м; в `side` это 1 пиксель. Ось x — вдоль поля, y — к зрителю, z — вверх.
-Ворота: ширина 84, высота 28, глубина 26, центр `y = 380`. Размеры — в `core/constants.ts`.
+Ворота: ширина 84, высота 28, глубина 26, центр `y = 380`. Размеры — в `games/fifa2000/core/constants.ts`.
+Пути ниже — относительно `src/games/fifa2000/`, если не сказано иное.
 
 ## Камеры (`render/camera.ts`)
 
@@ -77,7 +103,7 @@ iso:   sx = x·cosθ + y·sinθ       sy = (−x·sinθ + y·cosθ)·scaleY − 
 Подкрутка — угловая скорость поворота вектора скорости, затухает. Быстрый мяч считается
 подшагами до 3.5 u, чтобы не проскочить штангу (радиус контакта 4.5 u).
 
-## Матч (`src/sim/`)
+## Матч (`sim/`)
 
 | Модуль | Ответственность |
 |---|---|

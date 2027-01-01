@@ -1,0 +1,44 @@
+import type { InputManager } from './input';
+
+/** Контракт между оболочкой и играми. Оболочка знает об игре только это. */
+
+export interface ConsoleHost {
+  /** Внутреннее разрешение экрана в пикселях. */
+  readonly width: number;
+  readonly height: number;
+  /** Опрошен оболочкой до `update()`. Камеру для поворота крестовины картридж ставит в `input.view`. */
+  readonly input: InputManager;
+  /** Доля шага 0..1 после последнего `update()` — для интерполяции в `render()`. */
+  readonly alpha: number;
+  readonly fps: number;
+  /** Сенсорный экран: клавиатурные подсказки не нужны. */
+  readonly touch: boolean;
+  /** Закрыть картридж. Оболочка вызовет `destroy()` после текущего `update()`. */
+  returnToLauncher(): void;
+}
+
+/**
+ * Один экземпляр живёт всё время работы консоли; `init()` и `destroy()` могут чередоваться много раз.
+ * `update()` и `render()` — горячий цикл, Zero-GC.
+ */
+export interface GameCartridge {
+  readonly id: string;
+  readonly title: string;
+  readonly subtitle: string;
+  init(host: ConsoleHost): void;
+  /** Фиксированный шаг 1/60 с. */
+  update(dt: number): void;
+  render(ctx: CanvasRenderingContext2D): void;
+  /** Отпустить всё, что создал `init()`: буферы, подписки, ссылки. */
+  destroy(): void;
+}
+
+/** Пустой слот лаунчера под будущую игру. */
+export interface ComingSoonSlot {
+  readonly id: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly comingSoon: true;
+}
+
+export type LauncherSlot = GameCartridge | ComingSoonSlot;

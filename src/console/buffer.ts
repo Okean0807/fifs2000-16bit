@@ -14,6 +14,11 @@ export function createBuffer(width: number, height: number): PixelBuffer {
   return { canvas, ctx };
 }
 
+/** Сразу вернуть память холста: на iOS её лимит мал, а GC не спешит. */
+export function releaseBuffer(canvas: HTMLCanvasElement): void {
+  canvas.width = canvas.height = 0;
+}
+
 /** Линия Брезенхэма без сглаживания — `ctx.stroke()` размыл бы пиксель-арт. */
 export function pixelLine(
   ctx: CanvasRenderingContext2D,

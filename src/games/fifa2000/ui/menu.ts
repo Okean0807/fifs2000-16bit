@@ -1,6 +1,6 @@
 import { VIEW_H, VIEW_W } from '../core/constants';
-import type { InputManager } from '../core/input';
-import { PixelFont } from '../render/pixelFont';
+import type { InputManager } from '../../../console/input';
+import { PixelFont } from '../../../console/pixelFont';
 import type { MatchSim } from '../sim/match';
 import type { Difficulty, MatchRules } from '../types/contracts';
 
@@ -18,18 +18,20 @@ const TOGGLES: readonly Toggle[] = [
 const LABELS = [
   'RESUME', 'FORMATION', 'STYLE', 'DIFFICULTY', 'HALF LENGTH',
   'OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'NEW MATCH',
+  'EXIT TO CONSOLE',
 ] as const;
 const RESUME = 0;
 const FIRST_TOGGLE = 5;
-const NEW_MATCH = LABELS.length - 1;
+const EXIT = LABELS.length - 1;
+const NEW_MATCH = EXIT - 1;
 
 const ROW_H = 13;
-const TOP = 62;
+const TOP = 60;
 const LEFT = 128;
 const VALUE_X = 262;
 const WIDTH = 224;
 
-export type MenuAction = 'none' | 'resume' | 'newMatch';
+export type MenuAction = 'none' | 'resume' | 'newMatch' | 'exit';
 
 export class PauseMenu {
   private cursor = 0;
@@ -54,6 +56,7 @@ export class PauseMenu {
     const press = input.A.justPressed || input.B.justPressed || input.C.justPressed;
     if (press && this.cursor === RESUME) return 'resume';
     if (press && this.cursor === NEW_MATCH) return 'newMatch';
+    if (press && this.cursor === EXIT) return 'exit';
     const step = stepX !== 0 ? stepX : press ? 1 : 0;
     if (step !== 0) this.change(sim, step > 0 ? 1 : -1);
     return 'none';

@@ -2,7 +2,7 @@ import type { Camera } from '../render/camera';
 import type { MatchState, SetPieceKind } from '../sim/matchState';
 import { VIEW_H, VIEW_W } from '../core/constants';
 import { drawCard } from '../render/matchRenderer';
-import { PixelFont } from '../render/pixelFont';
+import { PixelFont } from '../../../console/pixelFont';
 import { EVENT_CARD, EVENT_GOAL } from '../sim/eventLog';
 import { SHOT_OWN_GOAL, SHOT_PENALTY } from '../sim/matchState';
 
@@ -154,7 +154,7 @@ export class Hud {
       if (log.detail[i] === SHOT_OWN_GOAL) this.yellow.draw(ctx, 'OG', end, y);
       else if (log.detail[i] === SHOT_PENALTY) this.yellow.draw(ctx, 'PEN', end, y);
     }
-    this.white.drawCentered(ctx, 'START: NEW MATCH', cx, 240);
+    this.white.drawCentered(ctx, this.showKeyHint ? 'ENTER: NEW MATCH   K: EXIT' : 'START: NEW MATCH   B: EXIT', cx, 240);
   }
 
   private shootout(ctx: CanvasRenderingContext2D, m: MatchState): void {

@@ -1,4 +1,4 @@
-import type { InputManager } from '../core/input';
+import type { InputManager } from '../../../console/input';
 import { PENALTY_AREA_D, PITCH_CX, PITCH_CY, PITCH_W } from '../core/constants';
 import type { Footballer } from './footballer';
 import { penaltyShot } from './kicking';

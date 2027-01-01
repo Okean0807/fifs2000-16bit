@@ -1,10 +1,6 @@
-/** Общие размеры и тайминги. 1 единица ≈ 1/11.4 метра, в виде `side` она равна 1 пикселю. */
+/** Размеры поля. 1 единица ≈ 1/11.4 метра, в виде `side` она равна 1 пикселю. */
 
-export const FIXED_DT = 1 / 60;
-export const MAX_FRAME_TIME = 0.1;
-
-export const VIEW_W = 480;
-export const VIEW_H = 270;
+export { FIXED_DT, SCREEN_H as VIEW_H, SCREEN_W as VIEW_W } from '../../../console/config';
 
 export const PITCH_W = 1200;
 export const PITCH_H = 760;

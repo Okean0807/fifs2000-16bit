@@ -4,7 +4,7 @@ import { BALL_R } from '../sim/ball';
 import type { Footballer } from '../sim/footballer';
 import type { MatchState } from '../sim/matchState';
 import { type Camera, depthOf, projectX, projectY } from './camera';
-import { createBuffer } from './buffer';
+import { createBuffer, releaseBuffer } from '../../../console/buffer';
 import {
   LAYER_BEHIND_GOAL, LAYER_FRONT, LAYER_IN_GOAL, PitchRenderer, goalLayer,
 } from './pitchRenderer';
@@ -132,6 +132,19 @@ export class MatchRenderer {
     };
     this.fieldSheets = m.squad.map((_, i) => sheetOf(i, false));
     this.keeperSheets = m.squad.map((_, i) => sheetOf(i, true));
+  }
+
+  destroy(): void {
+    this.pitch.destroy();
+    this.fieldSheets.forEach(releaseBuffer);
+    this.keeperSheets.forEach(releaseBuffer);
+    releaseBuffer(this.ballSheet);
+    releaseBuffer(this.playerShadow);
+    releaseBuffer(this.ballShadow);
+    releaseBuffer(this.activeRing);
+    releaseBuffer(this.activeMarker);
+    releaseBuffer(this.pressRing);
+    releaseBuffer(this.pressMarker);
   }
 
   render(ctx: CanvasRenderingContext2D, camera: Camera, m: MatchState, alpha: number): void {
