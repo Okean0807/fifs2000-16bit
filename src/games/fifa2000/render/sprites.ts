@@ -3,7 +3,7 @@ import { type BufferPool, createBuffer, releaseBuffer } from '../../../console/b
 
 /**
  * Спрайты футболистов из пререндера `tools/bake-sprites.mjs`. В мастер-листе цветом закодированы
- * зона тела и тон 3D-светотени; при старте матча зоны перекрашиваются в форму и внешность.
+ * зона тела и ступень cel-shading; при старте матча зоны перекрашиваются в форму и внешность.
  * Всё здесь выполняется при загрузке картриджа, не в игровом цикле.
  *
  * Строки листа: 0 S, 1 SE, 2 E, 3 NE, 4 N, 5 NW, 6 W, 7 SW (S — лицом к зрителю).
@@ -12,7 +12,7 @@ import { type BufferPool, createBuffer, releaseBuffer } from '../../../console/b
 const ASSETS = `${import.meta.env.BASE_URL}assets/fifa2000/`;
 
 const ZONES = [
-  'skin', 'hair', 'shirt', 'sleeve', 'shorts', 'socks', 'trim', 'boots', 'forearm', 'hand', 'elbow',
+  'skin', 'hair', 'shirt', 'sleeve', 'shorts', 'socks', 'trim', 'boots', 'forearm', 'hand', 'elbow', 'ink',
 ] as const;
 type Zone = (typeof ZONES)[number];
 
@@ -190,7 +190,8 @@ export function paintSheet(pool: BufferPool, master: PlayerMaster, look: Look): 
   const trim = kit.pattern !== 'plain' ? kit.shirtAlt : kit.socks === '#f6f6fa' ? '#c9a227' : '#f0f0f4';
   const colors: Record<Zone, string> = {
     skin, hair, shirt: kit.shirt, sleeve: kit.shirt, shorts: kit.shorts, socks: kit.socks, trim,
-    boots: '#26262e',
+    boots: '#34364a',
+    ink: '#18141a',
     // У вратаря рукава длинные.
     elbow: keeper ? kit.shirt : skin,
     forearm: keeper ? kit.shirt : skin,

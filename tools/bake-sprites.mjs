@@ -1,10 +1,11 @@
 /**
- * Build-time генератор спрайтшита футболиста: 3D-модель → ортокамера → суперсэмплинг → PNG + JSON.
+ * Build-time генератор спрайтшита футболиста: 3D-модель → ортокамера → суперсэмплинг →
+ * cel-shading → обводка → PNG + JSON.
  * Только Node (zlib), без зависимостей. В бандл игры не попадает.
  *
  *   npm run bake-sprites
  *
- * Мастер-лист: верхняя половина — «зона × тон» (каждая зона своим цветом, тон хранит 3D-светотень),
+ * Мастер-лист: верхняя половина — «зона × тон» (каждая зона своим цветом, тон — ступень cel-shading),
  * нижняя — развёртка майки для узоров: R — угол вокруг торса (128 — грудь), G — высота от воротника.
  * Игра перекрашивает зоны в цвета формы (`src/games/fifa2000/render/sprites.ts`).
  */
@@ -18,11 +19,16 @@ const ANCHOR_Y = 40;
 const SUPER = 4;
 const ELEVATION = (26 * Math.PI) / 180;
 /** Доля закрашенных подпикселей, с которой пиксель считается непрозрачным. */
-const COVERAGE = 0.42;
+const COVERAGE = 0.45;
 /** Пикселей на единицу модели; растянутые позы мельче, чтобы не выйти за ячейку. */
-const SCALE = 1.02;
+const SCALE = 0.94;
 /** Стоя все позы одного роста; меньше только распластанные. */
-const SCALE_BY_ANIMATION = { slide: 0.9, down: 0.86, gk_dive: 0.86 };
+const SCALE_BY_ANIMATION = { slide: 0.92, down: 0.88, gk_dive: 0.88 };
+/** Порог toon-шейдинга: темнее — тень. Блик — только там, где свет почти в лоб. */
+const SHADOW_LIGHT = 0.36;
+const FACE_SHADOW_LIGHT = 0.16;
+const SHINE_LIGHT = 0.9;
+const SHINE_ZONES = new Set(['shirt', 'sleeve', 'hair', 'boots']);
 
 const OUT = new URL('../public/assets/fifa2000/', import.meta.url);
 
@@ -40,10 +46,16 @@ const ZONES = {
   forearm: [196, 140, 104],
   hand: [156, 104, 80],
   elbow: [150, 84, 200],
+  /** Внешний контур: в игре не перекрашивается. */
+  ink: [24, 20, 26],
 };
 const ZONE_NAMES = Object.keys(ZONES);
-/** 0 — мягкий контур (на 40% темнее базы), 1 — глубокая тень, 2 — тень, 3 — база, 4 — блик. */
-const TONES = [-0.4, -0.28, -0.14, 0, 0.2];
+/** 0 — разделитель (на 60% темнее базы), 1 — тень, 2 — база, 3 — блик. */
+const TONES = [-0.6, -0.27, 0, 0.24];
+const LINE = 0;
+const SHADE = 1;
+const BASE = 2;
+const SHINE = 3;
 
 function toned([r, g, b], k) {
   const f = (c) => Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k));
@@ -69,9 +81,9 @@ const rotZ = ([x, y, z], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(
  * Рука: [вынос вперёд, отведение, сгиб локтя].
  */
 const STAND = {
-  hip: 19.6, lean: 0.07, twist: 0, head: 0,
-  legL: [0.04, 0.08, 0.07], legR: [-0.04, 0.08, 0.07],
-  armL: [0.05, 0.22, 0.3], armR: [0.05, 0.22, 0.3],
+  hip: 19.2, lean: 0.1, twist: 0, head: 0,
+  legL: [0.28, 0.3, 0.12], legR: [-0.2, 0.16, 0.12],
+  armL: [0.08, 0.32, 0.45], armR: [0.08, 0.32, 0.45],
   pitch: 0, roll: 0, lift: 0, shift: 0,
 };
 const pose = (over) => ({ ...STAND, ...over });
@@ -81,31 +93,31 @@ function runPose(i, n) {
   const leg = (phase) => {
     const s = Math.sin(t + phase);
     const c = Math.cos(t + phase);
-    // Маховая нога (c > 0) сильно сгибает колено, опорная почти прямая.
-    return [0.2 + 0.72 * s, 0.25 + 1.25 * Math.max(0, c), 0.04];
+    // Маховая нога (c > 0) высоко складывается, опорная пружинит.
+    return [0.24 + 0.82 * s, 0.5 + 1.35 * Math.max(0, c), 0.05];
   };
   const arm = (phase) => {
     const s = Math.sin(t + phase);
-    return [0.75 * s, 0.22, 1.25 + 0.25 * s];
+    return [0.95 * s, 0.3, 1.45 + 0.25 * s];
   };
   return pose({
-    hip: 18.9 + 1.1 * Math.abs(Math.cos(t)), lean: 0.24, twist: 0.14 * Math.sin(t),
+    hip: 17.9 + 1.4 * Math.abs(Math.cos(t)), lean: 0.38, head: -0.18, twist: 0.18 * Math.sin(t),
     legL: leg(0), legR: leg(Math.PI), armL: arm(Math.PI), armR: arm(0),
   });
 }
 
 const ANIMATIONS = {
-  idle: [pose({}), pose({ hip: 19.3, lean: 0.09, armL: [0.05, 0.27, 0.34], armR: [0.05, 0.27, 0.34] })],
+  idle: [pose({}), pose({ hip: 18.8, lean: 0.13, legL: [0.31, 0.4, 0.12], legR: [-0.17, 0.26, 0.12], armL: [0.08, 0.38, 0.5], armR: [0.08, 0.38, 0.5] })],
   run: Array.from({ length: 8 }, (_, i) => runPose(i, 8)),
   kick: [
     // Замах, удар, проводка: бьющая нога — правая.
-    pose({ hip: 19, lean: 0.18, twist: -0.3, legR: [-0.85, 1.5, 0.05], legL: [0.3, 0.3, 0.1], armL: [0.7, 0.9, 0.5], armR: [-0.6, 0.6, 0.5] }),
-    pose({ hip: 19.2, lean: -0.08, twist: 0.15, legR: [0.75, 0.25, 0.02], legL: [-0.1, 0.22, 0.1], armL: [-0.3, 1.1, 0.4], armR: [0.3, 0.7, 0.5] }),
-    pose({ hip: 19.8, lean: -0.18, twist: 0.4, legR: [1.45, 0.35, -0.06], legL: [-0.2, 0.15, 0.08], armL: [-0.6, 1.15, 0.3], armR: [0.8, 0.5, 0.6] }),
+    pose({ hip: 18.4, lean: 0.3, twist: -0.4, legR: [-1.1, 1.9, 0.06], legL: [0.4, 0.45, 0.14], armL: [0.9, 1.0, 0.5], armR: [-0.9, 0.7, 0.6] }),
+    pose({ hip: 18.6, lean: -0.1, twist: 0.2, legR: [0.85, 0.2, 0.02], legL: [-0.1, 0.35, 0.14], armL: [-0.4, 1.35, 0.35], armR: [0.4, 0.9, 0.5] }),
+    pose({ hip: 19.6, lean: -0.26, twist: 0.5, legR: [1.75, 0.3, -0.08], legL: [-0.3, 0.2, 0.1], armL: [-0.8, 1.35, 0.3], armR: [1.0, 0.6, 0.6] }),
   ],
   pass: [pose({ hip: 19, lean: 0.12, twist: 0.2, legR: [0.55, 0.3, 0.22], legL: [-0.15, 0.3, 0.08], armL: [0.2, 0.75, 0.5], armR: [-0.4, 0.5, 0.5] })],
-  tackle: [pose({ hip: 15.5, lean: 0.38, legR: [1.05, 0.2, 0.1], legL: [-0.45, 1.1, 0.15], armL: [0.3, 1.1, 0.5], armR: [-0.5, 0.9, 0.5] })],
-  slide: [pose({ hip: 5, pitch: -1.12, lean: 0.35, head: 0.5, legR: [0.55, 0.08, 0.06], legL: [0.15, 1.5, 0.25], armL: [-0.7, 0.9, 0.4], armR: [0.1, 1.2, 0.5], shift: 0 })],
+  tackle: [pose({ hip: 14, lean: 0.5, head: -0.25, legR: [1.3, 0.12, 0.12], legL: [-0.6, 1.4, 0.2], armL: [0.3, 1.1, 0.5], armR: [-0.5, 0.9, 0.5] })],
+  slide: [pose({ hip: 5, pitch: -1.12, lean: 0.35, head: 0.5, legR: [0.7, 0.04, 0.06], legL: [0.1, 1.9, 0.35], armL: [-0.7, 0.9, 0.4], armR: [0.1, 1.2, 0.5], shift: 0 })],
   chest: [pose({ hip: 19, lean: -0.34, head: 0.35, legL: [0.25, 0.4, 0.14], legR: [-0.25, 0.25, 0.14], armL: [-0.25, 1.15, 0.5], armR: [-0.25, 1.15, 0.5] })],
   header: [pose({ hip: 19.5, lift: 2.5, lean: 0.28, head: 0.35, legL: [-0.1, 1.2, 0.08], legR: [-0.45, 1.5, 0.08], armL: [0.5, 1.0, 0.8], armR: [0.5, 1.0, 0.8] })],
   throw: [pose({ hip: 19.4, lean: -0.14, legL: [0.3, 0.2, 0.08], legR: [-0.3, 0.3, 0.08], armL: [2.45, 0.35, 1.35], armR: [2.45, 0.35, 1.35] })],
@@ -116,10 +128,10 @@ const ANIMATIONS = {
   down: [pose({ hip: 3.2, pitch: 1.5, lean: 0, head: -0.4, legL: [0.15, 0.5, 0.2], legR: [-0.1, 0.15, 0.15], armL: [1.9, 0.8, 0.6], armR: [1.2, 0.9, 0.9] })],
   gk_dive: [
     pose({ hip: 14, lift: 1, pitch: 0.75, lean: 0.1, head: -0.4, legL: [-0.2, 0.7, 0.1], legR: [0.3, 0.9, 0.1], armL: [2.6, 0.35, 0.2], armR: [2.6, 0.35, 0.2] }),
-    pose({ hip: 10, lift: 2, pitch: 1.38, lean: 0, head: -0.6, legL: [-0.15, 0.25, 0.08], legR: [0.2, 0.55, 0.1], armL: [2.95, 0.16, 0.05], armR: [2.95, 0.16, 0.05] }),
+    pose({ hip: 10, lift: 2, pitch: 1.38, lean: -0.08, head: -0.6, legL: [-0.35, 0.3, 0.12], legR: [0.35, 0.8, 0.14], armL: [2.95, 0.16, 0.05], armR: [2.95, 0.16, 0.05] }),
   ],
   hold: [pose({ lean: 0.12, armL: [0.75, 0.22, 1.35], armR: [0.75, 0.22, 1.35] })],
-  ready: [pose({ hip: 17, lean: 0.42, head: -0.25, legL: [0.55, 1.0, 0.25], legR: [0.55, 1.0, 0.25], armL: [0.55, 0.75, 0.7], armR: [0.55, 0.75, 0.7] })],
+  ready: [pose({ hip: 15.8, lean: 0.55, head: -0.4, legL: [0.7, 1.3, 0.34], legR: [0.7, 1.3, 0.34], armL: [0.6, 0.95, 0.7], armR: [0.6, 0.95, 0.7] })],
 };
 
 // ───────────────────────── Скелет и тело ─────────────────────────
@@ -130,7 +142,9 @@ const ANIMATIONS = {
  */
 function buildBody(p) {
   const parts = [];
-  const cone = (a, b, ra, rb, zone, opts = {}) => parts.push({ a, b, ra, rb, zone, ...opts });
+  // `group` отделяет конечности друг от друга: по стыкам групп проходит разделительная линия.
+  let group = 'torso';
+  const cone = (a, b, ra, rb, zone, opts = {}) => parts.push({ a, b, ra, rb, zone, group, ...opts });
   const hip = [0, p.hip, 0];
 
   // Туловище: таз → талия → грудь, с наклоном и поворотом плеч.
@@ -140,13 +154,16 @@ function buildBody(p) {
   const spine = norm(sub(up(12), up(2)));
   const torso = { front, side, spine, collar: up(13.2) };
 
-  cone(up(0.4), up(2.6), 3.2, 2.95, 'shorts', { axes: torso, flat: 0.86 });
-  cone(up(3.1), up(8.6), 2.75, 3.75, 'shirt', { axes: torso, flat: 0.8, torso });
-  cone(up(8.6), up(11.4), 3.75, 3.35, 'shirt', { axes: torso, flat: 0.8, torso });
-  // Плечевой пояс — самая широкая часть силуэта.
-  cone(up(11.3, -3.5), up(11.3, 3.5), 2.15, 2.15, 'shirt', { torso });
-  cone(up(12.4), up(14.4), 1.3, 1.15, 'skin');
-  cone(up(12.5, 0, 0.75), up(12.5, 0, 0.75), 0.8, 0.8, 'trim');
+  // Таз и ягодицы дают объём в профиль.
+  cone(up(0.5), up(2.8), 3.45, 3.15, 'shorts', { axes: torso, flat: 1.15 });
+  cone(up(1, -1.3, -1.8), up(1, 1.3, -1.8), 2.3, 2.3, 'shorts');
+  cone(up(3.1), up(8.4), 3.0, 4.05, 'shirt', { axes: torso, flat: 1.18, torso });
+  cone(up(8.4), up(11.2), 4.05, 3.6, 'shirt', { axes: torso, flat: 1.18, torso });
+  // Грудь выдаётся вперёд, плечевой пояс — самая широкая часть силуэта.
+  cone(up(9.3, -1.5, 1.7), up(9.3, 1.5, 1.7), 2.6, 2.6, 'shirt', { torso });
+  cone(up(11.2, -3.7), up(11.2, 3.7), 2.4, 2.4, 'shirt', { torso });
+  cone(up(12.4), up(14.4), 1.55, 1.35, 'skin', { tone: SHADE });
+  cone(up(12.6, 0, 1), up(12.6, 0, 1), 0.85, 0.85, 'trim');
 
   // Голова.
   const neck = up(14.2);
@@ -156,8 +173,11 @@ function buildBody(p) {
   const hFront = norm(sub(headAt(0, 2.7, 1.15), center));
   const hUp = norm(sub(headAt(0, 3.7, 0.15), center));
   const head = { center, front: hFront, up: hUp };
-  cone(headAt(0, 2.1, 0.35), headAt(0, 3.4, 0), 2.35, 2.75, 'skin', { head });
-  cone(headAt(0, 2.7, 2.35), headAt(0, 2.4, 2.75), 0.55, 0.45, 'skin', { head });
+  group = 'head';
+  cone(headAt(0, 2.1, 0.35), headAt(0, 3.4, 0), 2.45, 2.85, 'skin', { head });
+  cone(headAt(0, 2.7, 2.45), headAt(0, 2.4, 2.85), 0.6, 0.5, 'skin', { head });
+  // Уши — теневыми пятнами на фоне волос.
+  for (const side of [-1, 1]) cone(headAt(side * 2.6, 2.7, 0), headAt(side * 2.6, 2.1, 0), 0.75, 0.6, 'skin', { tone: SHADE });
 
   // Руки.
   for (const [sx, arm] of [[-1, p.armL], [1, p.armR]]) {
@@ -167,32 +187,34 @@ function buildBody(p) {
       v = rotX(v, -(pitch + bend));
       return rotX(rotY(v, p.twist), p.lean);
     };
-    const shoulder = up(11.2, sx * 4.55);
+    group = sx < 0 ? 'armL' : 'armR';
+    const shoulder = up(11.1, sx * 4.9);
     const mid = add(shoulder, mul(dir(0), 3.6));
     const elbowAt = add(shoulder, mul(dir(0), 6.6));
     const wrist = add(elbowAt, mul(dir(elbow), 6));
-    cone(shoulder, mid, 1.85, 1.45, 'sleeve', { side: sx });
-    cone(mid, elbowAt, 1.2, 1.0, 'elbow');
-    cone(elbowAt, wrist, 1.05, 0.72, 'forearm');
-    cone(wrist, add(wrist, mul(dir(elbow), 1.1)), 0.95, 0.85, 'hand');
+    cone(shoulder, mid, 2.15, 1.75, 'sleeve', { side: sx });
+    cone(mid, elbowAt, 1.5, 1.25, 'elbow');
+    cone(elbowAt, wrist, 1.35, 0.95, 'forearm');
+    cone(wrist, add(wrist, mul(dir(elbow), 1.1)), 1.15, 1.05, 'hand');
   }
 
   // Ноги.
   for (const [sx, leg] of [[-1, p.legL], [1, p.legR]]) {
     const [pitch, knee, abduct] = leg;
     const dir = (angle) => rotX(rotZ([0, -1, 0], sx * abduct), -angle);
-    const top = add(hip, [sx * 1.95, 0.2, 0]);
+    group = sx < 0 ? 'legL' : 'legR';
+    const top = add(hip, [sx * 2.05, 0.2, 0]);
     const kneeAt = add(top, mul(dir(pitch), 9.4));
     const cuff = add(top, mul(dir(pitch), 5.4));
     const ankle = add(kneeAt, mul(dir(pitch - knee), 8.9));
-    cone(top, cuff, 2.4, 2.05, 'shorts');
-    cone(cuff, kneeAt, 1.7, 1.25, 'skin');
+    cone(top, cuff, 2.85, 2.5, 'shorts');
+    cone(cuff, kneeAt, 2.1, 1.55, 'skin');
     const calf = add(kneeAt, mul(dir(pitch - knee), 2.6));
-    cone(kneeAt, calf, 1.15, 1.5, 'socks');
-    cone(kneeAt, add(kneeAt, mul(dir(pitch - knee), 1.1)), 1.28, 1.35, 'trim');
-    cone(calf, ankle, 1.5, 0.95, 'socks');
+    cone(kneeAt, calf, 1.5, 1.95, 'socks');
+    cone(kneeAt, add(kneeAt, mul(dir(pitch - knee), 1.2)), 1.62, 1.75, 'trim');
+    cone(calf, ankle, 1.95, 1.25, 'socks');
     const toe = rotX(rotZ([0, 0, 1], sx * abduct), -(pitch - knee) * 0.85);
-    cone(add(ankle, [0, -0.35, 0]), add(ankle, add(mul(toe, 2.7), [0, -0.55, 0])), 1.2, 0.85, 'boots');
+    cone(add(ankle, [0, -0.3, -0.2]), add(ankle, add(mul(toe, 3.1), [0, -0.5, 0])), 1.55, 1.15, 'boots');
   }
 
   // Падения и броски: тело целиком поворачивается вокруг таза.
@@ -241,20 +263,20 @@ function sdCone(p, a, b, ra, rb) {
   return (Math.sqrt(x2 * a2 * il2) + y * rr) * il2 - ra;
 }
 
-/** Сплющивание: растягиваем пространство вдоль оси «вперёд» тела. */
+/** `flat` — глубина относительно ширины: пространство масштабируется вдоль оси «вперёд» тела. */
 function distance(part, p) {
   if (!part.flat) return sdCone(p, part.a, part.b, part.ra, part.rb);
   const f = part.axes.front;
   const d = dot(sub(p, part.a), f);
   const q = add(p, mul(f, d * (1 / part.flat - 1)));
-  return sdCone(q, part.a, part.b, part.ra, part.rb) * part.flat;
+  return sdCone(q, part.a, part.b, part.ra, part.rb) * Math.min(1, part.flat);
 }
 
 const VIEW_UP = [0, Math.cos(ELEVATION), -Math.sin(ELEVATION)];
 const TO_CAM = [0, Math.sin(ELEVATION), Math.cos(ELEVATION)];
 const RIGHT = [1, 0, 0];
 /** Свет сверху-слева и чуть спереди, в мировых осях камеры. */
-const LIGHT = norm(add(add(mul(RIGHT, -0.62), mul(VIEW_UP, 0.66)), mul(TO_CAM, 0.5)));
+const LIGHT = norm(add(add(mul(RIGHT, -0.62), mul(VIEW_UP, 0.66)), mul(TO_CAM, 0.72)));
 
 function intersect(part, origin, dir) {
   const mid = mul(add(part.a, part.b), 0.5);
@@ -289,10 +311,10 @@ function classify(part, hit) {
     const rel = sub(hit, part.head.center);
     const y = dot(rel, part.head.up);
     const z = dot(rel, part.head.front);
-    // Шапка волос: макушка, затылок, виски; лицо открыто.
-    return y > 1.55 || (z < 0.2 && y > -0.9) || (z < -1.2 && y > -1.9) ? { zone: 'hair' } : { zone: part.zone };
+    // Причёска: чёлка, макушка, затылок и виски; лицо открыто.
+    return y > 1.35 || (z < 0.4 && y > -0.7) || (z < -1 && y > -2) ? { zone: 'hair' } : { zone: part.zone };
   }
-  if (!part.torso) return { zone: part.zone, u: part.side ?? 0 };
+  if (!part.torso) return { zone: part.zone, u: part.side ?? 0, tone: part.tone };
   const t = part.torso;
   const rel = sub(hit, t.collar);
   const down = -dot(rel, t.spine);
@@ -326,10 +348,10 @@ function renderCell(body, yaw, wanted) {
   // Поза, не влезающая от обычной точки опоры (подкат, падение), сдвигается внутри ячейки,
   // а не мельчает; масштаб уменьшается, только если фигура больше самой ячейки.
   const extent = [0, 1, 2, 3].map((k) => (k % 2 ? Math.max : Math.min)(...boxes.map((box) => box[k])));
-  const scale = Math.min(wanted, (CELL_W - 3) / (extent[1] - extent[0]), (CELL_H - 3) / (extent[3] - extent[2]));
+  const scale = Math.min(wanted, (CELL_W - 5) / (extent[1] - extent[0]), (CELL_H - 5) / (extent[3] - extent[2]));
   const fit = (low, high) => (low > 0 ? low : high < 0 ? high : 0);
-  const dx = Math.round(fit(1 - ANCHOR_X - extent[0] * scale, CELL_W - 2 - ANCHOR_X - extent[1] * scale));
-  const dy = Math.round(fit(1 - ANCHOR_Y + extent[3] * scale, CELL_H - 2 - ANCHOR_Y + extent[2] * scale));
+  const dx = Math.round(fit(2 - ANCHOR_X - extent[0] * scale, CELL_W - 3 - ANCHOR_X - extent[1] * scale));
+  const dy = Math.round(fit(2 - ANCHOR_Y + extent[3] * scale, CELL_H - 3 - ANCHOR_Y + extent[2] * scale));
 
   const W = CELL_W * SUPER;
   const H = CELL_H * SUPER;
@@ -354,7 +376,7 @@ function renderCell(body, yaw, wanted) {
       if (which < 0) continue;
       const hit = add(origin, mul(dir, best));
       const n = normal(parts[which], hit);
-      samples[sy * W + sx] = { ...classify(parts[which], hit), light: Math.max(0, dot(n, LIGHT)), depth: best };
+      samples[sy * W + sx] = { ...classify(parts[which], hit), group: parts[which].group, light: Math.max(0, dot(n, LIGHT)), depth: best };
     }
   }
 
@@ -379,31 +401,58 @@ function renderCell(body, yaw, wanted) {
       for (const g of groups.values()) if (g.length > list.length) list = g;
       const avg = (key) => list.reduce((sum, s) => sum + (s[key] ?? 0), 0) / list.length;
       const light = avg('light');
-      const tone = light > 0.8 ? 4 : light > 0.4 ? 3 : light > 0.14 ? 2 : 1;
+      const zone = list[0].zone;
+      // Лицо остаётся светлым почти со всех сторон: так голова читается на мелком спрайте.
+      const threshold = zone === 'skin' && list[0].group === 'head' ? FACE_SHADOW_LIGHT : SHADOW_LIGHT;
+      let tone = list[0].tone ?? (light < threshold ? SHADE : BASE);
+      if (light > SHINE_LIGHT && SHINE_ZONES.has(zone)) tone = SHINE;
       // Угол нельзя усреднять (разрыв на спине) — берём средний по порядку подпиксель.
       const mid = list[list.length >> 1];
-      cell[y * CELL_W + x] = { zone: list[0].zone, tone, u: mid.u ?? 0, v: avg('v'), depth: avg('depth') };
+      cell[y * CELL_W + x] = { zone, tone, group: list[0].group, u: mid.u ?? 0, v: avg('v'), depth: avg('depth') };
     }
   }
-  return { cell: outline(cell), scale, dx, dy };
+  return { cell: outline(despeckle(cell)), scale, dx, dy };
 }
 
-/** Мягкий цветной контур: по теневой стороне силуэта и там, где одна часть тела перекрывает другую. */
+const NEIGHBOURS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+function around(cell, x, y) {
+  return NEIGHBOURS.map(([ox, oy]) => {
+    const nx = x + ox;
+    const ny = y + oy;
+    return nx < 0 || ny < 0 || nx >= CELL_W || ny >= CELL_H ? null : cell[ny * CELL_W + nx];
+  });
+}
+
+/** Убирает зерно: одиночный пиксель чужого тона внутри своей зоны берёт тон соседей. */
+function despeckle(cell) {
+  return cell.map((c, i) => {
+    if (!c) return null;
+    const same = around(cell, i % CELL_W, (i / CELL_W) | 0).filter((n) => n && n.zone === c.zone);
+    if (same.length < 2 || same.some((n) => n.tone === c.tone)) return c;
+    return { ...c, tone: same[0].tone };
+  });
+}
+
+/**
+ * Обводка. Внутри — тонкий разделитель на дальнем из двух пикселей, где сходятся разные конечности,
+ * и по поясу; снаружи — сплошной 1px тёмный контур вокруг всего силуэта.
+ */
 function outline(cell) {
-  const at = (x, y) => (x < 0 || y < 0 || x >= CELL_W || y >= CELL_H ? null : cell[y * CELL_W + x]);
   const out = cell.slice();
-  for (let y = 0; y < CELL_H; y++) {
-    for (let x = 0; x < CELL_W; x++) {
-      const c = at(x, y);
-      if (c) {
-        const occluded = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)]
-          .some((n) => n && c.depth - n.depth > 2.2);
-        if (occluded) out[y * CELL_W + x] = { ...c, tone: 1 };
-        continue;
-      }
-      // Снаружи — только справа и снизу (теневая сторона при свете сверху-слева).
-      const source = at(x - 1, y) ?? at(x, y - 1);
-      if (source) out[y * CELL_W + x] = { ...source, tone: 0 };
+  for (let i = 0; i < cell.length; i++) {
+    const c = cell[i];
+    const x = i % CELL_W;
+    const y = (i / CELL_W) | 0;
+    const near = around(cell, x, y);
+    if (c) {
+      const behind = near.some((n) => n && n.group !== c.group && c.depth - n.depth > 0.9) ||
+        near.some((n) => n && c.depth - n.depth > 3);
+      const waist = c.zone === 'shorts' && near[2] && (near[2].zone === 'shirt');
+      if (behind || waist) out[i] = { ...c, tone: LINE };
+    } else {
+      const source = near.find((n) => n);
+      if (source) out[i] = { zone: 'ink', tone: BASE, depth: source.depth };
     }
   }
   return out;
