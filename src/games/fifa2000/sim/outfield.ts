@@ -1,3 +1,4 @@
+import { CUE_SLIDE } from './cues';
 import { PITCH_CY, PITCH_H, PITCH_W } from '../core/constants';
 import type { Footballer } from './footballer';
 import type { MatchState, TeamState } from './matchState';
@@ -529,7 +530,7 @@ function pressCarrier(m: MatchState, p: Footballer, team: TeamState, dt: number)
   if (d < PRESS_TACKLE_DIST) {
     if (m.rng.chance(3.2 * eagerness * dt)) standTackle(m, p);
   } else if (d < 36 && c.speed > 105 && !near && m.rng.chance(0.35 * eagerness * p.n.agg * dt)) {
-    p.trySlide(bx + c.vx * 0.15, by + c.vy * 0.15);
+    if (p.trySlide(bx + c.vx * 0.15, by + c.vy * 0.15)) m.cues.push(CUE_SLIDE, p.x, 1);
   }
 }
 

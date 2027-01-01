@@ -1,3 +1,5 @@
+import { type ConsoleAudio, VOLUME_STEPS, type VolumeChannel } from '../../../console/audio';
+import { UI_BACK, UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
 import { VIEW_H, VIEW_W } from '../core/constants';
 import type { InputManager } from '../../../console/input';
 import { PixelFont } from '../../../console/pixelFont';
@@ -15,16 +17,20 @@ const WEATHER_LABEL: Readonly<Record<WeatherType, string>> = {
 };
 const LABELS = [
   'RESUME', 'FORMATION', 'STYLE', 'DIFFICULTY', 'WEATHER', 'HALF LENGTH',
-  'OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'NEW MATCH',
+  'OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'AUDIO', 'NEW MATCH',
   'EXIT TO CONSOLE',
 ] as const;
 const RESUME = 0;
 const FIRST_TOGGLE = 6;
 const EXIT = LABELS.length - 1;
 const NEW_MATCH = EXIT - 1;
+const AUDIO = NEW_MATCH - 1;
+const AUDIO_LABELS = ['MASTER VOLUME', 'CROWD VOLUME', 'SFX VOLUME', 'SOUND', 'BACK'] as const;
+const AUDIO_MUTE = 3;
+const AUDIO_BACK = 4;
 
 const ROW_H = 16;
-const TOP = 80;
+const TOP = 76;
 const LEFT = 208;
 const VALUE_X = 342;
 const WIDTH = 224;
@@ -40,8 +46,14 @@ export class PauseMenu {
   private readonly yellow = new PixelFont('#ffe14a');
   private readonly grey = new PixelFont('#8890a8');
 
+  /** Открыто подменю звука. */
+  private inAudio = false;
+
+  constructor(private readonly audio: ConsoleAudio) {}
+
   open(): void {
     this.cursor = 0;
+    this.inAudio = false;
   }
 
   update(input: InputManager, sim: MatchSim): MenuAction {
@@ -51,15 +63,47 @@ export class PauseMenu {
     const stepY = y !== this.lastY ? y : 0;
     this.lastX = x;
     this.lastY = y;
-    if (stepY !== 0) this.cursor = (this.cursor + stepY + LABELS.length) % LABELS.length;
+    const count = this.inAudio ? AUDIO_LABELS.length : LABELS.length;
+    if (stepY !== 0) {
+      this.cursor = (this.cursor + stepY + count) % count;
+      this.audio.ui(UI_MOVE);
+    }
     const press = input.A.justPressed || input.B.justPressed || input.C.justPressed;
+    if (this.inAudio) {
+      this.updateAudio(stepX, press);
+      return 'none';
+    }
+    if (press || stepX !== 0) this.audio.ui(UI_SELECT);
+    if (press && this.cursor === AUDIO) {
+      this.inAudio = true;
+      this.cursor = 0;
+      return 'none';
+    }
     if (press && this.cursor === RESUME) return 'resume';
     if (press && this.cursor === NEW_MATCH) return 'newMatch';
     if (press && this.cursor === EXIT) return 'exit';
     const step = stepX !== 0 ? stepX : press ? 1 : 0;
-    if (step === 0 || this.cursor === RESUME || this.cursor >= NEW_MATCH) return 'none';
+    if (step === 0 || this.cursor === RESUME || this.cursor >= AUDIO) return 'none';
     this.change(sim, step > 0 ? 1 : -1);
     return 'changed';
+  }
+
+  private updateAudio(stepX: number, press: boolean): void {
+    if (this.cursor === AUDIO_BACK) {
+      if (!press) return;
+      this.inAudio = false;
+      this.cursor = AUDIO;
+      this.audio.ui(UI_BACK);
+    } else if (this.cursor === AUDIO_MUTE) {
+      if (stepX === 0 && !press) return;
+      this.audio.toggleMute();
+      this.audio.ui(UI_SELECT);
+    } else {
+      const step = stepX !== 0 ? stepX : press ? 1 : 0;
+      if (step === 0) return;
+      this.audio.changeVolume(this.cursor as VolumeChannel, step);
+      this.audio.ui(UI_MOVE);
+    }
   }
 
   private change(sim: MatchSim, step: 1 | -1): void {
@@ -95,6 +139,10 @@ export class PauseMenu {
     this.white.drawCentered(ctx, 'PAUSE', VIEW_W / 2, 40, 4);
     ctx.fillStyle = 'rgba(232,184,32,0.28)';
     ctx.fillRect(LEFT - 6, TOP + this.cursor * ROW_H - 3, WIDTH + 12, ROW_H);
+    if (this.inAudio) {
+      this.renderAudio(ctx);
+      return;
+    }
     for (let i = 0; i < LABELS.length; i++) {
       const y = TOP + i * ROW_H;
       const font = i === this.cursor ? this.yellow : this.white;
@@ -116,10 +164,27 @@ export class PauseMenu {
           font.draw(ctx, 'MIN', font.drawInt(ctx, m.rules.halfMinutes, VALUE_X, y) + 4, y);
           break;
         default:
-          if (i >= FIRST_TOGGLE && i < NEW_MATCH) {
+          if (i >= FIRST_TOGGLE && i < AUDIO) {
             const on = m.rules[TOGGLES[i - FIRST_TOGGLE]];
             (on ? font : this.grey).draw(ctx, on ? 'ON' : 'OFF', VALUE_X, y);
           }
+      }
+    }
+  }
+
+  private renderAudio(ctx: CanvasRenderingContext2D): void {
+    for (let i = 0; i < AUDIO_LABELS.length; i++) {
+      const y = TOP + i * ROW_H;
+      const font = i === this.cursor ? this.yellow : this.white;
+      font.draw(ctx, AUDIO_LABELS[i], LEFT, y);
+      if (i === AUDIO_MUTE) {
+        font.draw(ctx, this.audio.muted ? 'OFF' : 'ON', VALUE_X, y);
+      } else if (i < AUDIO_MUTE) {
+        const value = this.audio.volume(i as VolumeChannel);
+        for (let k = 0; k < VOLUME_STEPS; k++) {
+          ctx.fillStyle = k < value ? (i === this.cursor ? '#ffe14a' : '#f4f4f8') : '#3a3f5c';
+          ctx.fillRect(VALUE_X + k * 9, y, 7, 8);
+        }
       }
     }
   }

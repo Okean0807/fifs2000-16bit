@@ -1,13 +1,15 @@
 import type { Formation, MatchRequest, MatchResult } from '../types/contracts';
 import type { InputManager } from '../../../console/input';
 import {
-  BOARD_DIST, GOAL_AREA_HALF_W, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W,
+  BOARD_DIST, GOAL_AREA_HALF_W, GOAL_H, GOAL_HALF_W, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W,
 } from '../core/constants';
 import { BALL_R } from './ball';
 import { bestDefender, controlHuman } from './control';
+import { CUE_BOUNCE, CUE_CHANCE, CUE_GOAL, CUE_NET, CUE_POST, CUE_WHISTLE } from './cues';
 import { resolveBodies, resolveSlides, resolveTouches } from './duel';
 import { EVENT_GOAL } from './eventLog';
 import type { Footballer } from './footballer';
+import type { GoalFrame } from './goal';
 import { FORMATION_CYCLE } from './formations';
 import { keeperContact, thinkKeeper } from './keeper';
 import { MatchState, SHOT_OPEN, SHOT_OWN_GOAL } from './matchState';
@@ -24,6 +26,10 @@ const OUT_PAUSE = 0.7;
 const BREAK_PAUSE = 3;
 const PROTECT_TIME = 0.9;
 const AUTO_SWITCH_DIST = 260;
+
+/** Удар, прошедший в пределах этого окна у ворот, — момент. */
+const CHANCE_HALF_W = GOAL_HALF_W + 70;
+const CHANCE_HEIGHT = GOAL_H + 40;
 
 const DRIBBLE_DIST = 8;
 const DRIBBLE_SPRINT_DIST = 12;
@@ -305,6 +311,8 @@ export class MatchSim {
       }
       if (m.owner < 0) this.checkBounds();
     }
+    if (ball.thud > 45) m.cues.push(CUE_BOUNCE, ball.x, ball.thud / 220);
+    ball.thud = 0;
     if (m.phase === 'play' && !m.shootout) resolveTouches(m);
   }
 
@@ -348,6 +356,8 @@ export class MatchSim {
     const ball = m.ball;
     const inLeft = m.leftGoal.collide(ball);
     const inRight = m.rightGoal.collide(ball);
+    this.soundGoal(m.leftGoal);
+    this.soundGoal(m.rightGoal);
     if (m.phase !== 'play') return;
 
     if (inLeft || inRight) {
@@ -358,6 +368,9 @@ export class MatchSim {
     const overGoal = ball.x < -BALL_R || ball.x > PITCH_W + BALL_R;
     if (!overTouch && !overGoal) return;
     if (m.leftGoal.ballInside || m.rightGoal.ballInside) return;
+    if (overGoal && m.shotTimer > 0 && Math.abs(ball.y - PITCH_CY) < CHANCE_HALF_W && ball.z < CHANCE_HEIGHT) {
+      m.cues.push(CUE_CHANCE, ball.x, 1);
+    }
     if (m.shootout) {
       recordKick(m, false);
       return;
@@ -377,9 +390,20 @@ export class MatchSim {
     }
   }
 
+  private soundGoal(goal: GoalFrame): void {
+    const m = this.state;
+    if (goal.woodwork > 30) {
+      m.cues.push(CUE_POST, m.ball.x, goal.woodwork / 300);
+      if (m.shotTimer > 0) m.cues.push(CUE_CHANCE, m.ball.x, 1);
+    }
+    if (goal.netting > 30) m.cues.push(CUE_NET, m.ball.x, goal.netting / 300);
+    goal.woodwork = goal.netting = 0;
+  }
+
   private scoreGoal(side: 0 | 1): void {
     const m = this.state;
     if (m.shootout) {
+      m.cues.push(CUE_GOAL, m.ball.x, 1);
       recordKick(m, true);
       return;
     }
@@ -400,6 +424,7 @@ export class MatchSim {
     const assist = assisted ? m.players[m.assist].squadIndex : -1;
     m.lastScorer = scorer;
     m.ownGoal = kind === SHOT_OWN_GOAL;
+    m.cues.push(CUE_GOAL, m.ball.x, 1);
     m.log.add(EVENT_GOAL, logMinute(m), side, m.players[scorer].squadIndex, assist, kind);
     this.restartSide = side === 0 ? 1 : 0;
 
@@ -427,6 +452,7 @@ export class MatchSim {
       }
     }
     m.resumePlay();
+    m.cues.push(CUE_WHISTLE, PITCH_CX, 1);
     m.owner = m.receiver = -1;
     m.noRetouch = m.assist = m.passer = -1;
     this.lastPossession = -1;

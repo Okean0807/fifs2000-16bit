@@ -1,5 +1,7 @@
 import type { ConsoleHost } from '../../console/cartridge';
+import { MatchAudio } from './audio/matchAudio';
 import { createExhibition } from './data/exhibition';
+import { UI_BACK, UI_SELECT } from '../../console/uiSounds';
 import { Camera } from './render/camera';
 import { MatchRenderer } from './render/matchRenderer';
 import type { PlayerMaster } from './render/sprites';
@@ -22,7 +24,8 @@ export class Session {
   // Команды в выставочном матче не меняются, поэтому рендерер переживает новый матч.
   private readonly renderer: MatchRenderer;
   private readonly hud: Hud;
-  private readonly menu = new PauseMenu();
+  private readonly menu: PauseMenu;
+  private readonly sound: MatchAudio;
   private paused = false;
 
   constructor(private readonly host: ConsoleHost, master: PlayerMaster) {
@@ -38,6 +41,8 @@ export class Session {
     this.sim = createSim(defaults.seed, settings);
     this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
+    this.menu = new PauseMenu(host.audio);
+    this.sound = new MatchAudio(host.audio);
     this.camera.mode = settings.camera;
     this.camera.snapTo(this.sim.state.ball.x, this.sim.state.ball.y);
     host.input.view = this.camera;
@@ -58,17 +63,23 @@ export class Session {
     if (input.start.justPressed) {
       this.paused = !this.paused;
       this.menu.open();
+      this.host.audio.ui(this.paused ? UI_SELECT : UI_BACK);
+      this.host.audio.duck(this.paused);
     }
     if (this.paused) {
       const action = this.menu.update(input, this.sim);
       if (action === 'changed') this.save();
-      else if (action === 'resume') this.paused = false;
+      else if (action === 'resume') {
+        this.paused = false;
+        this.host.audio.duck(false);
+      }
       else if (action === 'newMatch') this.newMatch();
       else if (action === 'exit') this.host.returnToLauncher();
       return;
     }
     this.sim.update(dt, input);
     this.renderer.update(dt, m);
+    this.sound.update(dt, m);
     const b = m.ball;
     const look = m.phase !== 'setPiece' ? 0 : m.setKind === 'corner' ? AIM_LOOK_CORNER : AIM_LOOK;
     this.camera.follow(b.x + m.aimX * look, b.y + m.aimY * look, b.vx, b.vy);
@@ -102,6 +113,8 @@ export class Session {
     const m = this.sim.state;
     this.renderer.reset();
     this.hud.reset();
+    this.sound.reset();
+    this.host.audio.duck(false);
     this.paused = false;
     this.camera.snapTo(m.ball.x, m.ball.y);
   }

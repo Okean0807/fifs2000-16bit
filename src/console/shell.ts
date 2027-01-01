@@ -1,3 +1,4 @@
+import { AudioMixer } from './audioMixer';
 import type { ConsoleHost, GameCartridge, LauncherSlot } from './cartridge';
 import { SCREEN_H, SCREEN_W } from './config';
 import type { InputManager } from './input';
@@ -20,6 +21,7 @@ export class ConsoleShell implements ConsoleHost {
   private closing = false;
   private readonly saves = new ConsoleStorage();
   storage: CartridgeStorage = this.saves.scope('console');
+  readonly audio = new AudioMixer(this.saves.scope('console'));
 
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
@@ -27,7 +29,8 @@ export class ConsoleShell implements ConsoleHost {
     slots: readonly LauncherSlot[],
     readonly touch: boolean,
   ) {
-    this.launcher = new Launcher(slots, touch);
+    this.audio.attach(window);
+    this.launcher = new Launcher(slots, touch, this.audio);
     this.loop = new GameLoop((dt) => this.update(dt), (alpha) => this.render(alpha));
   }
 
@@ -50,6 +53,9 @@ export class ConsoleShell implements ConsoleHost {
 
   private update(dt: number): void {
     this.input.poll();
+    // Геймпад не порождает событий DOM: будим звук по его кнопкам.
+    if (this.input.C.justPressed || this.input.B.justPressed || this.input.start.justPressed) this.audio.unlock();
+    this.audio.update();
     if (this.active === null) {
       const chosen = this.launcher.update(dt, this.input);
       if (chosen !== null) this.launch(chosen);
@@ -76,6 +82,8 @@ export class ConsoleShell implements ConsoleHost {
 
   private close(): void {
     this.active?.destroy();
+    // Страховка: ни один звук не переживает свой картридж.
+    this.audio.unload();
     this.active = null;
     this.closing = false;
     this.storage = this.saves.scope('console');

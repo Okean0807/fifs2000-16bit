@@ -1,3 +1,4 @@
+import type { ConsoleAudio } from './audio';
 import type { InputManager } from './input';
 import type { CartridgeStorage } from './storage';
 
@@ -16,6 +17,8 @@ export interface ConsoleHost {
   readonly touch: boolean;
   /** Сохранения запущенного картриджа, в его пространстве имён. */
   readonly storage: CartridgeStorage;
+  /** Микшер консоли. Банк картриджа выгружается в `destroy()`. */
+  readonly audio: ConsoleAudio;
   /** Закрыть картридж. Оболочка вызовет `destroy()` после текущего `update()`. */
   returnToLauncher(): void;
 }

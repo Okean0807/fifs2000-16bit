@@ -1,7 +1,11 @@
 import type { ConsoleHost, GameCartridge } from '../../console/cartridge';
 import { PixelFont } from '../../console/pixelFont';
+import { FIFA_SOUNDS } from './audio/bank';
 import { loadPlayerMaster } from './render/sprites';
 import { Session } from './session';
+
+/** Замены синтеза живыми записями: см. `public/assets/fifa2000/audio/manifest.json`. */
+const SOUND_MANIFEST = `${import.meta.env.BASE_URL}assets/fifa2000/audio/manifest.json`;
 
 /** Картридж №1. */
 export class Fifa2000 implements GameCartridge {
@@ -22,9 +26,14 @@ export class Fifa2000 implements GameCartridge {
     this.font = new PixelFont('#ffffff');
     const loading = new AbortController();
     this.loading = loading;
-    loadPlayerMaster(loading.signal)
-      .then((master) => {
-        if (!loading.signal.aborted) this.start(new Session(host, master));
+    Promise.all([
+      loadPlayerMaster(loading.signal),
+      host.audio.loadBank(FIFA_SOUNDS, SOUND_MANIFEST, loading.signal),
+    ])
+      .then(([master, bank]) => {
+        if (loading.signal.aborted) return;
+        host.audio.use(bank);
+        this.start(new Session(host, master));
       })
       .catch((error: unknown) => {
         if (loading.signal.aborted) return;
@@ -55,6 +64,7 @@ export class Fifa2000 implements GameCartridge {
     this.loading = null;
     this.session?.destroy();
     this.session = null;
+    this.host?.audio.unload();
     this.host = null;
     this.font = null;
     if (import.meta.env.DEV) Reflect.deleteProperty(window, 'game');

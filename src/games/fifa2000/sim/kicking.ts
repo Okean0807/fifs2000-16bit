@@ -1,3 +1,4 @@
+import { CUE_HEADER, CUE_LOB, CUE_PASS, CUE_SHOT } from './cues';
 import { GOAL_HALF_W, PITCH_CY, PITCH_H, PITCH_W } from '../core/constants';
 import type { Footballer } from './footballer';
 import { type MatchState, SHOT_FREE_KICK, SHOT_HEADER, SHOT_OPEN, SHOT_PENALTY } from './matchState';
@@ -136,6 +137,7 @@ function kickTo(
   const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.pas, 0.16);
   const speed = groundSpeed(d, arrive) * (1 + m.rng.spread() * 0.12 * (1 - p.n.pas));
   p.turnTo(dx, dy);
+  m.cues.push(CUE_PASS, m.ball.x, speed / 320);
   m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, lift, aftertouch, receiver);
 }
 
@@ -184,6 +186,7 @@ export function lobTo(m: MatchState, p: Footballer, x: number, y: number, receiv
   const speed = Math.min(430, (d / ((2 * vz) / 300)) * 1.12) * (1 + m.rng.spread() * 0.16 * (1 - p.n.pas));
   const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.pas, 0.2);
   p.turnTo(dx, dy);
+  m.cues.push(CUE_LOB, m.ball.x, speed / 400);
   m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, vz, AFTERTOUCH_LOB, receiver);
 }
 
@@ -231,6 +234,7 @@ export function chargedLob(
 
 /** Пас «в никуда» по направлению, когда в секторе никого нет. */
 export function kickForward(m: MatchState, p: Footballer, speed: number, lift: number): void {
+  m.cues.push(speed > 300 ? CUE_LOB : CUE_PASS, m.ball.x, speed / 380);
   m.release(p, p.faceX * speed, p.faceY * speed, lift, 0, -1);
 }
 
@@ -239,6 +243,7 @@ export function clearBall(m: MatchState, p: Footballer): void {
   const dir = m.teams[p.team].dir;
   const wide = p.y < PITCH_CY ? -0.45 : 0.45;
   p.turnTo(dir, wide + m.rng.spread() * 0.4);
+  m.cues.push(CUE_LOB, m.ball.x, 0.9);
   m.release(p, p.faceX * 330, p.faceY * 330, 190, 0, -1);
 }
 
@@ -294,6 +299,7 @@ function strike(
     lift = liftFor(high, dist, speed);
   }
   p.turnTo(ux, uy);
+  m.cues.push(CUE_SHOT, m.ball.x, power);
   m.release(
     p, (ux * cos - uy * sin) * speed, (ux * sin + uy * cos) * speed, lift, AFTERTOUCH_SHOT, -1,
   );
@@ -315,6 +321,7 @@ export function freeKickShot(
   const speed = (330 + 130 * power) * (0.85 + 0.2 * p.n.pow) * soft;
   const lift = liftFor(z + m.rng.spread() * 14 * (1.25 - skill) * errorScale, dist, speed);
   p.turnTo(ux, uy);
+  m.cues.push(CUE_SHOT, m.ball.x, power);
   m.release(p, (ux * cos - uy * sin) * speed, (ux * sin + uy * cos) * speed, lift, AFTERTOUCH_SHOT, -1);
   m.ball.spin = spin;
   markShot(m, p, SHOT_FREE_KICK, 0.12 + stingOf(m, p, dist, power, true));
@@ -331,6 +338,7 @@ export function penaltyShot(m: MatchState, p: Footballer, side: number, high: bo
   const dist = Math.sqrt(dx * dx + dy * dy);
   const speed = 340 + 130 * power;
   p.turnTo(dx, dy);
+  m.cues.push(CUE_SHOT, m.ball.x, power);
   m.release(p, (dx / dist) * speed, (dy / dist) * speed, liftFor(Math.max(1, z), dist, speed), 0, -1);
   markShot(m, p, SHOT_PENALTY, 0);
 }
@@ -393,6 +401,7 @@ export function headerShot(m: MatchState, p: Footballer): void {
   const dy = PITCH_CY + m.rng.spread() * (GOAL_HALF_W - 6) - m.ball.y;
   const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.hea, 0.3);
   const speed = 200 + 130 * p.n.hea;
+  m.cues.push(CUE_HEADER, m.ball.x, 1);
   m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, -10 + m.rng.spread() * 40, 0, -1);
   markShot(m, p, SHOT_HEADER, 0);
   p.show('header');

@@ -51,6 +51,9 @@ export class Ball {
   surface: Surface = SURFACES.clear;
   puddles: Float32Array | null = null;
 
+  /** Самый сильный отскок за шаг, u/с; читает и обнуляет `MatchSim`. */
+  thud = 0;
+
   /** Пройденный путь — фаза анимации вращения. */
   rolled = 0;
 
@@ -134,6 +137,7 @@ export class Ball {
         this.z = 0;
         if (this.vz < -MIN_BOUNCE_VZ) {
           const soft = this.wet() ? PUDDLE_BOUNCE : 1;
+          if (-this.vz > this.thud) this.thud = -this.vz;
           this.vz = -this.vz * BOUNCE * this.surface.bounce * soft;
           this.vx *= BOUNCE_GRIP;
           this.vy *= BOUNCE_GRIP;

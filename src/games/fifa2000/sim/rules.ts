@@ -1,4 +1,5 @@
 import { PITCH_CX, PITCH_CY } from '../core/constants';
+import { CUE_OUTRAGE } from './cues';
 import { EVENT_CARD, EVENT_INJURY } from './eventLog';
 import type { Footballer } from './footballer';
 import { inOwnBox } from './keeper';
@@ -47,6 +48,8 @@ export function judgeContact(
     );
     m.ball.stop();
     if (m.rules.cards) showCard(m, offender, severity, denied);
+    // Свист трибун — за грубость или карточку.
+    if (m.cardIndex >= 0 || severity > 0.6) m.cues.push(CUE_OUTRAGE, victim.x, severity);
   }
   if (hurt) injure(m, victim, severity);
   return whistle;

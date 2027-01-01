@@ -1,3 +1,4 @@
+import { CUE_SLIDE } from './cues';
 import type { InputManager } from '../../../console/input';
 import type { Footballer } from './footballer';
 import type { MatchState } from './matchState';
@@ -130,7 +131,7 @@ function defend(m: MatchState, p: Footballer, input: InputManager): void {
   }
   if (input.A.justPressed) {
     const held = input.dirX * input.dirX + input.dirY * input.dirY > 0.04;
-    p.trySlide(held ? input.dirX : p.faceX, held ? input.dirY : p.faceY);
+    if (p.trySlide(held ? input.dirX : p.faceX, held ? input.dirY : p.faceY)) m.cues.push(CUE_SLIDE, p.x, 1);
     return;
   }
   if (input.C.justPressed) standTackle(m, p);

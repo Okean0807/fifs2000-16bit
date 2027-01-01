@@ -3,6 +3,7 @@ import type {
 } from '../types/contracts';
 import { PITCH_CX, PITCH_W } from '../core/constants';
 import { Ball } from './ball';
+import { CUE_TOUCH, CUE_WHISTLE, CUE_WHISTLE_FULL, CUE_WHISTLE_HALF, CueQueue } from './cues';
 import { EventLog } from './eventLog';
 import { type BodyEnv, Footballer } from './footballer';
 import { FORMATIONS, type Slot } from './formations';
@@ -87,6 +88,7 @@ function findPlayer(team: TeamData, id: string): PlayerData {
 
 export class MatchState {
   readonly ball = new Ball();
+  readonly cues = new CueQueue();
   readonly players: Footballer[] = [];
   readonly teams: readonly [TeamState, TeamState];
   readonly rng: Rng;
@@ -333,6 +335,9 @@ export class MatchState {
   }
 
   stopPlay(phase: MatchPhase, pause: number, notice: string): void {
+    if (phase === 'out' || phase === 'foul') this.cues.push(CUE_WHISTLE, this.ball.x, 1);
+    else if (phase === 'break') this.cues.push(CUE_WHISTLE_HALF, PITCH_CX, 1);
+    else if (phase === 'fullTime') this.cues.push(CUE_WHISTLE_FULL, PITCH_CX, 1);
     this.phase = phase;
     this.phaseTimer = pause;
     this.owner = this.receiver = -1;
@@ -531,6 +536,10 @@ export class MatchState {
 
   /** Мяч выбит у владельца и свободен. */
   spill(vx: number, vy: number, vz: number, toucher: Footballer): void {
+    // Касание вратаря озвучивает сейв.
+    if (toucher.index % 11 !== 0) {
+      this.cues.push(CUE_TOUCH, this.ball.x, Math.sqrt(vx * vx + vy * vy) / 320);
+    }
     if (this.offsideMask !== 0 && this.players[this.lastTouch].team === toucher.team) this.snapshotOffside(toucher);
     this.noRetouch = -1;
     this.ball.kick(vx, vy, vz, 0, 1);

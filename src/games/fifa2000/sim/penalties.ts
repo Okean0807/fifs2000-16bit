@@ -1,6 +1,7 @@
 import type { InputManager } from '../../../console/input';
 import { PENALTY_AREA_D, PITCH_CX, PITCH_CY, PITCH_W } from '../core/constants';
 import type { Footballer } from './footballer';
+import { CUE_WHISTLE } from './cues';
 import { penaltyShot } from './kicking';
 import { MAX_SHOOTOUT_KICKS, type MatchState } from './matchState';
 
@@ -81,6 +82,7 @@ export function updatePenalty(
     m.setReady = true;
     m.setTimer = 0;
     keeper.place(team.targetGoalX - team.dir * 6, PITCH_CY, -team.dir);
+    m.cues.push(CUE_WHISTLE, m.setX, 1);
   }
   taker.place(sx, m.setY, team.dir);
 

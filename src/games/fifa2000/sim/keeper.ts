@@ -1,6 +1,7 @@
 import {
   GOAL_H, GOAL_HALF_W, PENALTY_AREA_D, PENALTY_AREA_HALF_W, PITCH_CY,
 } from '../core/constants';
+import { CUE_CHANCE, CUE_SAVE } from './cues';
 import type { Footballer } from './footballer';
 import type { MatchState, TeamState } from './matchState';
 import { judgeContact } from './rules';
@@ -242,6 +243,7 @@ function savePenalty(m: MatchState, gk: Footballer, team: TeamState, dy: number)
 
 /** Переводит мяч на угловой: верхний — над перекладиной, крайний — мимо стойки. */
 function tipBehind(m: MatchState, gk: Footballer, team: TeamState): void {
+  cueSave(m);
   const ball = m.ball;
   const depth = Math.max(1, Math.abs(ball.x - team.ownGoalX));
   const off = ball.y - PITCH_CY;
@@ -256,11 +258,21 @@ function tipBehind(m: MatchState, gk: Footballer, team: TeamState): void {
 }
 
 function parry(m: MatchState, gk: Footballer, team: TeamState, dy: number): void {
+  cueSave(m);
   const side = dy === 0 ? m.rng.spread() : Math.sign(dy);
   m.spill(team.dir * (60 + 90 * m.rng.next()), side * (40 + 130 * m.rng.next()), 30 + 50 * m.rng.next(), gk);
 }
 
+/** Перчатки по мячу; после удара по воротам — ещё и «ах» трибун. Вызывать до смены владельца. */
+function cueSave(m: MatchState): void {
+  const ball = m.ball;
+  const speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+  m.cues.push(CUE_SAVE, ball.x, speed / 380);
+  if (m.shotTimer > 0 && speed >= THREAT_SPEED) m.cues.push(CUE_CHANCE, ball.x, 1);
+}
+
 export function hold(m: MatchState, gk: Footballer): void {
+  cueSave(m);
   m.gain(gk);
   gk.startHold();
   gk.faceX = m.teams[gk.team].dir;

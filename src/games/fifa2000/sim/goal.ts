@@ -11,6 +11,9 @@ const NET_DRAG = 0.55;
 export class GoalFrame {
   /** Мяч вошёл через створ и находится внутри. */
   ballInside = false;
+  /** Сила ударов о каркас и сетку с прошлого чтения, u/с; обнуляет `MatchSim`. */
+  woodwork = 0;
+  netting = 0;
 
   /** @param dir −1 — левые ворота, +1 — правые. */
   constructor(private readonly dir: -1 | 1) {}
@@ -47,6 +50,7 @@ export class GoalFrame {
       if (into < 0) {
         vDepth -= (1 + POST_BOUNCE) * into * nx;
         vAcross -= (1 + POST_BOUNCE) * into * ny;
+        if (-into > this.woodwork) this.woodwork = -into;
       }
       depth = nx * CONTACT;
       across = postY + ny * CONTACT;
@@ -61,6 +65,7 @@ export class GoalFrame {
         if (into < 0) {
           vDepth -= (1 + POST_BOUNCE) * into * nx;
           ball.vz -= (1 + POST_BOUNCE) * into * nz;
+          if (-into > this.woodwork) this.woodwork = -into;
         }
         depth = nx * CONTACT;
         ball.z = GOAL_H + nz * CONTACT;
@@ -75,6 +80,7 @@ export class GoalFrame {
 
     if (this.ballInside) {
       if (depth > GOAL_DEPTH - BALL_R) {
+        if (vDepth > this.netting) this.netting = vDepth;
         depth = GOAL_DEPTH - BALL_R;
         vDepth *= -NET_BOUNCE;
         vAcross *= NET_DRAG;
@@ -96,6 +102,9 @@ export class GoalFrame {
       const toRear = GOAL_DEPTH - depth;
       const toSide = GOAL_HALF_W - Math.abs(across);
       const toRoof = GOAL_H - ball.z;
+      // Снаружи сетка шуршит тише.
+      const hit = 0.5 * Math.sqrt(vDepth * vDepth + vAcross * vAcross);
+      if (hit > this.netting) this.netting = hit;
       if (toRoof <= toRear && toRoof <= toSide) {
         ball.z = GOAL_H;
         if (ball.vz < 0) ball.vz *= -NET_BOUNCE;
