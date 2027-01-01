@@ -2,6 +2,7 @@ import type { ConsoleHost } from '../../console/cartridge';
 import { createExhibition } from './data/exhibition';
 import { Camera } from './render/camera';
 import { MatchRenderer } from './render/matchRenderer';
+import type { PlayerMaster } from './render/sprites';
 import { type Settings, loadSettings, saveSettings } from './settings';
 import { MatchSim } from './sim/match';
 import { Hud } from './ui/hud';
@@ -24,7 +25,7 @@ export class Session {
   private readonly menu = new PauseMenu();
   private paused = false;
 
-  constructor(private readonly host: ConsoleHost) {
+  constructor(private readonly host: ConsoleHost, master: PlayerMaster) {
     const defaults = createExhibition(randomSeed());
     const settings = loadSettings(host.storage, {
       camera: defaults.camera,
@@ -35,7 +36,7 @@ export class Session {
       rules: defaults.rules,
     });
     this.sim = createSim(defaults.seed, settings);
-    this.renderer = new MatchRenderer(this.sim.state);
+    this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
     this.camera.mode = settings.camera;
     this.camera.snapTo(this.sim.state.ball.x, this.sim.state.ball.y);

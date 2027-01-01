@@ -10,17 +10,14 @@ import {
   LAYER_BEHIND_GOAL, LAYER_FRONT, LAYER_IN_GOAL, PitchRenderer, goalLayer,
 } from './pitchRenderer';
 import {
-  FRAME_CHEER, FRAME_CHEST, FRAME_DIVE, FRAME_DOWN, FRAME_HEADER, FRAME_HOLD, FRAME_IDLE, FRAME_PASS,
-  FRAME_READY, FRAME_RUN, FRAME_SHOT, FRAME_SLIDE, FRAME_TACKLE, FRAME_THROW, FRAME_WINDUP, NUMBER_H,
-  NUMBER_W, RUN_FRAMES, SPRITE_ANCHOR_X, SPRITE_ANCHOR_Y, SPRITE_H, SPRITE_W, anchorIndex,
-  buildNumber, buildTemplate, directionRow, numberAnchors, paintSheet,
-} from './playerSprites';
+  NUMBER_H, NUMBER_W, type PlayerMaster, buildNumber, directionRow, paintSheet,
+} from './sprites';
 import { SpriteQueue } from './spriteQueue';
 
 const BALL_CELL = 11;
 const BALL_FRAMES = 4;
 /** Путь игрока на один кадр бега, u. */
-const STRIDE_LENGTH = 8;
+const STRIDE_LENGTH = 6;
 /** Формы ближе этого расстояния в RGB считаются похожими. */
 const KIT_CLASH = 130;
 
@@ -113,8 +110,6 @@ export class MatchRenderer {
   private readonly pool = new BufferPool();
   private readonly pitch = new PitchRenderer(this.pool);
   private readonly effects = new Effects(this.pool);
-  private readonly template = buildTemplate();
-  private readonly anchors = numberAnchors(this.template);
   private readonly looks = new Map<string, HTMLCanvasElement>();
   /** Листы по индексу заявки: в полевой и во вратарской форме. */
   private readonly fieldSheets: HTMLCanvasElement[] = [];
@@ -130,7 +125,7 @@ export class MatchRenderer {
   private readonly queue = new SpriteQueue(this.ballSheet);
   private readonly awayKit: KitColors;
 
-  constructor(m: MatchState) {
+  constructor(m: MatchState, private readonly master: PlayerMaster) {
     const { home, away } = m.request;
     this.awayKit = pickAwayKit(home, away);
     for (let i = 0; i < m.squad.length; i++) {
@@ -138,8 +133,7 @@ export class MatchRenderer {
       const keeper = data.position === 'GK';
       this.fieldSheets.push(this.sheetOf(m, i, false));
       this.keeperSheets.push(keeper ? this.sheetOf(m, i, true) : null);
-      const kit = this.kitOf(m, i, keeper);
-      this.numbers.push(buildNumber(this.pool, data.shirtNumber, kit.shirt));
+      this.numbers.push(buildNumber(this.pool, data.shirtNumber, this.kitOf(m, i, keeper)));
     }
   }
 
@@ -154,7 +148,7 @@ export class MatchRenderer {
     const key = `${m.sideOfSquad(index)}|${keeper}|${skin}|${hair}`;
     let sheet = this.looks.get(key);
     if (!sheet) {
-      sheet = paintSheet(this.pool, this.template, { kit: this.kitOf(m, index, keeper), skin, hair, keeper });
+      sheet = paintSheet(this.pool, this.master, { kit: this.kitOf(m, index, keeper), skin, hair, keeper });
       this.looks.set(key, sheet);
     }
     return sheet;
@@ -201,6 +195,7 @@ export class MatchRenderer {
       drawAim(ctx, camera, m, bx, by);
     }
     const cheering = cheeringSide(m);
+    const { cellW, cellH, anchorX, anchorY, columns, frames } = this.master;
     for (let i = 0; i < 22; i++) {
       const p = m.players[i];
       if (p.hidden) continue;
@@ -208,29 +203,29 @@ export class MatchRenderer {
       const y = p.prevY + (p.y - p.prevY) * alpha;
       const sx = camera.toScreenX(x, y);
       const sy = camera.toScreenY(x, y, 0);
-      if (sx < -SPRITE_W || sx > VIEW_W + SPRITE_W || sy < -8 || sy > VIEW_H + SPRITE_H) continue;
+      if (sx < -cellW || sx > VIEW_W + cellW || sy < -8 || sy > VIEW_H + cellH) continue;
 
       if (i === m.controlled) ctx.drawImage(this.activeRing, sx - 15, sy - 7);
       else if (i === second) ctx.drawImage(this.pressRing, sx - 15, sy - 7);
       ctx.drawImage(this.playerShadow, sx - 11, sy - 5);
       const row = directionRow(projectX(mode, p.faceX, p.faceY), projectY(mode, p.faceX, p.faceY, 0));
       const keeper = i % 11 === 0;
-      let frame = i === thrower ? FRAME_THROW : frameOf(p, keeper, m);
-      if (p.team === cheering && frame <= FRAME_RUN && p.speed < 30) {
-        frame = FRAME_CHEER + (((m.tick / 12 + i) | 0) & 1);
+      let frame = i === thrower ? frames.throw : this.frameOf(p, keeper, m);
+      if (p.team === cheering && p.action === 'run' && p.speed < 30) {
+        frame = frames.celebrate + (((m.tick / 12 + i) | 0) & 1);
       }
-      const left = sx - SPRITE_ANCHOR_X;
-      const top = sy - SPRITE_ANCHOR_Y - ((p.z * PX_PER_UNIT) | 0);
+      const left = sx - anchorX;
+      const top = sy - anchorY - ((p.z * PX_PER_UNIT) | 0);
       const depth = depthOf(mode, x, y);
       const layer = goalLayer(mode, x, y, 0);
       const sheet = (keeper ? this.keeperSheets[p.squadIndex] : null) ?? this.fieldSheets[p.squadIndex];
-      this.queue.add(sheet, frame * SPRITE_W, row * SPRITE_H, SPRITE_W, SPRITE_H, left, top, depth, layer);
-      const anchor = anchorIndex(row, frame);
-      const nx = this.anchors.x[anchor];
+      this.queue.add(sheet, frame * cellW, row * cellH, cellW, cellH, left, top, depth, layer);
+      const anchor = (row * columns + frame) * 2;
+      const nx = this.master.numbers[anchor];
       if (nx >= 0) {
         this.queue.add(
           this.numbers[p.squadIndex], 0, 0, NUMBER_W, NUMBER_H,
-          left + nx - (NUMBER_W >> 1), top + this.anchors.y[anchor], depth, layer,
+          left + nx - (NUMBER_W >> 1), top + this.master.numbers[anchor + 1], depth, layer,
         );
       }
     }
@@ -266,6 +261,38 @@ export class MatchRenderer {
       if (m.charge !== 'none') {
         this.drawPowerBar(ctx, camera.toScreenX(p.x, p.y), camera.toScreenY(p.x, p.y, 0) + 9, m.power);
       }
+    }
+  }
+
+  /** Столбец мастер-листа по состоянию футболиста. */
+  private frameOf(p: Footballer, keeper: boolean, m: MatchState): number {
+    const f = this.master.frames;
+    switch (p.action) {
+      case 'kick':
+        if (p.gesture === 'header') return f.header;
+        if (p.gesture !== 'shot') return f.pass;
+        return f.kick + (p.progress < 0.25 ? 0 : p.progress < 0.65 ? 1 : 2);
+      case 'tackle':
+        return f.tackle;
+      case 'slide':
+        return f.slide;
+      case 'throw':
+        return f.throw;
+      case 'dive':
+        return f.dive + (p.progress < 0.3 ? 0 : 1);
+      case 'down':
+      case 'recover':
+        return f.down;
+      case 'stumble':
+        return f.chest;
+      case 'hold':
+        return f.hold;
+      default:
+        if (p.gestureTimer > 0) return p.gesture === 'header' ? f.header : f.chest;
+        if (p.speed > 12) return f.run + (((p.runDistance / STRIDE_LENGTH) | 0) % f.runCount);
+        // Вратарь собирается, когда мяч близко.
+        if (keeper && Math.abs(m.ball.x - p.x) + Math.abs(m.ball.y - p.y) < 320) return f.ready;
+        return f.idle + (((m.tick / 32 + p.index) | 0) & 1);
     }
   }
 
@@ -330,34 +357,4 @@ function cheeringSide(m: MatchState): number {
   if (m.phase !== 'goal' || m.shootout || m.lastScorer < 0) return -1;
   const team = m.players[m.lastScorer].team;
   return m.ownGoal ? 1 - team : team;
-}
-
-function frameOf(p: Footballer, keeper: boolean, m: MatchState): number {
-  switch (p.action) {
-    case 'kick':
-      if (p.gesture === 'header') return FRAME_HEADER;
-      if (p.gesture === 'shot') return p.progress < 0.3 ? FRAME_WINDUP : FRAME_SHOT;
-      return FRAME_PASS;
-    case 'tackle':
-      return FRAME_TACKLE;
-    case 'slide':
-      return FRAME_SLIDE;
-    case 'throw':
-      return FRAME_THROW;
-    case 'dive':
-      return FRAME_DIVE;
-    case 'down':
-    case 'recover':
-      return FRAME_DOWN;
-    case 'stumble':
-      return FRAME_CHEST;
-    case 'hold':
-      return FRAME_HOLD;
-    default:
-      if (p.gestureTimer > 0) return p.gesture === 'header' ? FRAME_HEADER : FRAME_CHEST;
-      if (p.speed > 12) return FRAME_RUN + (((p.runDistance / STRIDE_LENGTH) | 0) % RUN_FRAMES);
-      // Вратарь собирается, когда мяч близко.
-      if (keeper && Math.abs(m.ball.x - p.x) + Math.abs(m.ball.y - p.y) < 320) return FRAME_READY;
-      return FRAME_IDLE + (((m.tick / 32 + p.index) | 0) & 1);
-  }
 }
