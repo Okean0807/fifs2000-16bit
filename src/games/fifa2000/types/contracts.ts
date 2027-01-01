@@ -79,6 +79,8 @@ export interface PlayerData {
   traits: PlayerTrait[];
   skinTone: SkinTone;
   hairColor: HairColor;
+  /** Сгенерированный игрок низшей лиги; у исторических игроков поля нет. */
+  fictional?: boolean;
 }
 
 // ───────────────────────── Мир: конфедерации, страны, лиги ─────────────────────────
@@ -87,7 +89,7 @@ export type ConfederationId = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'AFC' | 'CAF' |
 
 /**
  * `verified` — полный состав из страницы клуба за сезон; `partial` — собран по биографиям игроков
- * (может быть неполным, номера условные); `pending_import` — состава нет, ждёт импорта.
+ * (может быть неполным, номера условные) или дополнен сгенерированными игроками; `pending_import` — состава нет, ждёт импорта.
  */
 export type RosterStatus = 'verified' | 'partial' | 'pending_import';
 

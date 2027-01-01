@@ -1,0 +1,457 @@
+team_id,number,name,position,birth_date,nationality,apps,goals,source
+es_las_palmas,,Ángel López,DF,1981-03-10,ESP,40,0,wikipedia
+es_las_palmas,,Željko Cicović,GK,1970-09-02,SRB,32,0,wikipedia
+es_las_palmas,,Oktay Derelioğlu,FW,1975-12-17,TUR,2,0,wikipedia
+es_las_palmas,,Álvaro,DF,1977-11-01,BRA,35,3,wikipedia
+es_las_palmas,,Robert Jarni,DF,1968-10-26,HRV,14,2,wikipedia
+es_las_palmas,,Manuel Neira,FW,1977-10-12,CHL,17,4,wikipedia
+es_las_palmas,,Þórður Guðjónsson,MF,1973-10-14,ISL,4,0,wikipedia
+es_las_palmas,,Ivan Ranđelović,GK,1974-12-24,SRB,0,0,wikipedia
+es_las_palmas,,Vinny Samways,MF,1968-10-27,GBR,27,1,wikipedia
+es_las_palmas,,Ivica Avramović,FW,1976-08-30,SRB,0,0,wikipedia
+es_las_palmas,,Jorge Larena,MF,1981-09-29,ESP,34,4,wikipedia
+es_las_palmas,,Souleymane Oularé,FW,1972-10-16,GIN,17,4,wikipedia
+es_las_palmas,,David Pirri,MF,1974-02-12,ESP,10,2,wikipedia
+es_las_palmas,,Pedro Vega,MF,1979-07-19,ESP,22,3,wikipedia
+es_las_palmas,,Ramón González,DF,1974-11-25,ESP,24,0,wikipedia
+es_las_palmas,,Jaime Molina,DF,1969-03-15,ESP,26,0,wikipedia
+es_las_palmas,,Baiano,DF,1978-06-28,BRA,9,0,wikipedia
+es_las_palmas,,Pablo Lago,MF,1974-08-31,ESP,,,wikipedia
+es_las_palmas,,Antonio Guayre,MF,1980-04-23,ESP,31,8,wikipedia
+es_las_palmas,,Renaldo,FW,1970-03-19,BRA,2500,7,wikipedia
+es_las_palmas,,Eloy Jiménez,FW,1971-06-14,ESP,28,7,wikipedia
+es_las_palmas,,Koldo Sarasúa,DF,1972-03-18,ESP,20,1,wikipedia
+es_las_palmas,,Alberto Hernández,MF,1977-03-08,ESP,37,1,wikipedia
+es_las_palmas,,Jaime Quesada,DF,1971-09-21,ESP,30,0,wikipedia
+es_las_palmas,,Paqui,DF,1970-12-06,ESP,36,1,wikipedia
+es_las_palmas,,Luis Tevenet,FW,1974-05-08,ESP,19,4,wikipedia
+es_las_palmas,,Josico,MF,1975-01-06,ESP,32,3,wikipedia
+es_las_palmas,,Nacho González,GK,1971-12-17,ARG,14,2,wikipedia
+es_osasuna,,Leandro Sena,MF,1976-08-08,BRA,,,wikipedia
+es_osasuna,,Ibán Pérez,DF,1974-10-19,ESP,26,0,wikipedia
+es_osasuna,,Iñaki Muñoz,MF,1978-07-02,ESP,44,5,wikipedia
+es_osasuna,,Gerardo García León,DF,1974-12-07,ESP,10,2,wikipedia
+es_osasuna,,Mirosław Trzeciak,FW,1968-04-11,POL,23,3,wikipedia
+es_osasuna,,Josetxo,DF,1977-02-25,ESP,52,0,wikipedia
+es_osasuna,,Sergey Shustikov,MF,1970-09-30,RUS,0,0,wikipedia
+es_osasuna,,Emeka Ifejiagwa,DF,1977-10-30,NGA,4,0,wikipedia
+es_osasuna,,Petar Vasiljević,DF,1970-11-03,SRB,12,2,wikipedia
+es_osasuna,,Emilio López,GK,1965-07-09,ESP,19,0,wikipedia
+es_osasuna,,Gorka de Carlos,FW,1977-08-01,ESP,2,0,wikipedia
+es_osasuna,,Luis Pérez,FW,1971-02-09,ESP,5,0,wikipedia
+es_osasuna,,Francisco Jusué,DF,1979-11-30,ESP,9,0,wikipedia
+es_osasuna,,Irurzun,FW,1975-03-21,ESP,27,1,wikipedia
+es_osasuna,,Ricardo Sanzol,GK,1976-04-08,ESP,24,0,wikipedia
+es_osasuna,,David López,MF,1982-09-10,ESP,,,wikipedia
+es_osasuna,,Moha El Yaagoubi,MF,1977-09-12,MAR,60,5,wikipedia
+es_osasuna,,César Cruchaga,DF,1974-01-26,ESP,77,4,wikipedia
+es_osasuna,,José Ángel Ziganda,FW,1966-10-01,ESP,30,7,wikipedia
+es_osasuna,,José Manuel Mateo,DF,1975-01-23,ESP,36,2,wikipedia
+es_osasuna,,Josema López,MF,1969-01-16,ESP,8,0,wikipedia
+es_osasuna,,José Manuel Yanguas,DF,1972-06-20,ESP,28,0,wikipedia
+es_osasuna,,Iván Rosado,FW,1974-04-24,ESP,48,12,wikipedia
+es_osasuna,,César Palacios,FW,1974-10-19,ESP,39,5,wikipedia
+es_osasuna,,Alfredo Sánchez,MF,1972-12-04,ESP,42,4,wikipedia
+es_osasuna,,Óscar Arpón,MF,1975-04-09,ESP,24,1,wikipedia
+es_osasuna,,Francisco Puñal,FW,1975-09-06,ESP,103,6,wikipedia
+es_osasuna,,Dejan Marković,FW,1973-05-26,ESP,35,3,wikipedia
+es_osasuna,,Risto Vidaković,DF,1969-01-05,SRB,19,0,wikipedia
+es_osasuna,,Leonel Gancedo,MF,1971-01-23,ARG,40,2,wikipedia
+es_villarreal,,José Manuel Roca,GK,1976-02-28,ESP,0,0,wikipedia
+es_villarreal,,Rodolfo Arruabarrena,DF,1975-07-20,ARG,110,6,wikipedia
+es_villarreal,,Quique Álvarez,DF,1975-07-20,ESP,94,2,wikipedia
+es_villarreal,,Pepe Serer,DF,1966-05-04,ESP,13,0,wikipedia
+es_villarreal,,Bruno Marioni,FW,1975-06-15,ARG,13,3,wikipedia
+es_villarreal,,Javier Calleja,MF,1978-05-12,ESP,41,3,wikipedia
+es_villarreal,,Walter Gaitán,MF,1977-03-13,ARG,24,4,wikipedia
+es_villarreal,,Javi Gracia,MF,1970-05-01,ESP,27,2,wikipedia
+es_villarreal,,Aitor Arregi,DF,1971-01-11,ESP,34,0,wikipedia
+es_villarreal,,Imanol Alguacil,DF,1971-07-04,ESP,14,0,wikipedia
+es_villarreal,,Diego Cagna,MF,1970-04-19,ARG,38,2,wikipedia
+es_villarreal,,Manolo Alfaro,FW,1971-01-19,ESP,24,6,wikipedia
+es_villarreal,,Jesús Unanua,GK,1969-06-23,ESP,4,0,wikipedia
+es_villarreal,,Jorge López,MF,1978-09-19,ESP,45,10,wikipedia
+es_villarreal,,Víctor,FW,1974-04-17,ESP,66,20,wikipedia
+es_villarreal,,Gheorghe Craioveanu,FW,1968-02-14,ROU,30,7,wikipedia
+es_villarreal,,Javier López Vallejo,GK,1975-09-22,ESP,48,0,wikipedia
+es_villarreal,,Jaime Ramos,MF,1973-01-09,ESP,22,0,wikipedia
+es_villarreal,,Raúl Caballero,FW,1978-12-03,ESP,4,0,wikipedia
+es_villarreal,,Jesús Galván,DF,1974-10-04,ESP,29,1,wikipedia
+es_villarreal,,Xavi Roca,DF,1974-01-19,ESP,27,0,wikipedia
+es_villarreal,,Igor Taševski,DF,1972-07-27,SRB,17,0,wikipedia
+es_villarreal,,Iñaki Berruet,DF,1973-04-23,ESP,31,0,wikipedia
+es_villarreal,,Javi Venta,DF,1975-12-13,ESP,61,0,wikipedia
+es_villarreal,,Moisés García,FW,1971-07-10,ESP,31,9,wikipedia
+es_villarreal,,Líbero Parri,MF,1982-01-18,ESP,27,3,wikipedia
+es_salamanca,,Juanpa,DF,1978-09-28,ESP,62,1,wikipedia
+es_salamanca,,Joan Barbarà,FW,1966-07-23,ESP,27,6,wikipedia
+es_salamanca,,José Taira,MF,1968-11-18,PRT,32,2,wikipedia
+es_salamanca,,Grzegorz Mielcarski,FW,1971-03-19,POL,19,2,wikipedia
+es_salamanca,,Bogdan Stelea,GK,1967-12-05,ROU,37,0,wikipedia
+es_salamanca,,Cătălin Munteanu,MF,1979-01-26,ROU,31,7,wikipedia
+es_salamanca,,Julio Llorente,DF,1966-06-14,ESP,35,1,wikipedia
+es_salamanca,,Iñaki Aizpurúa,GK,1970-05-05,ESP,23,0,wikipedia
+es_salamanca,,Bruno Tiago,MF,1981-04-01,PRT,2,0,wikipedia
+es_salamanca,,Cristian Díaz,DF,1976-05-18,ARG,30,2,wikipedia
+es_salamanca,,Jesús Velasco,DF,1972-01-16,ESP,25,1,wikipedia
+es_salamanca,,José Luis Morales,FW,1973-08-02,ESP,16,2,wikipedia
+es_salamanca,,Javier Dorado,DF,1977-02-17,ESP,32,0,wikipedia
+es_salamanca,,Antonio Pinilla,FW,1971-02-25,ESP,34,4,wikipedia
+es_salamanca,,Dubravko Pavličić,DF,1967-11-28,HRV,19,0,wikipedia
+es_salamanca,,Tomás Jiménez,MF,1979-05-11,ESP,53,1,wikipedia
+es_salamanca,,Vítor Lima,MF,1981-08-18,PRT,0,0,wikipedia
+es_salamanca,,Leonardo Ramos,MF,1969-09-11,URY,8,0,wikipedia
+es_salamanca,,Quique Martín,MF,1972-12-29,ESP,35,9,wikipedia
+es_salamanca,,César Caneda,DF,1978-05-10,ESP,40,0,wikipedia
+es_lleida,,Oriol Lozano,DF,1981-05-23,ESP,13,0,wikipedia
+es_lleida,,Raúl Garrido,MF,1972-10-20,ESP,32,0,wikipedia
+es_lleida,,Ardian Đokaj,MF,1979-05-23,MNE,20,2,wikipedia
+es_lleida,,Pablo Maqueda,FW,1971-01-18,ESP,30,4,wikipedia
+es_lleida,,Ištvan Dudaš,GK,1973-08-02,SRB,,,wikipedia
+es_lleida,,Goran Milošević,DF,1972-07-09,SRB,25,1,wikipedia
+es_lleida,,Pascual Garrido,DF,1974-09-28,ARG,0,0,wikipedia
+es_lleida,,Radoslav Radulović,DF,1972-11-19,SRB,3,0,wikipedia
+es_lleida,,Goran Stanić,DF,1972-09-08,MKD,26,0,wikipedia
+es_lleida,,Carles Busquets,GK,1967-07-19,ESP,36,0,wikipedia
+es_lleida,,Luis Rubiales,DF,1977-08-23,ESP,35,0,wikipedia
+es_lleida,,Javi García,DF,1977-10-05,ESP,29,1,wikipedia
+es_lleida,,Carlos González,MF,1976-03-30,PRY,24,3,wikipedia
+es_lleida,,Juan Carlos Moreno,MF,1975-04-19,ESP,40,3,wikipedia
+es_lleida,,Miguel Mea Vitali,MF,1981-02-19,VEN,16,0,wikipedia
+es_lleida,,Nakor Bueno,FW,1978-03-04,ESP,96,24,wikipedia
+es_lleida,,Julien Poueys,FW,1979-07-27,FRA,5,0,wikipedia
+es_lleida,,Miguel Mora,GK,1974-03-03,ESP,16,0,wikipedia
+es_lleida,,Antonio Calderón,MF,1967-06-02,ESP,32,4,wikipedia
+es_merida,,Idan Tal,MF,1975-09-13,ISR,36,5,wikipedia
+es_merida,,Unai Vergara,DF,1977-01-20,ESP,46,4,wikipedia
+es_merida,,David Gascón,FW,1978-04-11,ESP,3,0,wikipedia
+es_merida,,Pablo Alfaro,DF,1969-04-26,ESP,32,0,wikipedia
+es_merida,,José Sinval,FW,1967-04-06,BRA,31,4,wikipedia
+es_merida,,Leonardo Oliveira,MF,1978-01-17,BRA,,,wikipedia
+es_merida,,Álex Lombardero,MF,1979-03-01,ESP,26,3,wikipedia
+es_merida,,Alberto Monteagudo,MF,1974-09-27,ESP,12,1,wikipedia
+es_merida,,Marcos Martín,MF,1968-09-17,ESP,33,1,wikipedia
+es_merida,,Nuno Espírito Santo,GK,1974-01-25,PRT,34,0,wikipedia
+es_merida,,Mariano Hoyas,DF,1970-09-19,ESP,30,0,wikipedia
+es_merida,,Javier Falagán,GK,1969-10-04,ESP,4,0,wikipedia
+es_merida,,Rafael Clavero,DF,1977-01-10,ESP,11,0,wikipedia
+es_merida,,Admir Velagić,MF,1975-10-19,BIH,,,wikipedia
+es_merida,,Predrag Stanković,DF,1968-09-17,SRB,0,0,wikipedia
+es_merida,,Ramón de Quintana,DF,1972-02-06,ESP,28,0,wikipedia
+es_levante,,Fernando Giner,DF,1964-12-31,ESP,28,0,wikipedia
+es_levante,,Juanra,DF,1980-04-24,ESP,24,0,wikipedia
+es_levante,,José Jesús Lanza,MF,1978-08-10,ESP,5,0,wikipedia
+es_levante,,Diego Torres,FW,1978-09-19,ESP,6,1,wikipedia
+es_levante,,Tomislav Erceg,FW,1971-10-22,HRV,17,0,wikipedia
+es_levante,,Miguel Ángel,MF,1978-09-16,ESP,31,1,wikipedia
+es_levante,,Vicente Rodríguez,FW,1981-07-16,ESP,20,3,wikipedia
+es_levante,,José Veiga,GK,1976-12-10,CPV,32,0,wikipedia
+es_levante,,Fernando Sales,MF,1977-09-12,ESP,36,7,wikipedia
+es_levante,,Félix Ettien,MF,1979-09-26,CIV,61,4,wikipedia
+es_levante,,Iñaki Descarga,DF,1976-08-25,ESP,113,5,wikipedia
+es_levante,,Paco Peña,DF,1978-07-25,ESP,24,0,wikipedia
+es_levante,,Gartzen Telletxea,DF,1972-07-03,,42,4,wikipedia
+es_levante,,Roberto Peragón,FW,1978-02-07,ESP,40,8,wikipedia
+es_levante,,Paco Fernández,GK,1979-03-15,ESP,1,0,wikipedia
+es_extremadura,,Raymond Kalla,DF,1975-04-22,CMR,30,0,wikipedia
+es_extremadura,,Edu Moya,DF,1981-01-03,ESP,13,0,wikipedia
+es_extremadura,,Alberto Toril,MF,1973-07-07,ESP,24,2,wikipedia
+es_extremadura,,David Cortés,DF,1979-08-29,ESP,28,0,wikipedia
+es_extremadura,,Pedro José Lorenzo,MF,1967-11-19,ESP,23,2,wikipedia
+es_extremadura,,Óscar Montiel,DF,1970-07-06,ESP,38,0,wikipedia
+es_extremadura,,Jesús Vázquez,MF,1980-01-18,ESP,25,3,wikipedia
+es_extremadura,,Fernando Varela,DF,1979-09-01,ESP,23,3,wikipedia
+es_extremadura,,David Belenguer,DF,1972-10-17,ESP,38,0,wikipedia
+es_extremadura,,Ronny Gaspercic,GK,1969-05-09,BEL,32,0,wikipedia
+es_extremadura,,Geli,MF,1968-02-15,ESP,21,1,wikipedia
+es_extremadura,,Ismael López,MF,1978-02-27,ESP,38,5,wikipedia
+es_extremadura,,Juanito,DF,1965-05-10,ESP,26,1,wikipedia
+es_extremadura,,Vítor Pereira,MF,1978-08-27,PRT,13,0,wikipedia
+es_extremadura,,Luís Miguel,MF,1979-10-09,PRT,0,0,wikipedia
+es_extremadura,,Felip Ortiz,GK,1977-04-27,ESP,18,0,wikipedia
+es_extremadura,,Jorge Aizkorreta,GK,1974-01-06,ESP,5,0,wikipedia
+es_extremadura,,Dejan Osmanović,FW,1973-01-29,SRB,4,0,wikipedia
+es_extremadura,,Poli,DF,1977-03-20,ESP,33,1,wikipedia
+es_extremadura,,David Karanka,FW,1978-04-20,ESP,39,13,wikipedia
+es_extremadura,,Rubén Torrecilla,MF,1979-05-24,ESP,6,0,wikipedia
+es_extremadura,,David Casablanca,DF,1977-02-17,ESP,11,0,wikipedia
+es_sporting_gijon,1,Juanjo,GK,1973-10-09,ESP,,,wikipedia-season
+es_sporting_gijon,2,Urbano,DF,,ESP,,,wikipedia-season
+es_sporting_gijon,3,Mingo,DF,1977-06-10,ESP,,,wikipedia-season
+es_sporting_gijon,4,Isma,DF,1977-05-27,ESP,,,wikipedia-season
+es_sporting_gijon,5,José Jesús Mesas,DF,1968-12-24,ESP,,,wikipedia-season
+es_sporting_gijon,6,Marko Perović,MF,1972-03-24,FRY,,,wikipedia-season
+es_sporting_gijon,7,Mario,MF,1975-02-10,ESP,,,wikipedia-season
+es_sporting_gijon,8,David Cano,MF,1974-10-09,ESP,,,wikipedia-season
+es_sporting_gijon,9,Francisco Jurado,FW,,ESP,,,wikipedia-season
+es_sporting_gijon,10,Igor Lediakhov,MF,1968-05-22,RUS,,,wikipedia-season
+es_sporting_gijon,11,Gustavo Cañizares,MF,1973-08-31,ESP,,,wikipedia-season
+es_sporting_gijon,12,Francesc Sànchez Jara,DF,,ESP,,,wikipedia-season
+es_sporting_gijon,13,Sergio Sánchez,GK,1977-04-28,ESP,,,wikipedia-season
+es_sporting_gijon,15,Aitor,MF,1976-03-24,ESP,,,wikipedia-season
+es_sporting_gijon,16,Abdeljalil Hadda,FW,1972-03-21,MAR,,,wikipedia-season
+es_sporting_gijon,17,Monchu,FW,1968-11-25,ESP,,,wikipedia-season
+es_sporting_gijon,18,Óscar Arias,MF,1966-01-05,ESP,,,wikipedia-season
+es_sporting_gijon,19,Luna,FW,1971-09-23,ESP,,,wikipedia-season
+es_sporting_gijon,20,Nacho García,FW,,ESP,,,wikipedia-season
+es_sporting_gijon,20,Pablo Amo,DF,1978-01-15,ESP,,,wikipedia-season
+es_sporting_gijon,21,Vicente,DF,,ESP,,,wikipedia-season
+es_sporting_gijon,22,Manolo,MF,,ESP,,,wikipedia-season
+es_sporting_gijon,23,Miguel Cobas,MF,1977-07-14,ESP,,,wikipedia-season
+es_sporting_gijon,24,Dmitri Cheryshev,FW,1969-05-11,RUS,,,wikipedia-season
+es_sporting_gijon,25,Juanjo Valencia,GK,1971-09-18,ESP,,,wikipedia-season
+es_sporting_gijon,25,Yago,DF,,ESP,,,wikipedia-season
+es_sporting_gijon,26,Sergio Lara,MF,,ESP,,,wikipedia-season
+es_sporting_gijon,27,Salvador Capín,MF,1975-03-14,ESP,,,wikipedia-season
+es_sporting_gijon,28,Alberto,MF,1977-12-27,ESP,,,wikipedia-season
+es_sporting_gijon,29,Rubén Suárez,FW,1979-02-19,ESP,,,wikipedia-season
+es_sporting_gijon,30,Raúl Lozano,MF,1977-01-25,ESP,,,wikipedia-season
+es_sporting_gijon,31,Bruno,GK,1970-10-12,ESP,,,wikipedia-season
+es_sporting_gijon,32,Óscar Fernández,MF,,ESP,,,wikipedia-season
+es_sporting_gijon,33,Borja Sánchez,DF,1978-04-12,ESP,,,wikipedia-season
+es_sporting_gijon,34,Samuel,MF,1979-08-16,ESP,,,wikipedia-season
+es_sporting_gijon,36,Álex Pereira,DF,1977-01-15,VEN,,,wikipedia-season
+es_sporting_gijon,37,Miguel,FW,,ESP,,,wikipedia-season
+es_albacete,,Delfí Geli,DF,1969-04-22,ESP,23,6,wikipedia
+es_albacete,,Jesús Muñoz,MF,1976-01-01,ESP,28,2,wikipedia
+es_albacete,,Javi Guerrero,FW,1976-10-22,ESP,34,10,wikipedia
+es_albacete,,Rodri,MF,1979-01-21,ESP,8,0,wikipedia
+es_albacete,,Rachid Rokki,FW,1974-11-08,MAR,24,3,wikipedia
+es_albacete,,Fabrizio Romondini,MF,1977-04-24,ITA,5,1,wikipedia
+es_albacete,,Mikel Aguirregomezkorta,FW,1974-08-26,ESP,72,8,wikipedia
+es_albacete,,Álvaro Rubio,MF,1979-04-18,ESP,82,0,wikipedia
+es_albacete,,Juanlu,DF,1972-11-07,ESP,30,1,wikipedia
+es_albacete,,Oleksandr Holokolosov,FW,1976-01-28,UKR,10,0,wikipedia
+es_albacete,,Raúl Valencia,DF,1976-03-20,ESP,20,0,wikipedia
+es_albacete,,Nenad Vanić,DF,1970-08-30,XKS,25,3,wikipedia
+es_albacete,,Aitor Ocio,DF,1976-11-28,ESP,37,0,wikipedia
+es_albacete,,Miguel García,MF,1979-09-26,ESP,5,0,wikipedia
+es_albacete,,Rubén Vega,MF,1977-07-24,ESP,28,0,wikipedia
+es_albacete,,Julio Iglesias,GK,1972-09-26,ESP,30,0,wikipedia
+es_albacete,,Raúl Valbuena,GK,1975-04-23,ESP,26,0,wikipedia
+es_albacete,,Antonio Rivas,DF,1965-09-13,ESP,46,1,wikipedia
+es_albacete,,Juan Sabas,FW,1967-04-13,ESP,24,4,wikipedia
+es_albacete,,Sebastián Corona,DF,1976-07-08,ESP,46,2,wikipedia
+es_albacete,,Jesús Castellanos,DF,1978-10-24,ESP,11,0,wikipedia
+es_eibar,,Gorka García,DF,1975-02-08,ESP,44,2,wikipedia
+es_eibar,,Luciano Iturrino,MF,1963-11-04,ESP,51,7,wikipedia
+es_eibar,,Javier Gurrutxaga Rivero,DF,1975-06-13,,13,0,wikipedia
+es_eibar,,Gontzal Suances,FW,1972-08-03,ESP,16,2,wikipedia
+es_eibar,,Goyo Soria,DF,1969-09-25,ESP,36,1,wikipedia
+es_eibar,,Iván Casquero,DF,1979-07-14,ESP,17,0,wikipedia
+es_eibar,,Juan Eleder Acedo,DF,1968-09-08,ESP,25,1,wikipedia
+es_eibar,,Orlando Gutiérrez,DF,1976-03-18,ESP,0,0,wikipedia
+es_eibar,,Xabier Guruzeta,DF,1970-03-15,ESP,6,0,wikipedia
+es_eibar,,Mario Bermejo,FW,1978-10-07,ESP,15,1,wikipedia
+es_eibar,,Sendoa Agirre,FW,1975-12-31,ESP,18,1,wikipedia
+es_eibar,,Javier Jauregui,GK,1975-01-29,ESP,40,0,wikipedia
+es_eibar,,Jon Ander López,GK,1976-09-06,ESP,26,0,wikipedia
+es_eibar,,José Manuel Galdames,DF,1970-06-15,ESP,26,0,wikipedia
+es_eibar,,Aitor Iru,GK,1968-07-29,ESP,13,0,wikipedia
+es_eibar,,Gorka Soria Arretxe,MF,1976-09-20,ESP,23,0,wikipedia
+es_eibar,,Pedro María Matxon,DF,1969-01-23,ESP,36,1,wikipedia
+es_eibar,,Pedro María Olano,FW,1969-08-06,ESP,34,3,wikipedia
+es_eibar,,Bixente Oyarzabal,MF,1964-08-14,ESP,32,3,wikipedia
+es_eibar,,Óscar Artetxe,MF,1966-12-18,ESP,36,1,wikipedia
+es_eibar,,Iker Garai,DF,1976-03-22,ESP,42,1,wikipedia
+es_cordoba,,Bleriot Heuyot,MF,1975-11-27,CMR,4,0,wikipedia
+es_cordoba,,Ariel Montenegro,MF,1975-11-03,ARG,64,10,wikipedia
+es_cordoba,,Joseba Irazusta,FW,1972-03-29,,24,6,wikipedia
+es_cordoba,,Javier Villarreal,MF,1979-01-03,ARG,5,0,wikipedia
+es_cordoba,,Oleg Salenko,FW,1969-10-25,RUS,3,0,wikipedia
+es_cordoba,,Robert Fernández,MF,1962-07-05,ESP,34,0,wikipedia
+es_cordoba,,Jesús García Sanjuán,MF,1971-08-22,ESP,26,0,wikipedia
+es_cordoba,,José Júnior,FW,1976-06-15,BRA,5,0,wikipedia
+es_cordoba,,Ruberth Morán,FW,1973-08-11,VEN,11,0,wikipedia
+es_cordoba,,Juan Carlos Mandiá,DF,1967-01-17,ESP,10,0,wikipedia
+es_cordoba,,José Carlos Fernández,GK,1971-01-24,BOL,5,0,wikipedia
+es_cordoba,,Antonio Sarmiento,MF,1979-01-27,ESP,14,0,wikipedia
+es_cordoba,,Arnau Sala,DF,1971-11-20,ESP,23,2,wikipedia
+es_cordoba,,Gabriel Roth,MF,1979-05-05,ARG,,,wikipedia
+es_leganes,,Lluis Codina,MF,1973-02-17,ESP,22,2,wikipedia
+es_leganes,,Sergio Pachón,FW,1977-02-05,ESP,33,8,wikipedia
+es_leganes,,Antonio López,MF,1980-05-12,ESP,22,2,wikipedia
+es_leganes,,Baba Sule,MF,1978-11-07,GHA,2,0,wikipedia
+es_leganes,,Miguel López-Cedrón,FW,1978-06-03,ESP,25,4,wikipedia
+es_leganes,,Paulo Torres,DF,1971-11-25,PRT,8,0,wikipedia
+es_leganes,,Jorge Barbarin,FW,1971-05-07,ESP,29,4,wikipedia
+es_leganes,,Jon Ander Lambea,DF,1973-08-15,ESP,48,2,wikipedia
+es_leganes,,José Mari,MF,1971-02-10,ESP,31,0,wikipedia
+es_leganes,,Pablo Zuluaga,FW,1970-07-08,ESP,37,1,wikipedia
+es_leganes,,Joyce Moreno,DF,1974-09-29,ESP,33,0,wikipedia
+es_leganes,,Salva,DF,1981-06-02,ESP,6,0,wikipedia
+es_leganes,,Sergio Gámiz,MF,1978-02-26,ESP,37,2,wikipedia
+es_tenerife,,Pedro Portocarrero,DF,1977-05-13,COL,1,0,wikipedia
+es_tenerife,,Samuel Slovák,MF,1975-10-17,SVK,14,1,wikipedia
+es_tenerife,,Emerson,MF,1972-04-12,BRA,43,2,wikipedia
+es_tenerife,,Federico Basavilbaso,MF,1974-03-24,ARG,41,0,wikipedia
+es_tenerife,,Bruno Caires,MF,1976-04-02,PRT,12,0,wikipedia
+es_tenerife,,Sergio Ballesteros,DF,1975-09-04,ESP,22,1,wikipedia
+es_tenerife,,José Luis Martí,MF,1975-04-24,ESP,56,3,wikipedia
+es_tenerife,,Alexis,DF,1974-03-06,ESP,23,1,wikipedia
+es_tenerife,,Pier Luigi Cherubino,FW,1971-10-15,ESP,16,3,wikipedia
+es_tenerife,,Curro Torres,DF,1976-12-27,ESP,39,2,wikipedia
+es_tenerife,,Luis García,MF,1978-06-24,ESP,40,16,wikipedia
+es_tenerife,,Gerardo Torrado,MF,1979-04-30,ESP,36,1,wikipedia
+es_tenerife,,Igor Simutenkov,FW,1973-04-03,RUS,27,2,wikipedia
+es_tenerife,,André Luiz,DF,1974-11-14,BRA,7,0,wikipedia
+es_tenerife,,Carlos Navarro Montoya,GK,1966-02-26,ARG,24,0,wikipedia
+es_tenerife,,Hugo Morales,MF,1974-07-30,ARG,30,2,wikipedia
+es_tenerife,,José Manuel Aira,DF,1976-03-14,ESP,23,0,wikipedia
+es_tenerife,,Mista,FW,1978-11-12,ESP,42,11,wikipedia
+es_tenerife,,Pavão,DF,1974-04-15,BRA,,,wikipedia
+es_tenerife,,Federico Lussenhoff,DF,1974-01-14,ARG,42,2,wikipedia
+es_tenerife,,Sergio Aragoneses,GK,1977-02-01,ESP,38,0,wikipedia
+es_tenerife,,Antonio Hidalgo,MF,1979-02-06,ESP,46,4,wikipedia
+es_tenerife,,Pablo Paz,DF,1973-01-27,ARG,21,2,wikipedia
+es_tenerife,,Marcelo Ojeda,GK,1968-12-08,ARG,0,0,wikipedia
+es_tenerife,,Aridani Arbelo,DF,1980-03-08,ESP,3,0,wikipedia
+es_elche,,Damián Timpani,DF,1969-08-08,ARG,24,1,wikipedia
+es_elche,,Dani Borreguero,MF,1975-11-16,ESP,34,2,wikipedia
+es_elche,,Juan Carlos Socorro,MF,1972-05-13,VEN,29,1,wikipedia
+es_elche,,Mariano Armentano,FW,1974-07-12,ARG,36,10,wikipedia
+es_elche,,Jon Solaun Akarregui,MF,1974-12-03,ESP,22,1,wikipedia
+es_elche,,Javier Jiménez del Pozo,MF,1976-04-30,ESP,15,0,wikipedia
+es_elche,,Iñaki García Sendín,GK,1969-11-20,ESP,25,0,wikipedia
+es_elche,,Balázs Molnár,MF,1977-07-01,HUN,6,0,wikipedia
+es_elche,,Javi Jiménez,MF,1979-01-21,ESP,16,0,wikipedia
+es_elche,,Silas,MF,1976-09-01,PRT,35,1,wikipedia
+es_elche,,José Luis Oltra,MF,1969-03-24,ESP,,,wikipedia
+es_elche,,Javi Navarro,MF,1974-02-06,ESP,33,0,wikipedia
+es_elche,,Nino,FW,1980-06-10,ESP,68,22,wikipedia
+es_elche,,Changui,FW,1977-04-10,ESP,28,6,wikipedia
+es_elche,,Juan Redondo,DF,1977-01-16,ESP,36,1,wikipedia
+es_elche,,Pablo Guede,FW,1974-11-12,ARG,,,wikipedia
+es_elche,,Dennis Șerban,MF,1976-01-05,ROU,35,11,wikipedia
+es_elche,,Claudio Barragán,FW,1964-04-10,ESP,26,5,wikipedia
+es_elche,,Tito Vilanova,MF,1968-09-17,ESP,32,3,wikipedia
+es_elche,,Ariel Zárate,MF,1973-07-13,ARG,21,6,wikipedia
+es_elche,,César Augusto Gálvez Espinar,GK,1973-07-31,ESP,,,wikipedia
+es_elche,,Estéfano Izaguirre Godineau,MF,1971-01-21,ESP,4,0,wikipedia
+es_elche,,Raúl Ibáñez,FW,1972-11-10,ESP,12,1,wikipedia
+es_badajoz,,Héctor Bracamonte,FW,1978-02-16,ARG,42,9,wikipedia
+es_badajoz,,Juan Sastoque,FW,1977-06-26,USA,,,wikipedia
+es_badajoz,,Xavi Moro,MF,1975-05-22,ESP,64,4,wikipedia
+es_badajoz,,Txutxi,DF,1973-01-07,ESP,43,0,wikipedia
+es_badajoz,,Álex Díez,DF,1975-01-25,,34,2,wikipedia
+es_badajoz,,Roberto García,DF,1973-05-30,ESP,28,0,wikipedia
+es_badajoz,,Ezequiel Castillo,MF,1967-06-13,ARG,31,2,wikipedia
+es_badajoz,,Pedro González,MF,1970-12-24,ARG,,,wikipedia
+es_badajoz,,Ricardo Silva,MF,1977-03-27,ARG,,,wikipedia
+es_badajoz,,Quino Cabrera,MF,1971-03-05,ESP,33,1,wikipedia
+es_badajoz,,Pedro Largo,DF,1972-06-11,ESP,34,2,wikipedia
+es_badajoz,,Adolfo Baines,GK,1972-02-15,ESP,52,0,wikipedia
+es_badajoz,,Carlos Torres,FW,1968-03-20,PRY,36,9,wikipedia
+es_badajoz,,David Bauzá,MF,1976-05-29,ESP,38,2,wikipedia
+es_atletico_b,,David Cubillo,MF,1978-01-06,ESP,20,0,wikipedia
+es_atletico_b,,Miguel Falcón,MF,1979-04-24,ESP,12,0,wikipedia
+es_atletico_b,,Javier del Pino,FW,1980-07-10,ESP,14,4,wikipedia
+es_atletico_b,,Luis García,GK,1979-04-23,ESP,19,0,wikipedia
+es_atletico_b,,Mario Abrante,DF,1982-02-02,ESP,28,0,wikipedia
+es_atletico_b,,Javier Casquero,MF,1976-03-11,ESP,38,2,wikipedia
+es_atletico_b,,Daniel N'Gom Kome,MF,1980-05-19,CMR,33,3,wikipedia
+es_atletico_b,,Nano Rivas,DF,1980-07-07,ESP,26,0,wikipedia
+es_atletico_b,,Raúl Molina,FW,1976-11-25,ESP,31,9,wikipedia
+es_atletico_b,,Marcos Márquez,FW,1977-07-23,ESP,47,12,wikipedia
+es_atletico_b,,Pablo García,MF,1977-05-11,URY,13,1,wikipedia
+es_atletico_b,,Óscar Sánchez,DF,1979-12-19,ESP,36,4,wikipedia
+es_atletico_b,,Antonio López,DF,1981-09-13,ESP,20,2,wikipedia
+es_atletico_b,,Jiří Rosický,MF,1977-11-11,CSK,14,0,wikipedia
+es_atletico_b,,Raúl Torres,DF,1977-10-26,ESP,32,0,wikipedia
+es_atletico_b,,José Zahínos,MF,1977-12-01,ESP,13,2,wikipedia
+es_atletico_b,,Diego Rivas,MF,1980-04-27,ESP,34,2,wikipedia
+es_atletico_b,,Juanma,DF,1977-01-13,ESP,32,2,wikipedia
+es_atletico_b,,Juan Ángel Paredes,FW,1979-03-30,PRY,23,10,wikipedia
+es_atletico_b,,Jean Dika Dika,DF,1979-06-04,CMR,28,0,wikipedia
+es_atletico_b,,Abass Lawal,MF,1980-09-13,NGA,14,0,wikipedia
+es_atletico_b,,Pedro Hernández,DF,1978-10-02,ESP,10,0,wikipedia
+es_atletico_b,,Carlos Rodríguez,MF,1980-04-29,ESP,39,3,wikipedia
+es_compostela,,Fabiano Soares,MF,1966-06-10,BRA,32,5,wikipedia
+es_compostela,,Adriano Teixeira,DF,1973-04-07,BRA,27,0,wikipedia
+es_compostela,,Peter Hoekstra,MF,1973-04-04,NLD,21,0,wikipedia
+es_compostela,,Christopher Ohen,FW,1970-10-14,NGA,20,7,wikipedia
+es_compostela,,Kostas Salapasidis,FW,1978-07-01,AUS,14,1,wikipedia
+es_compostela,,Oliver Cuadrado,GK,1977-07-12,ESP,21,0,wikipedia
+es_compostela,,René Ponk,GK,1971-10-21,NLD,14,0,wikipedia
+es_compostela,,Nacho,DF,1967-02-03,ESP,22,0,wikipedia
+es_compostela,,Anxo Mato,MF,1982-03-30,ESP,30,4,wikipedia
+es_compostela,,Martin Wolfswinkel,MF,1979-08-07,NLD,1,,wikipedia
+es_compostela,,Goran Šaula,DF,1970-09-01,,16,0,wikipedia
+es_compostela,,Antonio Díaz,MF,1969-08-04,ESP,30,2,wikipedia
+es_compostela,,Ángel Lekumberri,MF,1970-01-21,ESP,38,2,wikipedia
+es_compostela,,Pablo Pinillos,DF,1974-07-09,ESP,55,1,wikipedia
+es_compostela,,José Manuel,MF,1973-11-29,ESP,12,0,wikipedia
+es_compostela,,Stéphane Pignol,DF,1977-01-03,FRA,17,0,wikipedia
+es_compostela,,Óscar Ferro,GK,1967-03-02,URY,2,0,wikipedia
+es_compostela,,Nando,DF,1967-05-21,ESP,32,1,wikipedia
+es_compostela,,Vladimir Gudelj,FW,1966-11-27,BIH,28,10,wikipedia
+es_compostela,,Javier Bellido,DF,1966-03-09,ESP,39,3,wikipedia
+es_compostela,,David Cabarcos,FW,1977-02-07,ESP,21,3,wikipedia
+es_getafe,,Alain González Villanueva,DF,1977-10-08,ESP,33,0,wikipedia
+es_getafe,,Iván Otero,DF,1977-04-16,ESP,28,0,wikipedia
+es_getafe,,Jero Miñarro,DF,1977-09-19,ESP,16,0,wikipedia
+es_getafe,,Ramón Pereira,FW,1978-09-02,ESP,7,1,wikipedia
+es_getafe,,Vladimir Popović,DF,1976-06-05,MNE,10,1,wikipedia
+es_getafe,,José Luis Rondo,DF,1976-03-19,ESP,26,0,wikipedia
+es_getafe,,Francis,DF,1981-12-17,ESP,,,wikipedia
+es_getafe,,Kaiku,FW,1972-07-26,ESP,41,10,wikipedia
+es_getafe,,Fernando Currás,MF,1977-02-19,ESP,30,1,wikipedia
+es_getafe,,Ilshat Fayzulin,FW,1973-03-05,RUS,33,6,wikipedia
+es_getafe,,Maikel Hermann,FW,1976-03-18,ESP,32,12,wikipedia
+es_getafe,,Gabriel Vidal,MF,1969-10-05,ESP,34,4,wikipedia
+es_getafe,,Jean Bouli,MF,1980-09-04,CMR,5,0,wikipedia
+es_getafe,,Mariano Juan,MF,1976-05-17,ARG,,,wikipedia
+es_getafe,,Alfredo Santaelena,MF,1967-10-13,ESP,12,0,wikipedia
+es_getafe,,Siro Darino,MF,1976-09-01,ARG,36,1,wikipedia
+es_getafe,,David Cañas,DF,1978-08-26,ESP,27,0,wikipedia
+es_getafe,,Daniel Marín,DF,1974-08-01,ESP,26,0,wikipedia
+es_logrones,,Xavi Molist,FW,1977-02-06,ESP,25,4,wikipedia
+es_logrones,,Jon Altuna,FW,1980-06-24,ESP,10,0,wikipedia
+es_logrones,,Ángel Luis,MF,1970-02-26,ESP,10,0,wikipedia
+es_logrones,,Željko Kalajdžić,MF,1978-05-11,SRB,14,1,wikipedia
+es_logrones,,Zigor Aranalde,DF,1973-02-28,ESP,43,1,wikipedia
+es_logrones,,Boban Babunski,DF,1968-05-05,MKD,34,0,wikipedia
+es_logrones,,Marcelo Tejera,MF,1973-08-06,URY,21,2,wikipedia
+es_logrones,,Igor Arenaza,FW,1974-02-11,ESP,38,10,wikipedia
+es_logrones,,Xavi Valero,GK,1973-02-28,ESP,19,0,wikipedia
+es_logrones,,Edu Manga,MF,1967-02-02,BRA,9,0,wikipedia
+es_logrones,,Vicente Uriz,MF,1970-09-28,ESP,38,0,wikipedia
+es_logrones,,Viktorio Pavlov,MF,1973-05-28,BGR,5,0,wikipedia
+es_logrones,,Nayim,MF,1966-11-05,ESP,22,2,wikipedia
+es_recreativo,,Andreé González,DF,1975-06-30,VEN,10,0,wikipedia
+es_recreativo,,Xisco Muñoz,MF,1980-09-05,ESP,39,10,wikipedia
+es_recreativo,,Rodolfo Bodipo,FW,1977-10-25,ESP,32,7,wikipedia
+es_recreativo,,José Antonio Luque,GK,1974-02-16,ESP,46,0,wikipedia
+es_recreativo,,Ignacio Benítez,MF,1979-12-29,ESP,79,6,wikipedia
+es_recreativo,,Mauro Carabajal,FW,1978-05-07,ARG,,,wikipedia
+es_recreativo,,Miguel Ángel Espínola,DF,1974-04-05,ESP,55,1,wikipedia
+es_recreativo,,José Vicente Lledó,DF,1971-12-14,ESP,12,0,wikipedia
+es_recreativo,,José Luis Vegar,MF,1975-02-22,ESP,37,4,wikipedia
+es_recreativo,,Pablo Niño,MF,1978-05-15,ESP,16,0,wikipedia
+es_recreativo,,Juan Carlos Castilla,GK,1978-06-10,ESP,0,0,wikipedia
+es_recreativo,,Ibán Espadas,FW,1978-08-04,ESP,7,1,wikipedia
+es_recreativo,,Pablo Couñago,FW,1979-08-09,ESP,25,4,wikipedia
+es_recreativo,,Antonio Méndez,MF,1970-02-07,ESP,30,3,wikipedia
+es_recreativo,,David Cordón,DF,1975-11-12,ESP,27,0,wikipedia
+es_recreativo,,Dejan Vukićević,MF,1968-04-27,MNE,9,0,wikipedia
+es_recreativo,,Xavi Oliva,GK,1976-05-29,ESP,5,0,wikipedia
+es_recreativo,,Juanjo Camacho,MF,1980-08-02,ESP,31,5,wikipedia
+es_recreativo,,Cheli,MF,1979-01-29,ESP,38,4,wikipedia
+es_recreativo,,Juanmi Gelabert,DF,1972-09-19,ESP,40,0,wikipedia
+es_recreativo,,Juan Manuel Pavón,MF,1976-02-15,ESP,10,0,wikipedia
+es_toledo,,Santiago Carpintero,MF,1976-09-28,ESP,32,0,wikipedia
+es_toledo,,Gábor Korolovszky,DF,1979-07-11,HUN,7,0,wikipedia
+es_toledo,,José Ramón de la Fuente,GK,1970-12-22,ESP,22,0,wikipedia
+es_toledo,,Antonio Cañadas,MF,1979-06-13,ESP,28,5,wikipedia
+es_toledo,,Unai Emery,MF,1971-11-03,ESP,32,0,wikipedia
+es_toledo,,Golo,FW,1978-04-03,ESP,30,1,wikipedia
+es_toledo,,Neftalí Luna,MF,1979-03-14,ESP,0,0,wikipedia
+es_toledo,,Luis Manuel,DF,1967-03-29,ESP,38,1,wikipedia
+es_toledo,,Pedro Alberto,DF,1969-06-14,ESP,30,2,wikipedia
+es_toledo,,Miguel Ángel Muñoz Benítez,FW,1970-02-22,ESP,58,11,wikipedia
+es_toledo,,Diego Díaz,GK,1968-12-30,ESP,7,0,wikipedia
+es_toledo,,David Fernández,FW,1976-01-20,ESP,35,7,wikipedia
+es_toledo,,Antonio Gómez,MF,1973-08-01,ESP,22,0,wikipedia
+es_toledo,,Dani Bouzas,FW,1974-01-21,ESP,14,2,wikipedia
+es_toledo,,José Antonio Culebras,DF,1979-01-16,ESP,28,1,wikipedia
+es_toledo,,Rafael Márquez Ojea,GK,1972-08-16,ESP,8,,wikipedia

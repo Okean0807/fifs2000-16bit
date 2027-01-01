@@ -1,0 +1,389 @@
+team_id,number,name,position,birth_date,nationality,apps,goals,source
+pt_alverca,,Anderson,FW,1978-02-01,BRA,22,4,wikipedia
+pt_alverca,,Mickaël Tavares,MF,1982-10-25,FRA,,,wikipedia
+pt_alverca,,Marco Freitas,MF,1972-08-29,AGO,9,0,wikipedia
+pt_alverca,,Pedro Neves,DF,1981-10-06,PRT,,,wikipedia
+pt_alverca,,Ernesto,GK,1979-10-05,PRT,12,0,wikipedia
+pt_alverca,,Filipe Azevedo,FW,1975-01-21,FRA,22,4,wikipedia
+pt_alverca,,Gaspar Azevedo,DF,1975-06-01,PRT,26,1,wikipedia
+pt_alverca,,Mantorras,FW,1982-03-18,AGO,16,4,wikipedia
+pt_alverca,,Ricardo Carvalho,DF,1978-05-18,PRT,29,1,wikipedia
+pt_alverca,,Sergei Ovchinnikov,GK,1970-11-10,RUS,25,0,wikipedia
+pt_alverca,,Diogo Matos,MF,1975-11-15,PRT,21,1,wikipedia
+pt_alverca,,Zé António,DF,1977-03-14,PRT,21,0,wikipedia
+pt_alverca,,Paulo Santos,GK,1972-12-11,PRT,22,0,wikipedia
+pt_alverca,,Vasili Kulkov,DF,1966-06-11,RUS,19,0,wikipedia
+pt_alverca,,Chiquinho Conde,FW,1965-11-22,MOZ,16,1,wikipedia
+pt_alverca,,Hugo Costa,DF,1973-11-04,PRT,21,0,wikipedia
+pt_alverca,,Bernardo Cariata,MF,1977-11-11,AGO,9,0,wikipedia
+pt_alverca,,José Sousa,DF,1977-10-09,PRT,24,0,wikipedia
+pt_alverca,,André Correia,DF,1979-02-09,PRT,3,0,wikipedia
+pt_alverca,,Nikola Milinković,FW,1968-03-19,BIH,30,8,wikipedia
+pt_alverca,,Rui Borges,MF,1973-12-14,PRT,30,3,wikipedia
+pt_alverca,,Paulo Costa,MF,1979-12-05,PRT,15,1,wikipedia
+pt_alverca,,Iván García Cortés,MF,1971-06-03,ESP,,,wikipedia
+pt_alverca,,Rui Baião,MF,1980-09-04,PRT,0,0,wikipedia
+pt_alverca,,Abel Silva,DF,1969-08-21,PRT,20,0,wikipedia
+pt_alverca,,Alhandra,DF,1979-03-05,PRT,2,0,wikipedia
+pt_alverca,,Hugo Santos,MF,1978-01-27,PRT,4,0,wikipedia
+pt_alverca,,Ivo Damas,MF,1977-06-03,PRT,6,1,wikipedia
+pt_belenenses,,Cafú,FW,1977-11-17,PRT,20,3,wikipedia
+pt_belenenses,,Pedro Henriques,DF,1974-10-16,PRT,30,0,wikipedia
+pt_belenenses,,Filipe Gouveia,MF,1973-05-12,PRT,18,1,wikipedia
+pt_belenenses,,João Paulo Brito,MF,1974-06-05,PRT,26,4,wikipedia
+pt_belenenses,,Neca,MF,1979-12-31,PRT,29,3,wikipedia
+pt_belenenses,,Bruno Fernandes,DF,1978-11-06,PRT,8,0,wikipedia
+pt_belenenses,,Beto,DF,1973-03-16,BRA,,,wikipedia
+pt_belenenses,,Cléber,DF,1974-04-29,BRA,28,0,wikipedia
+pt_belenenses,,Guga,MF,1977-03-14,BRA,30,8,wikipedia
+pt_belenenses,,Filgueira,DF,1967-01-10,BRA,,,wikipedia
+pt_belenenses,,Rui Duarte,MF,1978-09-16,PRT,10,1,wikipedia
+pt_belenenses,,Tuck,MF,1969-10-31,PRT,,,wikipedia
+pt_belenenses,,Lito Vidigal,DF,1969-07-11,AGO,21,0,wikipedia
+pt_belenenses,,Wilson,DF,1969-03-13,AGO,54,0,wikipedia
+pt_belenenses,,José Carlos,DF,1966-08-02,PRT,22,3,wikipedia
+pt_belenenses,,Paulo Cabral,DF,1972-06-24,PRT,30,1,wikipedia
+pt_belenenses,,Jesús Seba,FW,1974-04-11,ESP,22,3,wikipedia
+pt_belenenses,,Marco Aurélio,GK,1970-06-04,PRT,64,0,wikipedia
+pt_belenenses,,Pedro Alves,GK,1979-02-08,PRT,1,0,wikipedia
+pt_benfica,,Carlos Bossio,GK,1973-12-01,ARG,,,wikipedia-season
+pt_benfica,2,Tahar El Khalej,DF,1968-06-16,MAR,,,wikipedia-season
+pt_benfica,,José Soares,DF,1976-02-23,POR,,,wikipedia-season
+pt_benfica,,Samuel Okunowo,DF,1979-03-01,NGA,,,wikipedia-season
+pt_benfica,4,Michael Thomas,MF,,ENG,,,wikipedia-season
+pt_benfica,5,Paulo Madeira,DF,1970-09-06,POR,,,wikipedia-season
+pt_benfica,,Marco Freitas,MF,,ANG,,,wikipedia-season
+pt_benfica,7,Karel Poborský,MF,1972-03-30,CZE,,,wikipedia-season
+pt_benfica,8,João Pinto,MF,1971-08-19,POR,,,wikipedia-season
+pt_benfica,,Chano,MF,1965-02-28,ESP,,,wikipedia-season
+pt_benfica,11,Jorge Cadete,FW,1968-08-27,POR,,,wikipedia-season
+pt_benfica,12,Nuno Santos,GK,,POR,,,wikipedia-season
+pt_benfica,13,Ronaldo,DF,1974-02-18,BRA,,,wikipedia-season
+pt_benfica,,Tote,FW,1978-11-23,ESP,,,wikipedia-season
+pt_benfica,15,Luís Carlos,MF,,POR,,,wikipedia-season
+pt_benfica,16,Jorge Ribeiro,DF,1981-11-09,POR,,,wikipedia-season
+pt_benfica,17,Serhiy Kandaurov,MF,1972-12-02,UKR,,,wikipedia-season
+pt_benfica,18,Pepa,FW,1980-12-14,POR,,,wikipedia-season
+pt_benfica,19,Bruno Basto,DF,1978-05-21,POR,,,wikipedia-season
+pt_benfica,,Maniche,MF,1977-11-11,POR,,,wikipedia-season
+pt_benfica,21,Nuno Gomes,FW,1976-07-05,POR,,,wikipedia-season
+pt_benfica,22,José Calado,MF,1974-03-01,POR,,,wikipedia-season
+pt_benfica,,Ricardo Rojas,DF,1971-01-26,PAR,,,wikipedia-season
+pt_benfica,,Robert Enke,GK,1977-08-24,GER,,,wikipedia-season
+pt_benfica,,Abdel Sattar Sabry,MF,1974-06-19,EGY,,,wikipedia-season
+pt_benfica,,Triantafyllos Machairidis,DF,1973-11-10,GRE,,,wikipedia-season
+pt_benfica,,Cristián Uribe,MF,1978-08-01,CHI,,,wikipedia-season
+pt_benfica,,João Tomás,FW,1975-05-27,POR,,,wikipedia-season
+pt_benfica,,Sérgio Nunes,DF,1974-07-21,POR,,,wikipedia-season
+pt_benfica,30,Luís Andrade,MF,1973-09-30,POR,,,wikipedia-season
+pt_benfica,31,José Moreira,GK,,POR,,,wikipedia-season
+pt_benfica,31,Nuno Abreu,DF,1975-10-22,POR,,,wikipedia-season
+pt_benfica,32,Hugo Porfírio,MF,1973-09-28,POR,,,wikipedia-season
+pt_benfica,45,João Mawete,FW,1983-05-04,ANG,,,wikipedia-season
+pt_benfica,55,Toy,FW,1977-06-15,CPV,,,wikipedia-season
+pt_boavista,,Ion Timofte,MF,1967-12-16,ROU,24,6,wikipedia
+pt_boavista,,Roudolphe Douala,MF,1978-09-25,CMR,20,3,wikipedia
+pt_boavista,,José Bosingwa,DF,1982-08-24,PRT,20,0,wikipedia
+pt_boavista,,Elpídio Silva,FW,1975-07-19,BRA,39,14,wikipedia
+pt_boavista,,Pedro Emanuel,DF,1975-02-11,PRT,26,0,wikipedia
+pt_boavista,,Nuno Frechaut,DF,1977-09-24,PRT,42,3,wikipedia
+pt_boavista,,Erwin Sánchez,MF,1969-10-19,BOL,46,10,wikipedia
+pt_boavista,,Litos,DF,1974-02-25,PRT,30,3,wikipedia
+pt_boavista,,Alexandre Goulart,FW,1976-07-24,BRA,20,4,wikipedia
+pt_boavista,,Demétrius Montanini,FW,1971-03-18,BRA,18,5,wikipedia
+pt_boavista,,Almami Moreira,MF,1978-06-16,PRT,4,0,wikipedia
+pt_boavista,,Jorge Couto,MF,1970-07-01,PRT,26,3,wikipedia
+pt_boavista,,William Quevedo,DF,1971-05-08,FRA,,,wikipedia
+pt_boavista,,Whelliton,FW,1972-07-23,BRA,26,9,wikipedia
+pt_boavista,,Emanuel Braga,MF,1975-07-07,PRT,27,2,wikipedia
+pt_boavista,,Paulo Sousa,DF,1967-03-31,PRT,25,0,wikipedia
+pt_boavista,,Pedro Costa,DF,1981-11-21,PRT,5,0,wikipedia
+pt_boavista,,Pedro Santos,MF,1976-06-28,PRT,30,2,wikipedia
+pt_boavista,,Augustine Ahinful,FW,1974-11-30,GHA,10,1,wikipedia
+pt_boavista,,Rui Bento,MF,1972-01-14,PRT,27,0,wikipedia
+pt_boavista,,Flávio Cerqueira,DF,1981-08-23,PRT,0,0,wikipedia
+pt_boavista,,Jorge Silva,MF,1975-12-04,PRT,13,0,wikipedia
+pt_boavista,,Rogério,FW,1974-10-03,BRA,13,3,wikipedia
+pt_boavista,,Khadim Faye,GK,1970-09-05,SEN,10,0,wikipedia
+pt_boavista,,Martelinho,MF,1974-11-19,PRT,21,2,wikipedia
+pt_boavista,,Sérgio Leite,GK,1979-08-16,PRT,0,0,wikipedia
+pt_boavista,,Nilton Fernandes,MF,1979-03-07,PRT,4,0,wikipedia
+pt_boavista,,Ricardo,GK,1976-02-11,PRT,22,0,wikipedia
+pt_boavista,,Mário Silva,DF,1977-04-24,PRT,18,0,wikipedia
+pt_boavista,,William Andem,GK,1968-06-14,CMR,38,0,wikipedia
+pt_braga,,Théodore Nzue Nguema,MF,1973-11-09,GAB,4,0,wikipedia
+pt_braga,,Kata,MF,1978-05-12,PRT,,,wikipedia
+pt_braga,,Luís Filipe,DF,1979-06-14,PRT,26,4,wikipedia
+pt_braga,,José Luis Deus,FW,1977-01-12,ESP,10,1,wikipedia
+pt_braga,,Rodrigão,MF,1972-05-20,BRA,4,0,wikipedia
+pt_braga,,Abiodun Agunbiade,MF,1983-01-02,NGA,26,1,wikipedia
+pt_braga,,Edmilson,FW,1968-05-29,BRA,37,12,wikipedia
+pt_braga,,Quim,GK,1975-11-13,PRT,26,0,wikipedia
+pt_braga,,Tiago Mendes,MF,1981-05-02,PRT,21,1,wikipedia
+pt_braga,,Vítor Castanheira,MF,1977-09-07,PRT,39,1,wikipedia
+pt_braga,,Ricardo Rocha,DF,1978-10-03,PRT,44,2,wikipedia
+pt_braga,,Jaime Júnior,MF,1979-04-27,BRA,,,wikipedia
+pt_braga,,Artur Jorge,DF,1972-01-01,PRT,24,1,wikipedia
+pt_braga,,Jorge Brítez,MF,1981-02-02,PRY,6,0,wikipedia
+pt_braga,,George Miller,FW,1980-11-22,LBR,10,0,wikipedia
+pt_braga,,Henrique,FW,1980-03-31,PRT,10,1,wikipedia
+pt_braga,,Nuno Cavaleiro,MF,1976-01-07,PRT,10,0,wikipedia
+pt_braga,,Sob Evariste Dibo,MF,1968-12-27,CIV,18,1,wikipedia
+pt_braga,,António Duarte,FW,1967-01-30,CPV,25,5,wikipedia
+pt_braga,,Jordão,MF,1971-08-30,PRT,33,1,wikipedia
+pt_braga,,José Barroso,MF,1970-08-26,PRT,50,11,wikipedia
+pt_braga,,Manuel Estêvão Sanches,MF,1979-04-21,PRT,2,0,wikipedia
+pt_braga,,Rui Rêgo,GK,1980-07-05,,,,wikipedia
+pt_campomaiorense,,Constantino Jardim,FW,1967-11-15,PRT,31,5,wikipedia
+pt_campomaiorense,,César Cañete,MF,1977-06-10,PRY,9,1,wikipedia
+pt_campomaiorense,,Bruno Patacas,DF,1977-11-30,PRT,26,0,wikipedia
+pt_campomaiorense,,Bruno Mendes,DF,1976-03-15,PRT,14,0,wikipedia
+pt_campomaiorense,,Cao,MF,1968-10-20,PRT,20,1,wikipedia
+pt_campomaiorense,,Detinho,FW,1973-09-11,BRA,30,8,wikipedia
+pt_campomaiorense,,Dragoslav Poleksić,GK,1970-07-26,MNE,10,0,wikipedia
+pt_campomaiorense,,Pedro Torrão,MF,1977-03-12,PRT,30,0,wikipedia
+pt_campomaiorense,,René Rivas,DF,1968-10-18,BRA,16,3,wikipedia
+pt_campomaiorense,,Beto,MF,1978-09-14,BRA,2,0,wikipedia
+pt_campomaiorense,,Fernando Sousa,MF,1967-08-04,AGO,21,1,wikipedia
+pt_campomaiorense,,Kiko Charana,FW,1976-10-24,PRT,0,0,wikipedia
+pt_campomaiorense,,Marco Almeida,DF,1977-04-04,PRT,20,1,wikipedia
+pt_campomaiorense,,Marco Silva,DF,1977-07-12,PRT,1,0,wikipedia
+pt_campomaiorense,,Demétrius Montanini,FW,1971-03-18,BRA,18,8,wikipedia
+pt_campomaiorense,,Filipe Azevedo,FW,1975-01-21,FRA,13,3,wikipedia
+pt_estrela,,Gaúcho,FW,1972-09-22,BRA,27,11,wikipedia
+pt_estrela,,Marinho,DF,1970-11-24,PRT,,,wikipedia
+pt_estrela,,Serginho Fraldinha,FW,1973-05-27,BRA,14,0,wikipedia
+pt_estrela,,Djalma,MF,1975-11-24,BRA,28,5,wikipedia
+pt_estrela,,Miguel Monteiro,DF,1980-01-04,PRT,32,0,wikipedia
+pt_estrela,,Jorge Andrade,DF,1978-04-09,PRT,18,1,wikipedia
+pt_estrela,,Igor Souza,FW,1979-05-27,BRA,,,wikipedia
+pt_estrela,,José Leal,DF,1965-03-23,PRT,27,3,wikipedia
+pt_estrela,,Daniel Kenedy,MF,1974-02-18,GNB,30,2,wikipedia
+pt_estrela,,Tiago Ferreira,GK,1975-04-16,PRT,26,0,wikipedia
+pt_estrela,,Pedro Martins,MF,1970-07-17,PRT,36,2,wikipedia
+pt_estrela,,Paulo Fonseca,DF,1973-03-05,PRT,36,2,wikipedia
+pt_estrela,,António Semedo,MF,1979-06-01,PRT,94,12,wikipedia
+pt_estrela,,Raúl Oliveira,DF,1972-08-26,PRT,28,1,wikipedia
+pt_estrela,,João Pires,MF,1970-11-19,PRT,2,0,wikipedia
+pt_estrela,,Leonson Lewis,FW,1966-12-30,TTO,24,2,wikipedia
+pt_estrela,,Luís Carlos,MF,1972-08-21,PRT,12,0,wikipedia
+pt_estrela,,Lázaro Oliveira,MF,1967-08-27,AGO,33,2,wikipedia
+pt_estrela,,Pedro Duarte,GK,1972-02-19,,,,wikipedia
+pt_farense,,Hassan Nader,FW,1965-07-08,MAR,35,11,wikipedia
+pt_farense,,Ricardo Lunari,MF,1970-02-06,ARG,14,2,wikipedia
+pt_farense,,Raúl Iglesias,GK,1974-11-21,ESP,30,0,wikipedia
+pt_farense,,Darko Butorović,DF,1970-08-12,HRV,1,0,wikipedia
+pt_farense,,King,DF,1970-07-01,BRA,20,2,wikipedia
+pt_farense,,Rui Eugénio,DF,1966-07-21,PRT,20,0,wikipedia
+pt_farense,,Nuno Campos,MF,1975-04-20,PRT,21,0,wikipedia
+pt_farense,,Carlos Fernandes,DF,1978-05-05,PRT,25,1,wikipedia
+pt_farense,,Pablo Zegarra,MF,1973-04-01,PER,17,1,wikipedia
+pt_farense,,Quinzinho,FW,1974-03-04,AGO,6,1,wikipedia
+pt_farense,,Hajry Redouane,MF,1964-03-05,MAR,24,3,wikipedia
+pt_farense,,Zoran Mijanović,GK,1974-05-06,SRB,12,0,wikipedia
+pt_farense,,Lucian Marinescu,MF,1972-06-24,ROU,27,11,wikipedia
+pt_farense,,Jean Paulista,FW,1977-11-28,BRA,14,1,wikipedia
+pt_farense,,Hugo Gomes,DF,1979-10-11,PRT,15,0,wikipedia
+pt_farense,,Toni Lopes,DF,1979-07-23,PRT,25,0,wikipedia
+pt_farense,,Nail Beširović,MF,1967-07-22,BIH,26,1,wikipedia
+pt_farense,,Tulipa,MF,1972-10-02,PRT,19,0,wikipedia
+pt_farense,,Zé Tó,MF,1977-09-11,PRT,23,4,wikipedia
+pt_farense,,Rubio,DF,1976-05-17,ESP,12,0,wikipedia
+pt_farense,,Ivan Đurđević,DF,1977-02-05,SRB,27,4,wikipedia
+pt_farense,,Fábio Felício,FW,1982-05-02,PRT,7,0,wikipedia
+pt_farense,,Sebastián Herrera,DF,1969-04-22,ESP,,,wikipedia
+pt_farense,,Luís Cavaco,MF,1972-03-01,PRT,18,1,wikipedia
+pt_gil_vicente,,Petit,MF,1976-09-25,PRT,30,4,wikipedia
+pt_gil_vicente,,Nuno Assis,MF,1977-11-25,PRT,26,2,wikipedia
+pt_gil_vicente,,Peter Rufai,GK,1963-08-24,NGA,1,0,wikipedia
+pt_gil_vicente,,Auri,DF,1973-11-17,BRA,31,2,wikipedia
+pt_gil_vicente,,Paulo César,FW,1980-01-05,BRA,29,8,wikipedia
+pt_gil_vicente,,Carlos Fangueiro,MF,1976-12-19,PRT,31,6,wikipedia
+pt_gil_vicente,,Pedro Pinheiro,MF,1977-02-17,PRT,15,2,wikipedia
+pt_gil_vicente,,Paulo Lopes,GK,1978-06-29,PRT,1,0,wikipedia
+pt_gil_vicente,,Jorge Casquilha,MF,1969-01-13,PRT,44,3,wikipedia
+pt_gil_vicente,,Carlitos,MF,1977-03-06,PRT,30,6,wikipedia
+pt_gil_vicente,,Dário Furtado,DF,1979-01-14,CPV,2,0,wikipedia
+pt_gil_vicente,,Paulo Jorge,GK,1970-06-16,PRT,54,0,wikipedia
+pt_gil_vicente,,Ovidiu Cuc,FW,1973-01-14,ROU,27,2,wikipedia
+pt_gil_vicente,,Sérgio Lomba,DF,1973-08-11,MOZ,,,wikipedia
+pt_gil_vicente,,Ivo Afonso,DF,1975-12-17,PRT,29,0,wikipedia
+pt_gil_vicente,,Rui Figueiredo,MF,1983-04-07,PRT,10,0,wikipedia
+pt_gil_vicente,,Ricardo Nascimento,MF,1974-04-19,PRT,25,5,wikipedia
+pt_gil_vicente,,Vargas Fernandes,MF,1977-08-21,CPV,,,wikipedia
+pt_gil_vicente,,Adriano Bessa,DF,1976-12-18,PRT,25,0,wikipedia
+pt_guimaraes,,Fredrik Söderström,MF,1973-01-30,SWE,32,3,wikipedia
+pt_guimaraes,,Jairson Semedo,MF,1977-02-21,STP,,,wikipedia
+pt_guimaraes,,Manoel,FW,1978-02-02,BRA,13,2,wikipedia
+pt_guimaraes,,Nuno Claro,GK,1977-01-07,PRT,0,0,wikipedia
+pt_guimaraes,,Pedro Espinha,GK,1965-09-25,PRT,32,0,wikipedia
+pt_guimaraes,,Nandinho,MF,1973-03-17,PRT,14,0,wikipedia
+pt_guimaraes,,Paulo Gomes,MF,1975-03-04,PRT,13,0,wikipedia
+pt_guimaraes,,Carlos Pérez,MF,1971-11-01,ESP,20,0,wikipedia
+pt_guimaraes,,Rogério Matias,DF,1974-10-22,PRT,76,2,wikipedia
+pt_guimaraes,,Evando,FW,1977-03-07,BRA,19,3,wikipedia
+pt_guimaraes,,Fernando Meira,DF,1978-06-05,PRT,13,0,wikipedia
+pt_guimaraes,,Abel Ferreira,DF,1978-12-22,PRT,40,0,wikipedia
+pt_guimaraes,,Pedro Mendes,MF,1979-02-26,PRT,20,2,wikipedia
+pt_guimaraes,,William,DF,1967-12-27,BRA,10,1,wikipedia
+pt_guimaraes,,Ariza Makukula,FW,1981-03-04,PRT,0,0,wikipedia
+pt_guimaraes,,Flávio Meireles,MF,1976-10-03,PRT,2,0,wikipedia
+pt_guimaraes,,Tomas Tomic,GK,1977-01-10,DEU,12,0,wikipedia
+pt_guimaraes,,Hugo Cunha,MF,1977-02-18,PRT,42,2,wikipedia
+pt_guimaraes,,Paulão,DF,1973-12-26,BRA,28,3,wikipedia
+pt_guimaraes,,Marco Paiva,MF,1973-02-07,PRT,29,1,wikipedia
+pt_leiria,,Paulo Costinha,GK,1973-09-22,PRT,59,0,wikipedia
+pt_leiria,,Tiago Pereira,MF,1975-07-04,PRT,61,2,wikipedia
+pt_leiria,,Habib Sissoko,FW,1971-05-24,FRA,,,wikipedia
+pt_leiria,,Leandro Alves,FW,1980-11-30,BRA,,,wikipedia
+pt_leiria,,Mark Edusei,MF,1976-09-26,GHA,16,0,wikipedia
+pt_leiria,,Derlei,FW,1975-07-14,PRT,30,14,wikipedia
+pt_leiria,,João Paulo,DF,1981-06-06,PRT,44,5,wikipedia
+pt_leiria,,Paulo Alves,FW,1969-12-10,PRT,23,4,wikipedia
+pt_leiria,,Nuno Valente,DF,1974-09-12,PRT,29,1,wikipedia
+pt_leiria,,Petar Krpan,FW,1974-07-01,HRV,23,2,wikipedia
+pt_leiria,,Emmanuel Duah,MF,1975-11-14,GHA,21,6,wikipedia
+pt_leiria,,Paulo Duarte,DF,1969-04-06,PRT,22,1,wikipedia
+pt_leiria,,Éder Gaúcho,DF,1977-10-07,BRA,30,2,wikipedia
+pt_leiria,,Pedro Mingote,GK,1980-08-02,PRT,0,0,wikipedia
+pt_leiria,,Luís Vouzela,MF,1974-03-10,PRT,26,1,wikipedia
+pt_leiria,,Luís Bilro,DF,1971-04-01,PRT,35,1,wikipedia
+pt_maritimo,,Jorg Smeets,MF,1970-11-05,NLD,16,1,wikipedia
+pt_maritimo,,Marius Șumudică,FW,1971-03-04,ROU,25,4,wikipedia
+pt_maritimo,,Johann Duveau,MF,1978-05-28,FRA,4,0,wikipedia
+pt_maritimo,,Zeca,MF,1975-02-07,PRT,,,wikipedia
+pt_maritimo,,Musa Shannon,FW,1975-08-01,LBR,9,2,wikipedia
+pt_maritimo,,Mariano Toedtli,FW,1976-03-23,ARG,31,13,wikipedia
+pt_maritimo,,Briguel,DF,1979-03-08,PRT,,,wikipedia
+pt_maritimo,,Lino,DF,1976-07-15,GNB,19,0,wikipedia
+pt_maritimo,,Bruno Fernandes,MF,1974-06-30,PRT,12,0,wikipedia
+pt_maritimo,,Carlos Jorge,DF,1966-11-08,PRT,23,1,wikipedia
+pt_maritimo,,Marco Lagarto,MF,1977-07-05,DEU,,,wikipedia
+pt_maritimo,,Hugo Morais,MF,1978-02-12,PRT,3,0,wikipedia
+pt_maritimo,,Gilmar Dal Pozzo,GK,1969-09-01,BRA,,,wikipedia
+pt_maritimo,,Pedro Moutinho,FW,1979-09-09,PRT,1,0,wikipedia
+pt_maritimo,,Ilian Iliev,MF,1968-07-02,BGR,25,3,wikipedia
+pt_maritimo,,Márcio Abreu,MF,1980-04-25,PRT,20,1,wikipedia
+pt_maritimo,,Joaquim Ferraz,FW,1974-05-16,PRT,19,6,wikipedia
+pt_maritimo,,Toni,FW,1972-08-02,PRT,8,2,wikipedia
+pt_maritimo,,Predrag Jokanović,MF,1968-10-26,SRB,23,1,wikipedia
+pt_maritimo,,Rubén Piaggio,MF,1970-04-02,ARG,,,wikipedia
+pt_maritimo,,João Oliveira Pinto,MF,1971-08-03,PRT,10,1,wikipedia
+pt_porto,1,Rui Correia,GK,1967-10-22,POR,,,wikipedia-season
+pt_porto,2,Jorge Costa,DF,,POR,,,wikipedia-season
+pt_porto,3,Rubens Júnior,DF,,BRA,,,wikipedia-season
+pt_porto,4,Aloísio,DF,1963-08-16,BRA,,,wikipedia-season
+pt_porto,5,Argel,DF,1974-09-04,BRA,,,wikipedia-season
+pt_porto,6,Emílio Peixe,MF,1973-01-16,POR,,,wikipedia-season
+pt_porto,7,Carlos Secretário,DF,1970-05-12,POR,,,wikipedia-season
+pt_porto,8,Rui Barros,MF,1965-11-24,POR,,,wikipedia-season
+pt_porto,9,Domingos,FW,1969-01-02,POR,,,wikipedia-season
+pt_porto,10,Ricardo Sousa,MF,1979-01-11,POR,,,wikipedia-season
+pt_porto,11,Ljubinko Drulović,MF,1968-04-11,FRY,,,wikipedia-season
+pt_porto,14,Rodolfo,MF,,POR,,,wikipedia-season
+pt_porto,15,Miklós Fehér,FW,1979-07-20,HUN,,,wikipedia-season
+pt_porto,16,Mário Jardel,FW,1973-09-18,BRA,,,wikipedia-season
+pt_porto,17,Alessandro Cambalhota,FW,1973-05-27,BRA,,,wikipedia-season
+pt_porto,18,Carlos Chaínho,MF,1974-07-10,POR,,,wikipedia-season
+pt_porto,20,Paulinho Santos,MF,1970-11-21,POR,,,wikipedia-season
+pt_porto,21,Capucho,MF,1972-02-21,POR,,,wikipedia-season
+pt_porto,24,Hilário,GK,1975-10-21,POR,,,wikipedia-season
+pt_porto,26,Duda,FW,1974-03-15,BRA,,,wikipedia-season
+pt_porto,27,Romeu Almeida,FW,1974-10-08,POR,,,wikipedia-season
+pt_porto,28,Clayton,FW,1975-07-19,BRA,,,wikipedia-season
+pt_porto,29,Deco,MF,1977-08-27,BRA,,,wikipedia-season
+pt_porto,30,Esquerdinha,DF,1972-05-06,BRA,,,wikipedia-season
+pt_porto,32,António Folha,MF,1971-05-21,POR,,,wikipedia-season
+pt_porto,33,Ricardo Silva,DF,1975-09-26,POR,,,wikipedia-season
+pt_porto,45,Tonel,DF,1980-04-13,POR,,,wikipedia-season
+pt_porto,59,Fernando Nélson,DF,1971-11-05,POR,,,wikipedia-season
+pt_porto,99,Vítor Baía,GK,1969-10-15,POR,,,wikipedia-season
+pt_rio_ave,,Hugo Henrique,FW,1975-05-18,BRA,33,16,wikipedia
+pt_rio_ave,,Miguelito,DF,1981-02-04,PRT,49,2,wikipedia
+pt_rio_ave,,Niquinha,MF,1971-09-30,BRA,68,4,wikipedia
+pt_rio_ave,,Fabio Ramos,MF,1980-06-14,PRY,9,1,wikipedia
+pt_rio_ave,,Humberto,DF,1979-08-21,PRT,12,0,wikipedia
+pt_rio_ave,,Evandro,FW,1974-02-12,BRA,134,38,wikipedia
+pt_rio_ave,,Augusto Gama,FW,1970-01-26,PRT,40,5,wikipedia
+pt_rio_ave,,Armando Sá,DF,1975-09-16,MOZ,27,1,wikipedia
+pt_salgueiros,,Ivan Litera,MF,1976-02-13,SRB,23,2,wikipedia
+pt_salgueiros,,Basarab Panduru,MF,1970-07-11,ROU,7,1,wikipedia
+pt_salgueiros,,André Macanga,MF,1978-05-14,AGO,27,0,wikipedia
+pt_salgueiros,,João Ricardo,GK,1970-01-07,AGO,0,0,wikipedia
+pt_salgueiros,,Diego Trotta,DF,1978-12-13,ARG,3,0,wikipedia
+pt_salgueiros,,Ricardo Fernandes,DF,1978-01-14,PRT,37,0,wikipedia
+pt_salgueiros,,Bodunha,DF,1974-07-28,AGO,22,1,wikipedia
+pt_salgueiros,,Caló,MF,1976-03-21,CPV,15,2,wikipedia
+pt_salgueiros,,Nandinho,DF,1975-10-13,PRT,38,2,wikipedia
+pt_salgueiros,,Ahmed Ouattara,FW,1969-12-15,CIV,8,1,wikipedia
+pt_salgueiros,,Filipe Cândido,MF,1979-09-28,PRT,6,1,wikipedia
+pt_salgueiros,,Joaquim Neves,DF,1970-12-24,PRT,26,0,wikipedia
+pt_salgueiros,,Jorge Silva,GK,1972-01-13,PRT,20,0,wikipedia
+pt_salgueiros,,Paquito,FW,1974-08-26,BRA,22,4,wikipedia
+pt_salgueiros,,Marcelo Verón,FW,1978-01-08,ARG,,,wikipedia
+pt_salgueiros,,Marco Claúdio,MF,1979-05-05,PRT,17,1,wikipedia
+pt_santa_clara,,Paulo Figueiredo,MF,1972-11-28,AGO,42,4,wikipedia
+pt_santa_clara,,George,MF,1978-03-13,BRA,,,wikipedia
+pt_santa_clara,,Telmo,DF,1975-01-13,BRA,25,0,wikipedia
+pt_santa_clara,,Faysal El Idrissi,MF,1977-11-16,FRA,18,3,wikipedia
+pt_santa_clara,,Dmitri Prokopenko,FW,1972-05-24,RUS,26,9,wikipedia
+pt_santa_clara,,Klevis Dalipi,FW,1976-03-13,ALB,0,0,wikipedia
+pt_santa_clara,,Ricardo Fernandes,MF,1978-04-21,PRT,28,3,wikipedia
+pt_santa_clara,,Jorge Gamboa,MF,1973-04-19,PRT,,,wikipedia
+pt_santa_clara,,Nuno Sociedade,DF,1979-06-06,PRT,74,2,wikipedia
+pt_santa_clara,,Ricardo Silva,FW,1977-03-29,PRT,17,0,wikipedia
+pt_santa_clara,,José Leal,DF,1965-03-23,PRT,12,0,wikipedia
+pt_santa_clara,,Pedro Martins,MF,1970-07-17,PRT,19,0,wikipedia
+pt_santa_clara,,René Rivas,DF,1968-10-18,BRA,9,0,wikipedia
+pt_santa_clara,,Iván García Cortés,MF,1971-06-03,ESP,,,wikipedia
+pt_santa_clara,,António Duarte,FW,1967-01-30,CPV,12,4,wikipedia
+pt_santa_clara,,Bruno Patacas,DF,1977-11-30,PRT,23,1,wikipedia
+pt_setubal,,Paulo Ferreira,DF,1979-01-18,PRT,34,1,wikipedia
+pt_setubal,,José Mamede,MF,1974-02-24,PRT,15,1,wikipedia
+pt_setubal,,José Rui,DF,1964-11-06,CPV,14,1,wikipedia
+pt_setubal,,Sérgio João,MF,1968-12-26,BOL,8,2,wikipedia
+pt_setubal,,Fernando Mendes,DF,1966-11-05,PRT,26,5,wikipedia
+pt_setubal,,João Paulo,FW,1980-04-08,PRT,18,3,wikipedia
+pt_setubal,,Henry Makinwa,FW,1977-11-06,NGA,24,4,wikipedia
+pt_setubal,,Marco Tábuas,GK,1976-10-29,PRT,19,0,wikipedia
+pt_setubal,,Gélson Baresi,DF,1974-05-11,BRA,20,0,wikipedia
+pt_setubal,,António Resende,MF,1969-11-06,PRT,,,wikipedia
+pt_setubal,,Quim,DF,1967-04-05,PRT,36,0,wikipedia
+pt_setubal,,Mário Loja,DF,1977-12-17,PRT,19,0,wikipedia
+pt_setubal,,Sandro Mendes,MF,1977-02-04,PRT,68,2,wikipedia
+pt_setubal,,Marco Ferreira,MF,1966-02-28,PRT,30,5,wikipedia
+pt_setubal,,Hélio Sousa,MF,1969-08-12,PRT,28,1,wikipedia
+pt_setubal,,Fernando Brassard,GK,1972-04-11,PRT,9,0,wikipedia
+pt_setubal,,Ricardo Esteves,MF,1979-09-16,PRT,14,0,wikipedia
+pt_setubal,,Albert Meyong,FW,1980-10-19,CMR,75,26,wikipedia
+pt_setubal,,Nélson Veiga,DF,1978-02-09,PRT,24,0,wikipedia
+pt_sporting,1,Peter Schmeichel,GK,1963-11-18,DEN,,,wikipedia-season
+pt_sporting,2,Quim Berto,DF,1971-10-09,POR,,,wikipedia-season
+pt_sporting,3,Vinícius,DF,1977-03-07,BRA,,,wikipedia-season
+pt_sporting,4,Marcos,DF,1975-09-14,BRA,,,wikipedia-season
+pt_sporting,5,Aldo Duscher,MF,1979-03-22,ARG,,,wikipedia-season
+pt_sporting,6,Facundo Quiroga,DF,1978-01-10,ARG,,,wikipedia-season
+pt_sporting,7,Delfim,MF,1977-02-05,POR,,,wikipedia-season
+pt_sporting,8,Pedro Barbosa,MF,1970-08-06,POR,,,wikipedia-season
+pt_sporting,9,Ivaylo Yordanov,FW,1966-01-12,BUL,,,wikipedia-season
+pt_sporting,10,Edmílson,FW,1971-09-17,BRA,,,wikipedia-season
+pt_sporting,11,Alberto Acosta,FW,1966-08-23,ARG,,,wikipedia-season
+pt_sporting,12,Nuno Santos,GK,1973-04-20,POR,,,wikipedia-season
+pt_sporting,14,Toñito,MF,1977-02-24,ESP,,,wikipedia-season
+pt_sporting,17,Luís Vidigal,MF,1973-03-15,POR,,,wikipedia-season
+pt_sporting,19,Kwame Ayew,FW,1973-12-28,GHA,,,wikipedia-season
+pt_sporting,20,Abdelilah Saber,DF,1974-04-21,MAR,,,wikipedia-season
+pt_sporting,22,Beto,DF,1976-05-03,POR,,,wikipedia-season
+pt_sporting,23,Rui Jorge,DF,1973-03-27,POR,,,wikipedia-season
+pt_sporting,25,Ivone De Franceschi,MF,1974-01-01,ITA,,,wikipedia-season
+pt_sporting,26,Antonio Robaina,MF,1974-11-30,ESP,,,wikipedia-season
+pt_sporting,27,Mauricio Hanuch,MF,1976-11-16,ARG,,,wikipedia-season
+pt_sporting,29,César Prates,DF,1975-02-08,BRA,,,wikipedia-season
+pt_sporting,31,Juan Francisco Viveros,MF,1980-08-11,CHI,,,wikipedia-season
+pt_sporting,44,Vasco Faísca,DF,1980-08-27,POR,,,wikipedia-season
+pt_sporting,48,Mbo Mpenza,FW,1976-12-04,BEL,,,wikipedia-season
+pt_sporting,50,André Cruz,DF,,BRA,,,wikipedia-season
+pt_sporting,,Nélson,GK,1975-10-20,POR,,,wikipedia-season
+pt_sporting,,Bino,MF,1972-12-19,POR,,,wikipedia-season
+pt_sporting,,Afonso Martins,MF,1973-04-11,POR,,,wikipedia-season
+pt_sporting,,Marco Caneira,DF,1979-02-09,POR,,,wikipedia-season

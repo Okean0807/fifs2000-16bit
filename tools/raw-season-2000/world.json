@@ -2,7 +2,7 @@
  "season": "1999/2000",
  "credits": [
   "Club squads: Source of Material is http://www.footballsquads.com . Material: © FootballSquads.com, 1999 - , All Rights Reserved. Non-commercial use only.",
-  "National squads (UEFA Euro 2000, 1999 Copa América) and part of the 2. Bundesliga and Regionalliga squads: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
+  "National squads (UEFA Euro 2000, 1999 Copa América), 1999/2000 squads of the Segunda División, Serie B, Division 2, Eredivisie and Primeira Liga, and part of the 2. Bundesliga and Regionalliga squads: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
  ],
  "confederations": [
   {
@@ -1165,7 +1165,7 @@
     "targetLeagueId": "en_t1"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "en_t3"
    },
@@ -1235,7 +1235,7 @@
     "targetLeagueId": "it_t1"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": null,
     "regionalTargets": [
@@ -1330,7 +1330,7 @@
     "targetLeagueId": "es_t1"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": null,
     "regionalTargets": [
@@ -1467,7 +1467,7 @@
     "targetLeagueId": "fr_t1"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "fr_t3"
    },
@@ -1505,11 +1505,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 1,
+    "playoff": 2,
     "targetLeagueId": "nl_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 3
+    },
+    {
+     "competition": "uefaCup",
+     "places": 3
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1543,11 +1556,20 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "pt_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {

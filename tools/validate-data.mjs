@@ -1,7 +1,7 @@
 /** Проверка собранной базы: `npm run validate-data`. Выход с кодом 1 при любой ошибке. */
 import { readFileSync, readdirSync } from 'node:fs';
 import {
-  FORMATIONS, KIT_CLASH, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, PATTERNS, STAT_KEYS, kitDistance,
+  FICTIONAL_LIMIT, FORMATIONS, KIT_CLASH, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, PATTERNS, STAT_KEYS, kitDistance,
 } from './lib-season.mjs';
 
 const DATA = new URL('../public/assets/fifa2000/data/', import.meta.url);
@@ -67,6 +67,7 @@ for (const team of index.teams) {
 }
 
 const players = [];
+let fictional = 0;
 const loaded = new Set();
 const files = ['leagues', 'national'].flatMap((dir) => readdirSync(new URL(`${dir}/`, DATA)).map((file) => [dir, file]));
 for (const [dir, file] of files) {
@@ -82,6 +83,12 @@ for (const [dir, file] of files) {
     check(squad.filter((p) => p.position === 'GK').length >= MIN_KEEPERS, `${team.id}: мало вратарей`);
     check(squad[0]?.position === 'GK' && squad.slice(1, 11).every((p) => p.position !== 'GK'), `${team.id}: стартовый состав`);
     unique(squad.map((p) => p.number), `${team.id}: номера`);
+    const invented = squad.filter((p) => p.fictional).length;
+    const limit = dir === 'national' ? 0 : FICTIONAL_LIMIT[leagues.get(leagueId)?.tier] ?? 0;
+    check(invented <= limit * squad.length,
+      `${team.id}: сгенерированных ${invented} из ${squad.length}, лимит ${limit * 100}%`);
+    check(!invented || team.rosterStatus !== 'verified', `${team.id}: verified с выдуманными игроками`);
+    fictional += invented;
     for (const p of squad) {
       players.push(p.id);
       check(p.number >= 1 && p.number <= 99, `${p.id}: номер`);
@@ -104,4 +111,4 @@ if (errors.length) {
   console.error(`ошибок: ${errors.length}`);
   process.exit(1);
 }
-console.log(`OK: ${countries.size} стран, ${leagues.size} лиг, ${clubs.length} клубов и ${index.teams.length - clubs.length} сборных (${loaded.size} с составом), ${players.length} игроков`);
+console.log(`OK: ${countries.size} стран, ${leagues.size} лиг, ${clubs.length} клубов и ${index.teams.length - clubs.length} сборных (${loaded.size} с составом), ${players.length} игроков (из них сгенерированных ${fictional})`);

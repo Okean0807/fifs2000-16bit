@@ -10,6 +10,11 @@ export const PATTERNS = ['plain', 'stripes', 'hoops', 'sash', 'halves'];
 export const MIN_SQUAD = 16;
 export const MAX_SQUAD = 22;
 export const MIN_KEEPERS = 2;
+/**
+ * Наибольшая доля сгенерированных игроков в составе по тиру лиги. Высшие лиги и сборные
+ * (`null`) — только исторические игроки.
+ */
+export const FICTIONAL_LIMIT = { 1: 0, 2: 0.5, 3: 1 };
 /** Тот же порог, что `KIT_CLASH` в `src/games/fifa2000/data/kits.ts`. */
 export const KIT_CLASH = 90;
 

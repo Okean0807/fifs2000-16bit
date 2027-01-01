@@ -1385,5 +1385,213 @@
    "freeKick"
   ],
   "hairColor": "brown"
+ },
+ "nl_psv:Ruud van Nistelrooy": {
+  "rating": 87,
+  "traits": [
+   "power_shot",
+   "penaltyTaker",
+   "speedster"
+  ]
+ },
+ "nl_psv:Mark van Bommel": {
+  "rating": 81,
+  "traits": [
+   "engine",
+   "power_shot"
+  ]
+ },
+ "nl_psv:Luc Nilis": {
+  "rating": 82,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "nl_psv:Ronald Waterreus": {
+  "rating": 75
+ },
+ "nl_psv:Dennis Rommedahl": {
+  "rating": 75,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "nl_psv:Jan Heintze": {
+  "rating": 75,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "nl_ajax:Cristian Chivu": {
+  "rating": 80,
+  "traits": [
+   "captain",
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "nl_ajax:Brian Laudrup": {
+  "rating": 82,
+  "traits": [
+   "playmaker",
+   "speedster"
+  ]
+ },
+ "nl_feyenoord:Jon Dahl Tomasson": {
+  "rating": 81
+ },
+ "nl_feyenoord:Bonaventure Kalou": {
+  "rating": 77
+ },
+ "nl_feyenoord:Paul Bosvelt": {
+  "rating": 78,
+  "traits": [
+   "captain",
+   "engine"
+  ]
+ },
+ "nl_feyenoord:Jerzy Dudek": {
+  "rating": 80
+ },
+ "nl_vitesse:Pierre van Hooijdonk": {
+  "rating": 81,
+  "traits": [
+   "freeKick",
+   "power_shot",
+   "penaltyTaker"
+  ]
+ },
+ "pt_porto:Deco": {
+  "rating": 84,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ]
+ },
+ "pt_porto:Mário Jardel": {
+  "rating": 86,
+  "traits": [
+   "power_shot",
+   "penaltyTaker"
+  ]
+ },
+ "pt_porto:Vítor Baía": {
+  "rating": 83,
+  "traits": [
+   "captain"
+  ]
+ },
+ "pt_porto:Jorge Costa": {
+  "rating": 80,
+  "traits": [
+   "captain"
+  ]
+ },
+ "pt_porto:Capucho": {
+  "rating": 79
+ },
+ "pt_porto:Ljubinko Drulović": {
+  "rating": 79,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "pt_porto:Carlos Secretário": {
+  "rating": 75
+ },
+ "pt_porto:Paulinho Santos": {
+  "rating": 75,
+  "traits": [
+   "engine"
+  ]
+ },
+ "pt_benfica:Nuno Gomes": {
+  "rating": 82
+ },
+ "pt_benfica:João Pinto": {
+  "rating": 83,
+  "traits": [
+   "captain",
+   "playmaker"
+  ]
+ },
+ "pt_benfica:Karel Poborský": {
+  "rating": 81,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "pt_benfica:Robert Enke": {
+  "rating": 77
+ },
+ "pt_benfica:Maniche": {
+  "rating": 77,
+  "traits": [
+   "engine"
+  ]
+ },
+ "pt_sporting:Peter Schmeichel": {
+  "rating": 87,
+  "traits": [
+   "captain"
+  ]
+ },
+ "pt_sporting:André Cruz": {
+  "rating": 82,
+  "traits": [
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "pt_sporting:Alberto Acosta": {
+  "rating": 81,
+  "traits": [
+   "penaltyTaker"
+  ]
+ },
+ "pt_sporting:Beto": {
+  "rating": 79
+ },
+ "pt_sporting:Aldo Duscher": {
+  "rating": 78,
+  "traits": [
+   "engine"
+  ]
+ },
+ "pt_sporting:Luís Vidigal": {
+  "rating": 77,
+  "traits": [
+   "engine"
+  ]
+ },
+ "pt_sporting:Kwame Ayew": {
+  "rating": 77,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "en_fulham:Geoff Horsfield": {
+  "rating": 68
+ },
+ "en_man_city:Shaun Goater": {
+  "rating": 70
+ },
+ "en_norwich:Craig Bellamy": {
+  "rating": 72,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "it_brescia:Dario Hübner": {
+  "rating": 76,
+  "traits": [
+   "penaltyTaker"
+  ]
+ },
+ "it_napoli:Stefan Schwoch": {
+  "rating": 73
+ },
+ "fr_le_mans:Didier Drogba": {
+  "rating": 65
  }
 }

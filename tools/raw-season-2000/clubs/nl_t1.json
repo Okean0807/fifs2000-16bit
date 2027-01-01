@@ -1,0 +1,398 @@
+[
+ {
+  "id": "nl_ajax",
+  "name": "Ajax",
+  "shortName": "AJA",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-3-3",
+  "home": [
+   "sash",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "nl_psv",
+  "name": "PSV Eindhoven",
+  "shortName": "PSV",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "nl_feyenoord",
+  "name": "Feyenoord",
+  "shortName": "FEY",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-3-3",
+  "home": [
+   "halves",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "nl_heerenveen",
+  "name": "Heerenveen",
+  "shortName": "HEE",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "nl_vitesse",
+  "name": "Vitesse",
+  "shortName": "VIT",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#16181e",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_twente",
+  "name": "Twente",
+  "shortName": "TWE",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_az",
+  "name": "AZ Alkmaar",
+  "shortName": "AZ",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "nl_roda",
+  "name": "Roda JC",
+  "shortName": "ROD",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_willem_ii",
+  "name": "Willem II",
+  "shortName": "WIL",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#102a60",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "nl_utrecht",
+  "name": "Utrecht",
+  "shortName": "UTR",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "nl_rkc",
+  "name": "RKC Waalwijk",
+  "shortName": "RKC",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_fortuna",
+  "name": "Fortuna Sittard",
+  "shortName": "FOR",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#148038",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_sparta",
+  "name": "Sparta Rotterdam",
+  "shortName": "SPA",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "nl_graafschap",
+  "name": "De Graafschap",
+  "shortName": "GRA",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "nl_nec",
+  "name": "NEC",
+  "shortName": "NEC",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#148038",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_mvv",
+  "name": "MVV Maastricht",
+  "shortName": "MVV",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_cambuur",
+  "name": "Cambuur",
+  "shortName": "CAM",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nl_den_bosch",
+  "name": "Den Bosch",
+  "shortName": "DBO",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ }
+]

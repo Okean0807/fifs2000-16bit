@@ -1,0 +1,442 @@
+[
+ {
+  "id": "it_vicenza",
+  "name": "Vicenza",
+  "shortName": "VIC",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_napoli",
+  "name": "Napoli",
+  "shortName": "NAP",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_treviso",
+  "name": "Treviso",
+  "shortName": "TRV",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "it_brescia",
+  "name": "Brescia",
+  "shortName": "BRE",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_sampdoria",
+  "name": "Sampdoria",
+  "shortName": "SAM",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "it_atalanta",
+  "name": "Atalanta",
+  "shortName": "ATA",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_chievo",
+  "name": "Chievo Verona",
+  "shortName": "CHV",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_genoa",
+  "name": "Genoa",
+  "shortName": "GEN",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#d01828",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_savoia",
+  "name": "Savoia",
+  "shortName": "SAV",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "it_salernitana",
+  "name": "Salernitana",
+  "shortName": "SLR",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_empoli",
+  "name": "Empoli",
+  "shortName": "EMP",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_ternana",
+  "name": "Ternana",
+  "shortName": "TER",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#148038",
+   "#148038",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_cesena",
+  "name": "Cesena",
+  "shortName": "CES",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "it_alzano",
+  "name": "Alzano Virescit",
+  "shortName": "ALZ",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#148038",
+   "#148038"
+  ]
+ },
+ {
+  "id": "it_cosenza",
+  "name": "Cosenza",
+  "shortName": "COS",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_fermana",
+  "name": "Fermana",
+  "shortName": "FER",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_monza",
+  "name": "Monza",
+  "shortName": "MNZ",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_pescara",
+  "name": "Pescara",
+  "shortName": "PES",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "it_pistoiese",
+  "name": "Pistoiese",
+  "shortName": "PIS",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#f07810",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_ravenna",
+  "name": "Ravenna",
+  "shortName": "RAV",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#d01828",
+   "#d01828",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

@@ -376,7 +376,7 @@ export class TeamSelect {
       const y = 74 + i * 20;
       const selected = active && this.row === i;
       if (selected) ui.drawCapsule(ctx, x, y, SIDE_W, 20, true);
-      ui.dim.draw(ctx, ROW_LABELS[i], x + 8, y + 6);
+      ui.dim.draw(ctx, i === R_CLUB && view.team.leagueId === null ? 'NATION' : ROW_LABELS[i], x + 8, y + 6);
       ui.drawSelector(ctx, x + 166, y - 1, 108, view.values[i], selected, this.valueFont(selected));
     }
     ui.drawInset(ctx, x, 156, SIDE_W, 132);

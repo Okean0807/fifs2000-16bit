@@ -1,0 +1,410 @@
+team_id,number,name,position,birth_date,nationality,apps,goals,source
+nl_ajax,1,Fred Grim,GK,1965-08-17,NED,,,wikipedia-season
+nl_ajax,2,Ole Tobiasen,DF,1975-07-08,DEN,,,wikipedia-season
+nl_ajax,3,Ferdi Vierklau,DF,1973-04-01,NED,,,wikipedia-season
+nl_ajax,4,Jan van Halst,DF,1969-04-20,NED,,,wikipedia-season
+nl_ajax,5,Frank Verlaat,DF,1968-03-05,NED,,,wikipedia-season
+nl_ajax,6,Aron Winter,MF,1967-03-01,NED,,,wikipedia-season
+nl_ajax,7,Wamberto,FW,1974-03-17,BRA,,,wikipedia-season
+nl_ajax,8,Richard Witschge,MF,1969-09-20,NED,,,wikipedia-season
+nl_ajax,9,Nikos Machlas,FW,1973-06-16,GRE,,,wikipedia-season
+nl_ajax,10,Brian Laudrup,FW,1969-02-22,DEN,,,wikipedia-season
+nl_ajax,11,Jesper Grønkjær,FW,1977-08-12,DEN,,,wikipedia-season
+nl_ajax,13,Richard Knopper,MF,1977-08-29,NED,,,wikipedia-season
+nl_ajax,14,Dani,FW,1976-11-02,POR,,,wikipedia-season
+nl_ajax,15,Tim de Cler,DF,1978-11-08,NED,,,wikipedia-season
+nl_ajax,16,John Nieuwenburg,DF,1978-12-24,NED,,,wikipedia-season
+nl_ajax,17,Cristian Chivu,DF,1980-10-26,ROM,,,wikipedia-season
+nl_ajax,18,John O'Brien,MF,1977-08-29,USA,,,wikipedia-season
+nl_ajax,19,Tijani Babangida,FW,1973-09-25,NGA,,,wikipedia-season
+nl_ajax,21,Pius Ikedia,MF,1980-07-11,NGA,,,wikipedia-season
+nl_ajax,23,Martijn Reuser,MF,1975-02-01,NED,,,wikipedia-season
+nl_ajax,24,Shota Arveladze,FW,1973-02-22,GEO,,,wikipedia-season
+nl_ajax,25,Christopher Kanu,DF,1979-12-04,NGA,,,wikipedia-season
+nl_ajax,26,Brutil Hosé,FW,1979-10-09,NED,,,wikipedia-season
+nl_ajax,28,Serge van den Ban,GK,,NED,,,wikipedia-season
+nl_ajax,29,Kevin Bobson,FW,1980-11-13,NED,,,wikipedia-season
+nl_ajax,30,Mitchell Piqué,DF,1979-11-20,NED,,,wikipedia-season
+nl_ajax,36,Quido Lanzaat,DF,1979-09-30,NED,,,wikipedia-season
+nl_ajax,37,Aaron Mokoena,MF,1980-11-25,RSA,,,wikipedia-season
+nl_ajax,42,Abubakari Yakubu,MF,1981-12-13,GHA,,,wikipedia-season
+nl_ajax,43,Rafael van der Vaart,MF,1983-02-11,NED,,,wikipedia-season
+nl_az,,Dries Boussatta,MF,1972-12-23,NLD,27,2,wikipedia
+nl_az,,Youssef Fertout,FW,1970-07-07,MAR,,,wikipedia
+nl_az,,Oscar Moens,GK,1973-04-01,NLD,30,0,wikipedia
+nl_az,,Barry van Galen,MF,1970-04-04,NLD,49,11,wikipedia
+nl_az,,Michael Buskermolen,DF,1972-03-02,NLD,33,4,wikipedia
+nl_az,,Paul Matthijs,MF,1976-10-05,NLD,14,0,wikipedia
+nl_az,,Elbekay Bouchiba,MF,1978-11-01,NLD,13,0,wikipedia
+nl_az,,Max Huiberts,FW,1970-11-17,NLD,20,7,wikipedia
+nl_az,,Barry Opdam,DF,1976-02-27,NLD,55,2,wikipedia
+nl_az,,Abdelkrim El Hadrioui,DF,1972-03-06,MAR,22,0,wikipedia
+nl_az,,Fernando Ricksen,DF,1976-07-27,NLD,31,4,wikipedia
+nl_az,,Ferdino Hernandez,MF,1971-05-25,NLD,16,2,wikipedia
+nl_az,,John Bosman,FW,1965-02-01,NLD,21,8,wikipedia
+nl_az,,Kenneth Perez,MF,1974-08-29,DNK,89,30,wikipedia
+nl_az,,Robin Nelisse,FW,1978-01-25,NLD,77,24,wikipedia
+nl_az,,Olaf Lindenbergh,MF,1974-02-06,NLD,68,3,wikipedia
+nl_az,,Jan Kromkamp,DF,1980-08-17,NLD,66,4,wikipedia
+nl_az,,Henk Timmer,GK,1971-12-03,NLD,65,0,wikipedia
+nl_cambuur,,Cees Paauwe,GK,1977-11-03,NLD,28,0,wikipedia
+nl_cambuur,,Jan Bruin,FW,1969-09-30,NLD,66,30,wikipedia
+nl_cambuur,,Johan Abma,DF,1969-05-05,NLD,32,1,wikipedia
+nl_cambuur,,Leonard van Utrecht,MF,1969-02-25,NLD,32,3,wikipedia
+nl_cambuur,,Frank Berghuis,MF,1967-05-02,NLD,21,3,wikipedia
+nl_cambuur,,Gregg Berhalter,DF,1973-08-01,USA,28,1,wikipedia
+nl_cambuur,,Evgeniy Levchenko,MF,1978-01-02,UKR,21,1,wikipedia
+nl_cambuur,,Maickel Ferrier,DF,1976-01-27,NLD,31,1,wikipedia
+nl_cambuur,,Danny Muller,MF,1969-08-11,NLD,6,1,wikipedia
+nl_cambuur,,Henny van Schoonhoven,DF,1970-08-28,NLD,21,0,wikipedia
+nl_cambuur,,Sandor van der Heide,MF,1978-03-30,NLD,22,6,wikipedia
+nl_cambuur,,Rob Alflen,MF,1968-05-07,NLD,26,0,wikipedia
+nl_cambuur,,Wim de Ron,GK,1969-08-23,,,,wikipedia
+nl_cambuur,,François Gesthuizen,MF,1972-09-18,NLD,,,wikipedia
+nl_cambuur,,Robin Nelisse,FW,1978-01-25,NLD,34,12,wikipedia
+nl_den_bosch,,Jan Michels,MF,1970-09-08,NLD,52,12,wikipedia
+nl_den_bosch,,Hilmi Mihçi,FW,1976-07-08,NLD,26,7,wikipedia
+nl_den_bosch,,Harry van der Laan,FW,1964-02-24,NLD,38,20,wikipedia
+nl_den_bosch,,Martin Reijnders,FW,1972-04-11,NLD,4,0,wikipedia
+nl_den_bosch,,Chaly Jones,MF,1977-01-29,NLD,23,2,wikipedia
+nl_den_bosch,,Patricio Graff,DF,1975-11-18,ARG,10,0,wikipedia
+nl_den_bosch,,Bart Van Den Eede,FW,1977-11-03,BEL,32,18,wikipedia
+nl_den_bosch,,Esad Razić,MF,1982-07-27,SWE,8,0,wikipedia
+nl_den_bosch,,Christopher Wreh,FW,1975-05-14,FRA,7,2,wikipedia
+nl_den_bosch,,Cedric van der Gun,FW,1979-05-05,NLD,10,0,wikipedia
+nl_den_bosch,,Maikel Aerts,GK,1976-06-26,NLD,15,0,wikipedia
+nl_den_bosch,,Koen van de Laak,MF,1982-09-03,NLD,72,23,wikipedia
+nl_den_bosch,,Mark Schenning,DF,1970-10-18,NLD,17,1,wikipedia
+nl_den_bosch,,Winston Faerber,DF,1971-03-27,NLD,64,0,wikipedia
+nl_den_bosch,,Patrick Peelen,DF,1968-01-23,NLD,,,wikipedia
+nl_den_bosch,,Peter Uneken,DF,1972-02-04,NLD,,,wikipedia
+nl_den_bosch,,Arnold Scholten,MF,1962-12-05,NLD,33,1,wikipedia
+nl_den_bosch,,Martijn van Strien,GK,1979-05-21,NLD,,,wikipedia
+nl_den_bosch,,Menno Willems,DF,1977-03-10,NLD,24,0,wikipedia
+nl_den_bosch,,Henk Vos,FW,1968-06-05,NLD,30,10,wikipedia
+nl_den_bosch,,Roël Liefden,DF,1967-02-19,NLD,,,wikipedia
+nl_feyenoord,,Paul Bosvelt,MF,1970-03-26,NLD,,,wikipedia-season
+nl_feyenoord,,Thomas Buffel,MF,1981-02-19,BEL,,,wikipedia-season
+nl_feyenoord,,Ellery Cairo,FW,1978-08-03,NLD,,,wikipedia-season
+nl_feyenoord,,Julio Cruz,FW,1974-10-10,ARG,,,wikipedia-season
+nl_feyenoord,,René van Dieren,MF,1981-03-12,NLD,,,wikipedia-season
+nl_feyenoord,,Jerzy Dudek,GK,1973-03-23,POL,,,wikipedia-season
+nl_feyenoord,,Jean-Paul van Gastel,MF,1972-04-28,NLD,,,wikipedia-season
+nl_feyenoord,,Ulrich van Gobbel,DF,1971-01-16,NLD,,,wikipedia-season
+nl_feyenoord,,Ronald Graafland,GK,1979-04-30,NLD,,,wikipedia-season
+nl_feyenoord,,Christian Gyan,DF,1978-11-02,GHA,,,wikipedia-season
+nl_feyenoord,,Ferry de Haan,DF,1972-09-12,NLD,,,wikipedia-season
+nl_feyenoord,,Bonaventure Kalou,FW,1978-01-12,CIV,,,wikipedia-season
+nl_feyenoord,,Bert Konterman,MF,1971-01-14,NLD,,,wikipedia-season
+nl_feyenoord,,Igor Kornejev,FW,1967-09-04,RUS,,,wikipedia-season
+nl_feyenoord,,Steve Olfers,DF,1982-02-25,NLD,,,wikipedia-season
+nl_feyenoord,,Patrick Paauwe,MF,1975-12-27,NLD,,,wikipedia-season
+nl_feyenoord,,Brad Parker,MF,1980-04-23,CAN,,,wikipedia-season
+nl_feyenoord,,Tomasz Rząsa,DF,1973-03-11,POL,,,wikipedia-season
+nl_feyenoord,,Radoslav Samardžić,FW,1970-10-17,SRB,,,wikipedia-season
+nl_feyenoord,,Somália,FW,1977-06-22,BRA,,,wikipedia-season
+nl_feyenoord,,Tininho,DF,1977-10-23,BRA,,,wikipedia-season
+nl_feyenoord,,Jon Dahl Tomasson,FW,1976-08-29,DNK,,,wikipedia-season
+nl_feyenoord,,Jan de Visser,MF,,NLD,,,wikipedia-season
+nl_feyenoord,,Peter van Vossen,FW,1968-04-21,NLD,,,wikipedia-season
+nl_feyenoord,,Kees van Wonderen,DF,1969-01-04,NLD,,,wikipedia-season
+nl_feyenoord,,Edwin Zoetebier,GK,1970-05-07,NLD,,,wikipedia-season
+nl_fortuna,,Jochem van der Hoeven,DF,1975-10-05,NLD,,,wikipedia
+nl_fortuna,,Fritz Emeran,DF,1976-03-28,FRA,25,0,wikipedia
+nl_fortuna,,Nenad Bjeković,FW,1974-02-17,SRB,14,2,wikipedia
+nl_fortuna,,Robert Roest,DF,1969-10-30,NLD,31,2,wikipedia
+nl_fortuna,,Stijn Haeldermans,MF,1975-04-22,BEL,28,0,wikipedia
+nl_fortuna,,Rolf Landerl,FW,1975-10-24,AUT,34,2,wikipedia
+nl_fortuna,,Brenny Evers,DF,1978-11-08,NLD,16,0,wikipedia
+nl_fortuna,,Marco Heering,FW,1970-05-08,NLD,,,wikipedia
+nl_fortuna,,Joost Volmer,DF,1974-03-07,NLD,29,3,wikipedia
+nl_fortuna,,Kevin Hofland,DF,1979-06-07,NLD,20,0,wikipedia
+nl_fortuna,,François Gesthuizen,MF,1972-09-18,NLD,,,wikipedia
+nl_fortuna,,Harrie Gommans,FW,1983-02-20,NLD,28,6,wikipedia
+nl_fortuna,,Dorel Zegrean,DF,1969-12-04,ROU,23,0,wikipedia
+nl_fortuna,,Jaromír Paciorek,MF,1979-07-11,CZE,16,1,wikipedia
+nl_fortuna,,Digital DOES,MF,1982-01-18,NLD,,,wikipedia
+nl_fortuna,,Arno van Zwam,GK,1969-09-16,NLD,25,0,wikipedia
+nl_graafschap,,Stefan Postma,GK,1976-10-06,NLD,34,0,wikipedia
+nl_graafschap,,Sonny Silooy,DF,1963-08-31,NLD,23,0,wikipedia
+nl_graafschap,,Milan Berck Beelenkamp,DF,1977-09-17,NLD,54,2,wikipedia
+nl_graafschap,,Martijn Meerdink,MF,1976-09-15,NLD,23,5,wikipedia
+nl_graafschap,,Patrik Fredholm,FW,1978-05-10,SWE,,,wikipedia
+nl_graafschap,,Ville Väisänen,DF,1977-04-19,FIN,10,1,wikipedia
+nl_graafschap,,Abdul Rahman Issah,DF,1980-11-04,GHA,8,2,wikipedia
+nl_graafschap,,Massamasso Tchangai,DF,1978-08-08,TGO,14,0,wikipedia
+nl_graafschap,,Eric Viscaal,FW,1968-03-20,NLD,33,11,wikipedia
+nl_graafschap,,Bakary Diakité,FW,1980-11-09,DEU,12,0,wikipedia
+nl_graafschap,,Ruslan Valeyev,MF,1981-10-31,UKR,64,8,wikipedia
+nl_graafschap,,Marcel Keizer,MF,1969-01-15,NLD,4,0,wikipedia
+nl_graafschap,,Arno Splinter,MF,1977-08-29,NLD,,,wikipedia
+nl_graafschap,,Rody Turpijn,FW,1978-04-25,NLD,23,2,wikipedia
+nl_graafschap,,Hazem Emam,MF,1975-05-10,EGY,19,2,wikipedia
+nl_graafschap,,Richard Roelofsen,FW,1969-07-13,NLD,14,2,wikipedia
+nl_graafschap,,Jurgen Wevers,GK,1979-01-12,NLD,20,0,wikipedia
+nl_graafschap,,Purrel Fränkel,DF,1976-10-08,NLD,26,0,wikipedia
+nl_graafschap,,René Bot,DF,1978-11-06,NLD,87,2,wikipedia
+nl_heerenveen,,Said Bakkati,DF,1982-03-23,NLD,42,0,wikipedia
+nl_heerenveen,,Marc van Eijk,FW,1981-11-05,NLD,,,wikipedia
+nl_heerenveen,,Thijs Sluijter,MF,1980-02-20,NLD,0,0,wikipedia
+nl_heerenveen,,Allan K. Jepsen,DF,1977-07-04,DNK,10,0,wikipedia
+nl_heerenveen,,Rafael,FW,1978-08-01,BRA,3,0,wikipedia
+nl_heerenveen,,Santi Kolk,MF,1981-10-02,NLD,13,0,wikipedia
+nl_heerenveen,,Jesper Håkansson,MF,1981-08-14,,15,3,wikipedia
+nl_heerenveen,,Ivan Tsvetkov,FW,1979-08-31,NLD,8,1,wikipedia
+nl_heerenveen,,Ignacio Tuhuteru,MF,1973-08-23,NLD,15,1,wikipedia
+nl_heerenveen,,Mile Krstev,MF,1979-05-13,MKD,5,0,wikipedia
+nl_heerenveen,,Valeri Popovitch,FW,1970-05-18,FIN,18,6,wikipedia
+nl_heerenveen,,Gérard de Nooijer,DF,1969-04-04,NLD,29,4,wikipedia
+nl_heerenveen,,Djuric Winklaar,MF,1982-01-03,NLD,10,0,wikipedia
+nl_heerenveen,,Florin Constantinovici,DF,1968-02-12,ROU,17,1,wikipedia
+nl_heerenveen,,Sander van Gessel,DF,1976-11-04,NLD,11,0,wikipedia
+nl_heerenveen,,Dumitru Mitriță,DF,1971-06-23,ROU,28,2,wikipedia
+nl_heerenveen,,Ian Claes,FW,1981-07-16,BEL,2,0,wikipedia
+nl_heerenveen,,Hans Vonk,GK,1970-01-30,NLD,44,0,wikipedia
+nl_heerenveen,,Arkadiusz Radomski,MF,1977-06-27,POL,43,1,wikipedia
+nl_heerenveen,,Angelo Cijntje,DF,1980-11-09,NLD,0,0,wikipedia
+nl_heerenveen,,Anthony Lurling,FW,1977-04-22,NLD,31,12,wikipedia
+nl_heerenveen,,Mika Nurmela,DF,1971-12-26,FIN,44,9,wikipedia
+nl_heerenveen,,Romano Denneboom,FW,1981-01-29,NLD,28,6,wikipedia
+nl_heerenveen,,Jeffrey Talan,MF,1971-09-29,NLD,24,6,wikipedia
+nl_heerenveen,,Barry Ditewig,GK,1977-10-14,NLD,,,wikipedia
+nl_heerenveen,,Lionel Lord,FW,1980-11-03,NLD,,,wikipedia
+nl_heerenveen,,Thomas Holm,MF,1981-02-19,NOR,9,0,wikipedia
+nl_heerenveen,,Marcus Allbäck,FW,1973-07-05,SWE,24,12,wikipedia
+nl_heerenveen,,Daniel Jensen,MF,1979-06-25,DNK,30,4,wikipedia
+nl_mvv,,Michel Vonk,DF,1968-10-28,NLD,16,0,wikipedia
+nl_mvv,,Danny Wintjens,GK,1983-09-30,NLD,34,0,wikipedia
+nl_mvv,,Edik Korchagin,FW,1979-01-16,RUS,14,2,wikipedia
+nl_mvv,,Stijn Meert,MF,1978-04-06,BEL,13,0,wikipedia
+nl_mvv,,Theo Snelders,GK,1963-12-07,NLD,24,0,wikipedia
+nl_mvv,,Jeroen van Staveren,FW,1981-02-16,NLD,,,wikipedia
+nl_mvv,,Roberto Blanquez,FW,1979-09-02,BEL,,,wikipedia
+nl_mvv,,Anton Vriesde,DF,1968-10-18,NLD,20,1,wikipedia
+nl_mvv,,Jerry de Jong,DF,1964-08-29,NLD,26,2,wikipedia
+nl_mvv,,Igor Tomašić,DF,1976-12-14,BGR,37,2,wikipedia
+nl_mvv,,Jóhannes Harðarson,MF,1976-07-28,ISL,16,0,wikipedia
+nl_mvv,,Hans Spillmann,GK,1969-02-02,NLD,11,0,wikipedia
+nl_mvv,,Rick Plum,DF,1973-06-12,NLD,,,wikipedia
+nl_mvv,,Ralph van Dooren,MF,1981-06-06,NLD,18,0,wikipedia
+nl_mvv,,Wasiu Taiwo,FW,1976-10-01,NGA,38,11,wikipedia
+nl_mvv,,Jerry Taihuttu,FW,1970-01-29,NLD,15,2,wikipedia
+nl_nec,,Youssef Rossi,DF,1973-06-28,MAR,4,0,wikipedia
+nl_nec,,Jeffrey Leiwakabessy,DF,1981-02-23,NLD,38,0,wikipedia
+nl_nec,,Danny Hesp,DF,1969-10-19,NLD,33,4,wikipedia
+nl_nec,,Maarten Atmodikoro,DF,1971-02-04,NLD,,,wikipedia
+nl_nec,,Guillano Grot,FW,1983-03-15,NLD,1,0,wikipedia
+nl_nec,,Patrick Pothuizen,DF,1972-05-15,NLD,30,2,wikipedia
+nl_nec,,Mike Zonneveld,MF,1980-10-27,NLD,47,4,wikipedia
+nl_nec,,Bas Roorda,GK,1973-02-13,NLD,32,0,wikipedia
+nl_nec,,Bart Latuheru,MF,1965-11-08,NLD,27,1,wikipedia
+nl_nec,,Dennis Gentenaar,GK,1975-09-30,NLD,24,0,wikipedia
+nl_nec,,Maikel Renfurm,FW,1976-06-08,NLD,25,8,wikipedia
+nl_nec,,Patrick Ax,MF,1979-12-01,NLD,52,4,wikipedia
+nl_nec,,Anton Janssen,MF,1963-08-10,NLD,27,2,wikipedia
+nl_nec,,Wilfried Brookhuis,GK,1961-10-16,NLD,23,0,wikipedia
+nl_nec,,Richard Goulooze,DF,1967-11-16,NLD,7,0,wikipedia
+nl_nec,,Jack de Gier,FW,1968-08-06,NLD,29,9,wikipedia
+nl_nec,,Peter van Putten,FW,1982-02-06,NLD,,,wikipedia
+nl_psv,1,Ivica Kralj,GK,1973-03-26,FR ,,,wikipedia-season
+nl_psv,2,André Ooijer,DF,1974-07-11,NED,,,wikipedia-season
+nl_psv,3,Jürgen Dirkx,DF,1975-08-15,NED,,,wikipedia-season
+nl_psv,4,Ernest Faber,DF,1971-08-27,NED,,,wikipedia-season
+nl_psv,5,Jan Heintze,DF,1963-08-17,DEN,,,wikipedia-season
+nl_psv,6,Mark van Bommel,MF,1977-04-22,NED,,,wikipedia-season
+nl_psv,7,Dmitri Khokhlov,MF,1975-12-22,RUS,,,wikipedia-season
+nl_psv,8,Ruud van Nistelrooy,FW,1976-07-01,NED,,,wikipedia-season
+nl_psv,9,Arnold Bruggink,FW,1977-07-24,NED,,,wikipedia-season
+nl_psv,10,Luc Nilis,FW,1967-05-25,BEL,,,wikipedia-season
+nl_psv,11,Joonas Kolkka,MF,1974-09-28,FIN,,,wikipedia-season
+nl_psv,14,Johann Vogel,MF,1977-03-08,SUI,,,wikipedia-season
+nl_psv,15,Robert Fuchs,MF,1975-02-15,NED,,,wikipedia-season
+nl_psv,17,Björn van der Doelen,MF,1976-08-24,NED,,,wikipedia-season
+nl_psv,18,Eric Addo,DF,1978-11-12,GHA,,,wikipedia-season
+nl_psv,19,Dennis Rommedahl,MF,1978-07-22,DEN,,,wikipedia-season
+nl_psv,20,Patrick Lodewijks,GK,1967-02-21,NED,,,wikipedia-season
+nl_psv,21,Yuriy Nikiforov,DF,1970-09-16,RUS,,,wikipedia-season
+nl_psv,22,Wilfred Bouma,DF,1978-06-15,NED,,,wikipedia-season
+nl_psv,23,Ronald Waterreus,GK,1970-08-25,NED,,,wikipedia-season
+nl_psv,24,Ovidiu Stîngă,MF,1972-12-05,ROM,,,wikipedia-season
+nl_psv,28,Tomasz Iwan,MF,1971-06-12,POL,,,wikipedia-season
+nl_psv,30,Andrius Skerla,DF,1977-04-29,LIT,,,wikipedia-season
+nl_psv,33,Rob Wielaert,DF,1978-12-29,NED,,,wikipedia-season
+nl_psv,12,Theo Lucius,DF,1976-12-19,NED,,,wikipedia-season
+nl_psv,16,Chris van der Weerden,DF,1972-11-15,NED,,,wikipedia-season
+nl_psv,25,Stan Valckx,DF,1963-10-20,NED,,,wikipedia-season
+nl_psv,34,Kasper Bøgelund,DF,1980-10-08,DEN,,,wikipedia-season
+nl_psv,13,Giorgi Gakhokidze,MF,1975-11-05,GEO,,,wikipedia-season
+nl_psv,27,Björn Becker,FW,,NED,,,wikipedia-season
+nl_psv,35,Johan Pater,FW,1981-01-01,NED,,,wikipedia-season
+nl_psv,32,Claudio,FW,1979-02-05,BRA,,,wikipedia-season
+nl_rkc,,Michael Lamey,DF,1979-11-29,NLD,24,2,wikipedia
+nl_rkc,,Rob van Dijk,GK,1969-01-15,NLD,36,0,wikipedia
+nl_rkc,,Khalid Sinouh,GK,1975-05-02,NLD,31,0,wikipedia
+nl_rkc,,Virgilio Teixeira,DF,1973-08-11,NLD,41,1,wikipedia
+nl_rkc,,Dejan Govedarica,MF,1969-10-02,SCG,20,2,wikipedia
+nl_rkc,,Joey Guðjónsson,MF,1980-05-25,ISL,35,6,wikipedia
+nl_rkc,,Garry De Graef,DF,1974-10-21,BEL,36,3,wikipedia
+nl_rkc,,Peter van den Berg,DF,1971-12-19,NLD,44,2,wikipedia
+nl_rkc,,Tim Cornelisse,DF,1978-04-03,NLD,32,1,wikipedia
+nl_rkc,,Darije Kalezić,DF,1969-11-01,CHE,17,0,wikipedia
+nl_rkc,,Carlos van Wanrooij,DF,1967-06-01,NLD,,,wikipedia
+nl_rkc,,Ivar van Dinteren,MF,1979-05-03,NLD,,,wikipedia
+nl_rkc,,Željko Petrović,DF,1965-11-13,MNE,48,2,wikipedia
+nl_rkc,,Giovanni Franken,MF,1977-11-14,NLD,3,0,wikipedia
+nl_rkc,,Iwan Redan,FW,1980-08-21,NLD,24,6,wikipedia
+nl_rkc,,Jeroen Verhoeven,GK,1980-04-30,NLD,0,0,wikipedia
+nl_rkc,,Yuri Cornelisse,FW,1975-05-08,NLD,52,9,wikipedia
+nl_roda,,Ramon van Haaren,DF,1972-09-16,NLD,27,0,wikipedia
+nl_roda,,Gábor Torma,FW,1976-08-01,HUN,13,2,wikipedia
+nl_roda,,Eric van der Luer,MF,1965-08-16,NLD,30,3,wikipedia
+nl_roda,,Giannis Anastasiou,FW,1973-03-05,GRC,57,24,wikipedia
+nl_roda,,Bob Peeters,FW,1974-01-10,BEL,31,13,wikipedia
+nl_roda,,Marc Eberle,DF,1980-06-03,DEU,0,0,wikipedia
+nl_roda,,Marc Nygaard,FW,1976-09-01,DNK,22,3,wikipedia
+nl_roda,,Peter Van Houdt,FW,1976-11-04,BEL,30,8,wikipedia
+nl_roda,,Joos Valgaeren,DF,1976-03-03,BEL,19,2,wikipedia
+nl_roda,,Edrissa Sonko,MF,1980-03-23,GMB,56,10,wikipedia
+nl_roda,,Sven Vandenbroeck,MF,1979-09-22,BEL,28,0,wikipedia
+nl_roda,,Kevin Van Dessel,MF,1979-04-09,BEL,57,3,wikipedia
+nl_roda,,Bernard Tchoutang,FW,1976-09-02,CMR,22,4,wikipedia
+nl_roda,,Regilio Vrede,DF,1973-01-18,NLD,27,2,wikipedia
+nl_roda,,Tom Soetaers,MF,1980-07-21,BEL,49,12,wikipedia
+nl_roda,,Fatih Sonkaya,DF,1981-07-01,TUR,23,0,wikipedia
+nl_roda,,Grégory Delwarte,GK,1978-01-30,BEL,5,0,wikipedia
+nl_roda,,Dennis Souza,DF,1980-01-09,BRA,0,0,wikipedia
+nl_roda,,Paolo Ramora,MF,1980-10-14,ITA,2,0,wikipedia
+nl_roda,,Gunnar Einarsson,DF,1976-07-07,ISL,0,0,wikipedia
+nl_roda,,Dave Zafarin,MF,1978-05-22,NLD,15,1,wikipedia
+nl_roda,,Humphrey Rudge,DF,1977-08-15,NLD,15,0,wikipedia
+nl_roda,,Zeljko Kalac,GK,1972-12-16,AUS,29,0,wikipedia
+nl_roda,,Garba Lawal,MF,1974-05-22,NGA,26,3,wikipedia
+nl_roda,,Ger Senden,DF,1971-07-09,NLD,34,2,wikipedia
+nl_sparta,,Roland Jansen,GK,1967-09-24,NLD,9,,wikipedia-season
+nl_sparta,,Frank Kooiman,GK,1970-01-13,NLD,25,,wikipedia-season
+nl_sparta,,Arnoud Toet,GK,1977-12-10,NLD,1,,wikipedia-season
+nl_sparta,,Houssin Bezzai,DF,1978-11-04,NLD,20,,wikipedia-season
+nl_sparta,,Richard Elzinga,DF,1969-07-27,NLD,25,,wikipedia-season
+nl_sparta,,Steve Goossen,DF,1968-11-12,NLD,28,,wikipedia-season
+nl_sparta,,Antoine van der Linden,DF,1976-03-17,NLD,11,,wikipedia-season
+nl_sparta,,Marília,DF,1975-07-22,BRA,27,,wikipedia-season
+nl_sparta,,Kew Jaliens,DF,1978-09-15,NLD,2,,wikipedia-season
+nl_sparta,,Jerry Smith,DF,1972-08-16,NLD,0,,wikipedia-season
+nl_sparta,,Mark Noorlander,DF,1971-01-27,NLD,8,,wikipedia-season
+nl_sparta,,Dave van der Meer,DF,1973-05-13,NLD,24,,wikipedia-season
+nl_sparta,,Alex van Duijvenbode,DF,1974-08-31,NLD,1,,wikipedia-season
+nl_sparta,,Sieme Zijm,DF,1978-01-25,NLD,31,,wikipedia-season
+nl_sparta,,Anders Nielsen,MF,1972-11-23,DNK,32,,wikipedia-season
+nl_sparta,,Fuat Usta,MF,1972-07-03,NLD,9,,wikipedia-season
+nl_sparta,,Nourdin Boukhari,MF,1980-06-30,MAR,17,,wikipedia-season
+nl_sparta,,David Mendes da Silva,MF,1982-08-04,NLD,4,,wikipedia-season
+nl_sparta,,Silvan Inia,MF,1969-10-24,NLD,29,,wikipedia-season
+nl_sparta,,Yurtcan Kayis,MF,1975-07-29,NLD,12,,wikipedia-season
+nl_sparta,,Michel Langerak,MF,1968-07-08,NLD,29,,wikipedia-season
+nl_sparta,,Patrick Molendijk,MF,1977-03-10,NLD,3,,wikipedia-season
+nl_sparta,,Romeo Wouden,FW,1970-12-24,NLD,1,,wikipedia-season
+nl_sparta,,Erik Tammer,FW,1969-06-29,NLD,9,,wikipedia-season
+nl_sparta,,Mourad Mghizrat,FW,1974-09-07,NLD,6,,wikipedia-season
+nl_sparta,,Nixon Diaz,FW,1979-09-02,NLD,2,,wikipedia-season
+nl_sparta,,Ali El Khattabi,FW,1977-01-17,MAR,27,,wikipedia-season
+nl_sparta,,Bram Marbus,FW,1972-04-16,NLD,31,,wikipedia-season
+nl_sparta,,Roy Stroeve,FW,1977-05-15,NLD,19,,wikipedia-season
+nl_sparta,,John den Dunnen,FW,1972-07-22,NLD,13,,wikipedia-season
+nl_twente,,Scott Booth,FW,1971-12-16,GBR,34,7,wikipedia
+nl_twente,,Frédéric Peiremans,MF,1973-09-03,BEL,23,5,wikipedia
+nl_twente,,Faouzi El Brazi,DF,1977-05-22,MAR,,,wikipedia
+nl_twente,,Jan Verlinden,DF,1977-03-08,BEL,6,0,wikipedia
+nl_twente,,Erik ten Hag,DF,1970-02-03,NLD,27,0,wikipedia
+nl_twente,,Jörg Sobiech,DF,1969-01-15,DEU,16,0,wikipedia
+nl_twente,,Berthil ter Avest,MF,1970-11-19,NLD,,,wikipedia
+nl_twente,,Rahim Ouédraogo,DF,1980-10-08,BFA,35,0,wikipedia
+nl_twente,,Jeroen Heubach,DF,1974-09-24,NLD,34,1,wikipedia
+nl_twente,,Spira Grujić,DF,1971-12-07,,36,1,wikipedia
+nl_twente,,Thijs Houwing,FW,1981-04-22,NLD,27,4,wikipedia
+nl_twente,,Jan Willem van Ede,GK,1963-04-13,NLD,0,0,wikipedia
+nl_twente,,Jeffrey de Visscher,MF,1981-05-05,NLD,10,1,wikipedia
+nl_twente,,André Karnebeek,DF,1971-03-01,NLD,27,0,wikipedia
+nl_twente,,Nick Hoekstra,MF,1981-08-12,NLD,,,wikipedia
+nl_twente,,Rico Steinmann,MF,1967-12-26,DDR,15,1,wikipedia
+nl_twente,,Simon Cziommer,MF,1980-11-06,DEU,28,4,wikipedia
+nl_twente,,Aldo Swager,GK,1965-01-01,NLD,0,0,wikipedia
+nl_twente,,Tonnie Cusell,MF,1983-02-04,NLD,6,0,wikipedia
+nl_twente,,Jan Vennegoor of Hesselink,FW,1978-11-07,NLD,28,12,wikipedia
+nl_twente,,Tommie van der Leegte,MF,1977-03-27,NLD,29,3,wikipedia
+nl_twente,,Sander Boschker,GK,1970-10-20,NLD,27,0,wikipedia
+nl_twente,,Andy van der Meyde,MF,1979-09-30,NLD,32,2,wikipedia
+nl_utrecht,,Tom Van Mol,DF,1972-10-12,BEL,28,2,wikipedia
+nl_utrecht,,Mitchell van der Gaag,DF,1971-10-22,NLD,25,3,wikipedia
+nl_utrecht,,Stijn Vreven,DF,1973-07-18,BEL,38,1,wikipedia
+nl_utrecht,,Stefaan Tanghe,MF,1972-01-15,BEL,,,wikipedia
+nl_utrecht,,Didier Martel,MF,1971-10-26,FRA,22,5,wikipedia
+nl_utrecht,,Azubuike Oliseh,MF,1978-11-18,NGA,18,0,wikipedia
+nl_utrecht,,Igor Gluščević,FW,1974-03-30,MNE,42,20,wikipedia
+nl_utrecht,,Patrick Zwaanswijk,DF,1975-01-01,NLD,40,4,wikipedia
+nl_utrecht,,Marinus Dijkhuizen,FW,1972-01-04,NLD,9,1,wikipedia
+nl_utrecht,,Tibor Dombi,MF,1973-11-11,HUN,13,1,wikipedia
+nl_utrecht,,Božidar Ćosić,DF,1982-07-25,SRB,,,wikipedia
+nl_utrecht,,Harald Wapenaar,GK,1970-04-10,NLD,43,0,wikipedia
+nl_utrecht,,Alje Schut,DF,1981-02-18,NLD,64,3,wikipedia
+nl_utrecht,,John de Jong,MF,1977-03-08,NLD,36,8,wikipedia
+nl_utrecht,,Dennis van der Ree,DF,1979-04-10,NLD,4,0,wikipedia
+nl_utrecht,,Alfons Groenendijk,MF,1964-05-17,NLD,17,2,wikipedia
+nl_utrecht,,Donny de Groot,FW,1979-08-16,NLD,9,2,wikipedia
+nl_utrecht,,Dirk Kuyt,MF,1980-07-22,NLD,40,13,wikipedia
+nl_utrecht,,Sander Keller,DF,1979-09-18,NLD,1,0,wikipedia
+nl_utrecht,,Karim Touzani,MF,1980-09-11,NLD,23,0,wikipedia
+nl_utrecht,,Jordy Zuidam,MF,1980-07-08,NLD,,,wikipedia
+nl_utrecht,,Reinier Robbemond,MF,1972-01-31,NLD,29,4,wikipedia
+nl_utrecht,,Etienne Shew-Atjon,DF,1974-11-24,NLD,38,0,wikipedia
+nl_utrecht,,Pascal Bosschaart,DF,1980-02-28,NLD,39,0,wikipedia
+nl_utrecht,,Jean-Paul de Jong,MF,1970-10-17,NLD,41,1,wikipedia
+nl_utrecht,,Stefan Postma,GK,1976-10-06,NLD,7,0,wikipedia
+nl_vitesse,,Kostas Chaniotakis,GK,,GRC,,,wikipedia-season
+nl_vitesse,,Dragoslav Jevrić,GK,1974-06-08,SCG,,,wikipedia-season
+nl_vitesse,,Pieter Collen,DF,1980-06-20,BEL,,,wikipedia-season
+nl_vitesse,,Marc van Hintum,DF,1967-06-22,NLD,,,wikipedia-season
+nl_vitesse,,Michel Kreek,DF,1971-01-16,NLD,,,wikipedia-season
+nl_vitesse,,Marco De Marchi,DF,1966-09-08,ITA,,,wikipedia-season
+nl_vitesse,,Ștefan Nanu,DF,1968-09-08,ROU,,,wikipedia-season
+nl_vitesse,,Dejan Stefanović,DF,1974-10-28,SCG,,,wikipedia-season
+nl_vitesse,,John Veldman,DF,1968-02-24,NLD,,,wikipedia-season
+nl_vitesse,,Peter Wisgerhof,DF,1979-11-19,NLD,,,wikipedia-season
+nl_vitesse,,Mahamadou Diarra,MF,1981-05-18,MLI,,,wikipedia-season
+nl_vitesse,,Nenad Grozdić,MF,1974-02-03,SRB,,,wikipedia-season
+nl_vitesse,,Theo Janssen,MF,1981-07-27,NLD,,,wikipedia-season
+nl_vitesse,,Arco Jochemsen,MF,,NLD,,,wikipedia-season
+nl_vitesse,,Louis Laros,MF,1973-03-12,NLD,,,wikipedia-season
+nl_vitesse,,Remco van der Schaaf,MF,1979-02-28,NLD,,,wikipedia-season
+nl_vitesse,,Orlando Trustfull,MF,1970-08-04,NLD,,,wikipedia-season
+nl_vitesse,,Kristof Aelbrecht,FW,1981-02-05,BEL,,,wikipedia-season
+nl_vitesse,,Matthew Amoah,FW,1980-10-24,GHA,,,wikipedia-season
+nl_vitesse,,John van den Brom,FW,1966-10-04,NLD,,,wikipedia-season
+nl_vitesse,,Dejan Čurović,FW,1968-08-10,SRB,,,wikipedia-season
+nl_vitesse,,Carlos Fortes,FW,1974-04-27,NLD,,,wikipedia-season
+nl_vitesse,,Pierre van Hooijdonk,FW,1969-11-29,NLD,,,wikipedia-season
+nl_vitesse,,Riga Mustapha,FW,1978-09-11,NLD,,,wikipedia-season
+nl_vitesse,,Victor Sikora,FW,1978-04-11,NLD,,,wikipedia-season
+nl_vitesse,,Mamadou Zongo,FW,1980-10-08,BFA,,,wikipedia-season
+nl_willem_ii,,Casper Nelis,GK,1976-06-12,NLD,,,wikipedia
+nl_willem_ii,,Jos van Nieuwstadt,DF,1979-11-19,NLD,34,0,wikipedia
+nl_willem_ii,,Dmitri Shoukov,MF,1975-09-26,NLD,46,8,wikipedia
+nl_willem_ii,,Geert De Vlieger,GK,1971-10-16,BEL,68,0,wikipedia
+nl_willem_ii,,Tomáš Galásek,MF,1973-01-15,CZE,28,3,wikipedia
+nl_willem_ii,,Raymond Victoria,MF,1972-10-10,NLD,50,1,wikipedia
+nl_willem_ii,,Nuelson Wau,DF,1980-12-17,NLD,45,0,wikipedia
+nl_willem_ii,,Tarik Sektioui,MF,1977-05-13,MAR,42,10,wikipedia
+nl_willem_ii,,Adil Ramzi,MF,1977-07-14,NLD,26,9,wikipedia
+nl_willem_ii,,Youssef Meriana,MF,1974-05-13,MAR,46,2,wikipedia
+nl_willem_ii,,Tom Caluwé,MF,1978-04-11,BEL,84,15,wikipedia
+nl_willem_ii,,Frank van Kouwen,DF,1980-07-02,NLD,1,0,wikipedia
+nl_willem_ii,,Joris Mathijsen,DF,1980-04-05,NLD,32,2,wikipedia
+nl_willem_ii,,Delano Hill,DF,1975-04-25,NLD,30,0,wikipedia
+nl_willem_ii,,Marcel Meeuwis,MF,1980-10-31,NLD,3,0,wikipedia
+nl_willem_ii,,Denny Landzaat,MF,1976-05-06,NLD,46,13,wikipedia
+nl_willem_ii,,Jatto Ceesay,FW,1974-11-16,GMB,33,5,wikipedia
+nl_willem_ii,,Jim van Fessem,GK,1975-08-07,NLD,17,0,wikipedia
+nl_willem_ii,,Ousmane Sanou,FW,1978-03-11,BFA,17,,wikipedia
+nl_willem_ii,,Yassine Abdellaoui,FW,1975-06-21,NLD,22,3,wikipedia
+nl_willem_ii,,Dennis Schulp,FW,1978-01-18,NLD,22,6,wikipedia
+nl_willem_ii,,Marco Gentile,DF,1968-08-24,NLD,0,0,wikipedia
+nl_willem_ii,,Mariano Bombarda,FW,1972-09-10,ESP,27,13,wikipedia

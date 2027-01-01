@@ -3,7 +3,10 @@
  * Формат входных файлов — в `raw-season-2000/README.md`. Один и тот же вход даёт один и тот же выход.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { FORMATIONS, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, STAT_KEYS } from './lib-season.mjs';
+import {
+  FICTIONAL_LIMIT, FORMATIONS, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, STAT_KEYS,
+} from './lib-season.mjs';
+import { NAME_POOLS } from './names-season.mjs';
 
 const RAW = new URL('./raw-season-2000/', import.meta.url);
 const OUT = new URL('../public/assets/fifa2000/data/', import.meta.url);
@@ -91,8 +94,8 @@ function birthYear(born, age) {
   return Number(age) > 0 ? SEASON_YEAR - Number(age) : null;
 }
 
-const SPECIAL = { ß: 'SS', œ: 'OE', Œ: 'OE', ø: 'O', Ø: 'O', ł: 'L', Ł: 'L', đ: 'D', Đ: 'D', æ: 'AE', ı: 'I', ð: 'D', '’': "'" };
-const ascii = (s) => s.replace(/[ßœŒøØłŁđĐæıð’]/g, (c) => SPECIAL[c]).normalize('NFD')
+const SPECIAL = { Þ: 'TH', þ: 'TH', ß: 'SS', œ: 'OE', Œ: 'OE', ø: 'O', Ø: 'O', ł: 'L', Ł: 'L', đ: 'D', Đ: 'D', æ: 'AE', ı: 'I', ð: 'D', '’': "'" };
+const ascii = (s) => s.replace(/[ÞþßœŒøØłŁđĐæıð’]/g, (c) => SPECIAL[c]).normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '');
 /** Ключ сравнения имён из разных источников: без диакритики и регистра. */
 const fold = (s) => ascii(s).toLowerCase().trim();
@@ -206,6 +209,67 @@ function assignNumbers(squad) {
   return assigned;
 }
 
+// ───────────────────────── Генератор игроков низших лиг ─────────────────────────
+
+/** До стольких игроков генератор добирает заявку и не меньше стольких в каждой линии. */
+const GENERATED_SQUAD = 18;
+const LINE_TARGET = { GK: 2, DF: 6, MF: 6, FW: 4 };
+const LINE_MIN = { GK: 2, DF: 4, MF: 4, FW: 2 };
+/** Сгенерированный игрок слабее среднего реального своего клуба. */
+const GENERATED_PENALTY = 4;
+
+/** Каких амплуа не хватает: сперва минимум по линиям, потом добор заявки до `GENERATED_SQUAD`. */
+function shortage(players) {
+  const have = { GK: 0, DF: 0, MF: 0, FW: 0 };
+  for (const p of players) have[p.position]++;
+  const need = [];
+  const add = (position) => {
+    have[position]++;
+    need.push(position);
+  };
+  for (const [position, min] of Object.entries(LINE_MIN)) while (have[position] < min) add(position);
+  while (players.length + need.length < GENERATED_SQUAD) {
+    const gap = (position) => have[position] / LINE_TARGET[position];
+    add(['DF', 'MF', 'FW', 'GK'].reduce((best, position) => (gap(position) < gap(best) ? position : best)));
+  }
+  return need;
+}
+
+/** У FNV-1a младшие биты похожих строк связаны; перемешивание убирает это для `% длина пула`. */
+function draw(text, size) {
+  let h = hash(text);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return ((h ^ (h >>> 16)) >>> 0) % size;
+}
+
+/** Один и тот же клуб при каждом прогоне получает одних и тех же игроков. */
+function generate(club, league, positions, taken) {
+  const country = club.countryId ?? league.countryId;
+  const names = NAME_POOLS[country];
+  if (!names) throw new Error(`Нет пула имён для ${country}`);
+  return positions.map((position, i) => {
+    const seed = `${club.id}:gen:${i}`;
+    let name;
+    for (let attempt = 0; ; attempt++) {
+      if (attempt > 1000) throw new Error(`${seed}: в пуле ${country} не осталось свободных имён`);
+      name = `${names.first[draw(`${seed}:first:${attempt}`, names.first.length)]} `
+        + `${names.last[draw(`${seed}:last:${attempt}`, names.last.length)]}`;
+      if (!taken.has(fold(name))) break;
+    }
+    taken.add(fold(name));
+    // Сумма двух бросков: чаще 22–28 лет, реже юниоры и ветераны.
+    const age = 18 + draw(`${seed}:age1`, 9) + draw(`${seed}:age2`, 8);
+    const rating = TIER_BASE[league.tier] + (club.prestige - 3) * 3.5 - GENERATED_PENALTY
+      + (age < 21 ? -3 : age > 31 ? -2 : 0);
+    const stats = calibrate(`${seed}:${name}`, position, age, league.tier, club.prestige, null, null, 0, { rating });
+    return {
+      name, position, birthYear: SEASON_YEAR - age, nationality: country,
+      number: 0, stats, override: undefined, score: overall(position, stats), fictional: true,
+    };
+  });
+}
+
 const kit = ([pattern, shirt, shirtAlt, shorts, socks]) => ({ pattern, shirt, shirtAlt, shorts, socks });
 /** Источники, по которым состав может быть неполным или не того месяца: команда `partial`. */
 const PARTIAL = new Set(['wikipedia', 'wikipedia-copa']);
@@ -233,7 +297,7 @@ function overrideFinder(overrides) {
     ?? (team.national ? anyClub.get(fold(name)) : undefined);
 }
 
-function buildTeam(club, league, rows, findOverride) {
+function buildTeam(club, league, rows, findOverride, taken) {
   const byName = new Map();
   for (const row of rows) {
     const position = parsePosition(row.position);
@@ -256,6 +320,15 @@ function buildTeam(club, league, rows, findOverride) {
     });
   }
   const all = [...byName.values()];
+  const found = all.length;
+  const limit = FICTIONAL_LIMIT[league.tier];
+  if (limit > 0) {
+    const need = shortage(all);
+    // Если даже после добора доля выдуманных выше лимита, клуб ждёт настоящих игроков.
+    if (need.length && need.length <= limit * (found + need.length)) {
+      all.push(...generate(club, league, need, taken));
+    }
+  }
   const keepers = all.filter((p) => p.position === 'GK').length;
   const filled = all.length >= MIN_SQUAD && keepers >= MIN_KEEPERS;
   const summary = {
@@ -264,25 +337,30 @@ function buildTeam(club, league, rows, findOverride) {
     defaultFormation: club.formation, ratings: null, homeKit: kit(club.home), awayKit: kit(club.away),
     rosterStatus: 'pending_import',
   };
-  if (!filled) return { summary, team: null, found: all.length };
+  if (!filled) return { summary, team: null, found };
 
   const squad = select(all, club.formation);
   const numbersAssigned = assignNumbers(squad);
-  const source = rows[0].source || 'import';
+  const generated = squad.filter((p) => p.fictional).length;
+  const source = found ? SOURCES[rows[0].source] ?? (rows[0].source || 'import') : '';
   const xi = squad.slice(0, 11);
   const line = (...positions) => mean(xi.filter((p) => positions.includes(p.position)).map((p) => overall(p.position, p.stats)));
   summary.ratings = { att: line('FW'), mid: line('MF'), def: line('DF', 'GK'), ovr: line('GK', 'DF', 'MF', 'FW') };
-  summary.rosterStatus = rows.every((r) => !PARTIAL.has(r.source)) ? 'verified' : 'partial';
+  summary.rosterStatus = !generated && rows.every((r) => !PARTIAL.has(r.source)) ? 'verified' : 'partial';
   const players = squad.map((p) => ({
     id: `${club.id}-${p.number}`, name: p.name, shortName: p.override?.shortName ? ascii(p.override.shortName.replace('_', ' ')).toUpperCase().slice(0, 12) : shortName(p.name),
     number: p.number, position: p.position, birthYear: p.birthYear, nationality: p.nationality,
     stats: p.stats, traits: p.override?.traits ?? [],
     skinTone: p.override?.skinTone ?? 'light', hairColor: p.override?.hairColor ?? ['brown', 'black', 'brown', 'fair'][hash(p.name) % 4],
+    ...(p.fictional && { fictional: true }),
   }));
   return {
     summary,
-    team: { ...summary, kind: club.national ? 'national' : 'club', numbersAssigned, source: SOURCES[source] ?? source, players },
-    found: all.length,
+    team: {
+      ...summary, kind: club.national ? 'national' : 'club', numbersAssigned,
+      source: [source, generated && 'сгенерированные игроки'].filter(Boolean).join('; '), players,
+    },
+    found,
   };
 }
 
@@ -323,6 +401,12 @@ export function importSeason() {
 
   const summaries = [];
   const pending = [];
+  // Имена всех реальных игроков: генератор их не повторяет.
+  const taken = new Set();
+  for (const file of readdirSync(new URL('squads/', RAW))) {
+    for (const row of records(new URL(`squads/${file}`, RAW))) taken.add(fold(row.name));
+  }
+  for (const row of records(new URL('national/squads.csv', RAW))) taken.add(fold(row.name));
   const files = new Set(readdirSync(new URL('clubs/', RAW)).map((f) => f.replace(/\.json$/, '')));
   for (const league of world.leagues) {
     if (!files.delete(league.id)) {
@@ -336,7 +420,7 @@ export function importSeason() {
     if (unknown) throw new Error(`${league.id}.csv: неизвестный клуб ${unknown.team}`);
     const teams = [];
     for (const club of clubs) {
-      const built = buildTeam(club, league, rows.filter((r) => r.team === club.id), findOverride);
+      const built = buildTeam(club, league, rows.filter((r) => r.team === club.id), findOverride, taken);
       summaries.push(built.summary);
       if (built.team) teams.push(built.team);
       else pending.push(`${league.id}: ${club.name} (найдено ${built.found})`);

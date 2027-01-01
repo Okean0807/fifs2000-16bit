@@ -1,0 +1,398 @@
+[
+ {
+  "id": "pt_sporting",
+  "name": "Sporting CP",
+  "shortName": "SCP",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#148038",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "pt_porto",
+  "name": "Porto",
+  "shortName": "FCP",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-3-3",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#f07810",
+   "#f07810"
+  ]
+ },
+ {
+  "id": "pt_benfica",
+  "name": "Benfica",
+  "shortName": "SLB",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_boavista",
+  "name": "Boavista",
+  "shortName": "BOA",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "pt_gil_vicente",
+  "name": "Gil Vicente",
+  "shortName": "GIL",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_maritimo",
+  "name": "Marítimo",
+  "shortName": "MAR",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#148038",
+   "#148038",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_guimaraes",
+  "name": "Vitória Guimarães",
+  "shortName": "VSC",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "pt_estrela",
+  "name": "Estrela Amadora",
+  "shortName": "EST",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#148038",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_braga",
+  "name": "Braga",
+  "shortName": "SCB",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_leiria",
+  "name": "União Leiria",
+  "shortName": "UDL",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "pt_alverca",
+  "name": "Alverca",
+  "shortName": "ALV",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_belenenses",
+  "name": "Belenenses",
+  "shortName": "BEL",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_campomaiorense",
+  "name": "Campomaiorense",
+  "shortName": "CMP",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_farense",
+  "name": "Farense",
+  "shortName": "FAR",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "pt_salgueiros",
+  "name": "Salgueiros",
+  "shortName": "SAG",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pt_setubal",
+  "name": "Vitória Setúbal",
+  "shortName": "VFC",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "pt_rio_ave",
+  "name": "Rio Ave",
+  "shortName": "RAV",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "pt_santa_clara",
+  "name": "Santa Clara",
+  "shortName": "STC",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]
