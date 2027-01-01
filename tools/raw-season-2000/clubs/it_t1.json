@@ -1,5 +1,115 @@
 [
  {
+  "id": "it_bari",
+  "name": "Bari",
+  "shortName": "BAR",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "it_bologna",
+  "name": "Bologna",
+  "shortName": "BOL",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7c1c3c",
+   "#102a60",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_cagliari",
+  "name": "Cagliari",
+  "shortName": "CAG",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#7c1c3c",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_fiorentina",
+  "name": "Fiorentina",
+  "shortName": "FIO",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#6a2c90",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_inter",
+  "name": "Inter",
+  "shortName": "INT",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
   "id": "it_juventus",
   "name": "Juventus",
   "shortName": "JUV",
@@ -18,6 +128,270 @@
    "#1c50b8",
    "#1c50b8",
    "#1c50b8",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "it_lazio",
+  "name": "Lazio",
+  "shortName": "LAZ",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "it_lecce",
+  "name": "Lecce",
+  "shortName": "LEC",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#d01828",
+   "#d01828",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_milan",
+  "name": "Milan",
+  "shortName": "MIL",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_parma",
+  "name": "Parma",
+  "shortName": "PAR",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "3-5-2",
+  "home": [
+   "hoops",
+   "#f8d000",
+   "#1c50b8",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_perugia",
+  "name": "Perugia",
+  "shortName": "PER",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_piacenza",
+  "name": "Piacenza",
+  "shortName": "PIA",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_reggina",
+  "name": "Reggina",
+  "shortName": "REG",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7c1c3c",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_roma",
+  "name": "Roma",
+  "shortName": "ROM",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_torino",
+  "name": "Torino",
+  "shortName": "TOR",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7c1c3c",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_udinese",
+  "name": "Udinese",
+  "shortName": "UDI",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "it_venezia",
+  "name": "Venezia",
+  "shortName": "VEN",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#148038",
+   "#f07810"
+  ]
+ },
+ {
+  "id": "it_verona",
+  "name": "Hellas Verona",
+  "shortName": "VER",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#f8d000",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#102a60",
    "#f8d000"
   ]
  }

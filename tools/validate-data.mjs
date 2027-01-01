@@ -24,7 +24,8 @@ const confederations = unique(index.confederations.map((c) => c.id), 'конфе
 check(confederations.size === 6, 'конфедераций должно быть 6');
 unique(index.countries.map((c) => c.id), 'страны');
 unique(index.leagues.map((l) => l.id), 'лиги');
-const teamIds = unique(index.teams.map((t) => t.id), 'команды');
+unique(index.teams.map((t) => t.id), 'команды');
+const clubs = index.teams.filter((t) => t.leagueId !== null);
 const nationalIds = unique(index.nationalTeams.map((t) => t.id), 'сборные');
 const countries = new Map(index.countries.map((c) => [c.id, c]));
 const leagues = new Map(index.leagues.map((l) => [l.id, l]));
@@ -49,13 +50,13 @@ for (const league of index.leagues) {
     }
   }
   const inLeague = index.teams.filter((t) => t.leagueId === league.id).length;
-  check(inLeague === 0 || league.id === 'es_t1' || league.id === 'it_t1' || inLeague === league.teamCount,
+  check(inLeague === 0 || inLeague === league.teamCount,
     `${league.id}: клубов ${inLeague}, ожидалось ${league.teamCount}`);
 }
 
 const HEX = /^#[0-9a-f]{6}$/;
 for (const team of index.teams) {
-  check(leagues.has(team.leagueId), `${team.id}: нет лиги`);
+  check(team.leagueId === null ? nationalIds.has(team.id) : leagues.has(team.leagueId), `${team.id}: нет лиги`);
   check(FORMATIONS[team.defaultFormation], `${team.id}: схема`);
   check(team.prestige >= 1 && team.prestige <= 5, `${team.id}: prestige`);
   for (const kit of [team.homeKit, team.awayKit]) {
@@ -67,13 +68,15 @@ for (const team of index.teams) {
 
 const players = [];
 const loaded = new Set();
-for (const file of readdirSync(new URL('leagues/', DATA))) {
-  const { leagueId, teams } = json(`leagues/${file}`);
-  check(`${leagueId}.json` === file && leagues.has(leagueId), `${file}: id лиги`);
+const files = ['leagues', 'national'].flatMap((dir) => readdirSync(new URL(`${dir}/`, DATA)).map((file) => [dir, file]));
+for (const [dir, file] of files) {
+  const { leagueId = null, confederation, teams } = json(`${dir}/${file}`);
+  if (dir === 'leagues') check(`${leagueId}.json` === file && leagues.has(leagueId), `${file}: id лиги`);
+  else check(`${confederation?.toLowerCase()}.json` === file && confederations.has(confederation), `${file}: конфедерация`);
   for (const team of teams) {
     loaded.add(team.id);
     const summary = index.teams.find((t) => t.id === team.id);
-    check(summary?.leagueId === leagueId && summary.rosterStatus === team.rosterStatus, `${team.id}: расходится с индексом`);
+    check(summary?.leagueId === leagueId && team.kind === (dir === 'leagues' ? 'club' : 'national') && summary.rosterStatus === team.rosterStatus, `${team.id}: расходится с индексом`);
     const squad = team.players;
     check(squad.length >= MIN_SQUAD && squad.length <= MAX_SQUAD, `${team.id}: игроков ${squad.length}`);
     check(squad.filter((p) => p.position === 'GK').length >= MIN_KEEPERS, `${team.id}: мало вратарей`);
@@ -89,13 +92,16 @@ for (const file of readdirSync(new URL('leagues/', DATA))) {
 }
 unique(players, 'игроки');
 for (const team of index.teams) {
-  check(team.rosterStatus === 'pending_import' || loaded.has(team.id), `${team.id}: нет состава в файле лиги`);
+  check(team.rosterStatus === 'pending_import' || loaded.has(team.id), `${team.id}: нет состава в файле`);
 }
-for (const id of DEFAULT_TEAMS) check(teamIds.has(id) && loaded.has(id), `нет команды по умолчанию ${id}`);
+for (const team of index.nationalTeams) {
+  check((team.rosterStatus !== 'pending_import') === loaded.has(team.id), `${team.id}: статус сборной`);
+}
+for (const id of DEFAULT_TEAMS) check(loaded.has(id), `нет команды по умолчанию ${id}`);
 
 if (errors.length) {
   console.error(errors.slice(0, 60).join('\n'));
   console.error(`ошибок: ${errors.length}`);
   process.exit(1);
 }
-console.log(`OK: ${countries.size} стран, ${leagues.size} лиг, ${teamIds.size} клубов (${loaded.size} с составом), ${players.length} игроков`);
+console.log(`OK: ${countries.size} стран, ${leagues.size} лиг, ${clubs.length} клубов и ${index.teams.length - clubs.length} сборных (${loaded.size} с составом), ${players.length} игроков`);

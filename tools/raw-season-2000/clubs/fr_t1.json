@@ -1,0 +1,398 @@
+[
+ {
+  "id": "fr_auxerre",
+  "name": "Auxerre",
+  "shortName": "AUX",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-3-3",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "fr_bastia",
+  "name": "Bastia",
+  "shortName": "BAS",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_bordeaux",
+  "name": "Bordeaux",
+  "shortName": "BOR",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_le_havre",
+  "name": "Le Havre",
+  "shortName": "HAC",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#7cb8e8",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_lens",
+  "name": "Lens",
+  "shortName": "RCL",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f8d000",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_lyon",
+  "name": "Lyon",
+  "shortName": "OL",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "fr_marseille",
+  "name": "Marseille",
+  "shortName": "OM",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#7cb8e8"
+  ]
+ },
+ {
+  "id": "fr_metz",
+  "name": "Metz",
+  "shortName": "MET",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_monaco",
+  "name": "Monaco",
+  "shortName": "MON",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "sash",
+   "#f4f4f4",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "fr_montpellier",
+  "name": "Montpellier",
+  "shortName": "MHP",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#f07810",
+   "#f07810"
+  ]
+ },
+ {
+  "id": "fr_nancy",
+  "name": "Nancy",
+  "shortName": "NAN",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "fr_nantes",
+  "name": "Nantes",
+  "shortName": "FCN",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#148038",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_psg",
+  "name": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "sash",
+   "#102a60",
+   "#d01828",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_rennes",
+  "name": "Rennes",
+  "shortName": "REN",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_st_etienne",
+  "name": "Saint-Étienne",
+  "shortName": "STE",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_sedan",
+  "name": "Sedan",
+  "shortName": "SED",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#148038",
+   "#d01828",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_strasbourg",
+  "name": "Strasbourg",
+  "shortName": "RCS",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fr_troyes",
+  "name": "Troyes",
+  "shortName": "TRO",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#102a60",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

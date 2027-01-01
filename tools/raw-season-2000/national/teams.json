@@ -1,0 +1,416 @@
+[
+ {
+  "id": "nt_eng",
+  "countryId": "ENG",
+  "name": "England",
+  "shortName": "ENG",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#102a60",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "nt_deu",
+  "countryId": "DEU",
+  "name": "Germany",
+  "shortName": "GER",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ]
+ },
+ {
+  "id": "nt_prt",
+  "countryId": "PRT",
+  "name": "Portugal",
+  "shortName": "POR",
+  "prestige": 4,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#148038",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_rou",
+  "countryId": "ROU",
+  "name": "Romania",
+  "shortName": "ROU",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "nt_bel",
+  "countryId": "BEL",
+  "name": "Belgium",
+  "shortName": "BEL",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_ita",
+  "countryId": "ITA",
+  "name": "Italy",
+  "shortName": "ITA",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_swe",
+  "countryId": "SWE",
+  "name": "Sweden",
+  "shortName": "SWE",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "nt_tur",
+  "countryId": "TUR",
+  "name": "Turkey",
+  "shortName": "TUR",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_yug",
+  "countryId": "YUG",
+  "name": "Yugoslavia",
+  "shortName": "YUG",
+  "prestige": 4,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_nor",
+  "countryId": "NOR",
+  "name": "Norway",
+  "shortName": "NOR",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "4-3-3",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#102a60",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_svn",
+  "countryId": "SVN",
+  "name": "Slovenia",
+  "shortName": "SVN",
+  "prestige": 2,
+  "budget": 0,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#148038",
+   "#148038"
+  ]
+ },
+ {
+  "id": "nt_esp",
+  "countryId": "ESP",
+  "name": "Spain",
+  "shortName": "ESP",
+  "prestige": 4,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#102a60",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_cze",
+  "countryId": "CZE",
+  "name": "Czech Republic",
+  "shortName": "CZE",
+  "prestige": 4,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_dnk",
+  "countryId": "DNK",
+  "name": "Denmark",
+  "shortName": "DEN",
+  "prestige": 3,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_fra",
+  "countryId": "FRA",
+  "name": "France",
+  "shortName": "FRA",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_nld",
+  "countryId": "NLD",
+  "name": "Netherlands",
+  "shortName": "NED",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "4-3-3",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#f4f4f4",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f07810",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "nt_bra",
+  "countryId": "BRA",
+  "name": "Brazil",
+  "shortName": "BRA",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "nt_arg",
+  "countryId": "ARG",
+  "name": "Argentina",
+  "shortName": "ARG",
+  "prestige": 5,
+  "budget": 0,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ }
+]

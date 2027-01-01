@@ -96,12 +96,13 @@ function divisions(
   list.sort((a, b) => a.league!.tier - b.league!.tier);
   const national = index.nationalTeams.find((team) => team.id === country.nationalTeamId);
   if (national) {
-    // Составов сборных пока нет: строка показывает их как «без состава».
+    // Сборная без состава остаётся в мире, но фильтр играбельных её скрывает.
+    const summary = index.teams.find((team) => team.id === national.id);
     list.push({
       id: national.id,
       name: 'NATIONAL TEAMS',
       league: null,
-      teams: [{
+      teams: [summary ?? {
         id: national.id, name: national.name, shortName: country.id, countryId: country.id,
         leagueId: null, tier: null, prestige: 0, budget: 0, defaultFormation: '4-4-2', ratings: null,
         homeKit: BLANK_KIT, awayKit: BLANK_KIT, rosterStatus: 'pending_import',

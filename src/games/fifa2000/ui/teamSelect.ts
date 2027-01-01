@@ -275,7 +275,7 @@ export class TeamSelect {
     const playable = isPlayable(team);
     const plan = this.plans.get(team.id);
     const r = plan ? plan.ratings : team.ratings;
-    const tier = division?.league ? `TIER ${division.league.tier}` : '';
+    const tier = division?.league ? `TIER ${division.league.tier}` : playable ? 'NATION' : '';
     this.views[side] = {
       team,
       values: [

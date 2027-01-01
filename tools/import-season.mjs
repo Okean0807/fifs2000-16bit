@@ -91,9 +91,11 @@ function birthYear(born, age) {
   return Number(age) > 0 ? SEASON_YEAR - Number(age) : null;
 }
 
-const SPECIAL = { ß: 'SS', ø: 'O', Ø: 'O', ł: 'L', Ł: 'L', đ: 'D', Đ: 'D', æ: 'AE', ı: 'I', ð: 'D', '’': "'" };
-const ascii = (s) => s.replace(/[ßøØłŁđĐæıð’]/g, (c) => SPECIAL[c]).normalize('NFD')
+const SPECIAL = { ß: 'SS', œ: 'OE', Œ: 'OE', ø: 'O', Ø: 'O', ł: 'L', Ł: 'L', đ: 'D', Đ: 'D', æ: 'AE', ı: 'I', ð: 'D', '’': "'" };
+const ascii = (s) => s.replace(/[ßœŒøØłŁđĐæıð’]/g, (c) => SPECIAL[c]).normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '');
+/** Ключ сравнения имён из разных источников: без диакритики и регистра. */
+const fold = (s) => ascii(s).toLowerCase().trim();
 const PARTICLES = new Set(['van', 'von', 'de', 'der', 'den', 'del', 'di', 'da', 'le', 'el', 'al', 'ten', 'ter']);
 
 /** Фамилия для HUD: с приставкой (`VAN DER SAR`), не длиннее 12 знаков. */
@@ -123,12 +125,14 @@ const ROLE = {
   FW: [6, 7, -1, 2, 4, -4, 8, 6, 0, 3, -28, 5, -6, 0, 0],
 };
 
-function calibrate(id, position, age, tier, prestige, apps, goals, override) {
+function calibrate(id, position, age, tier, prestige, apps, goals, number, override) {
   let base = override?.rating ?? TIER_BASE[tier] + (prestige - 3) * 3.5;
   if (override?.rating === undefined) {
     if (age !== null) base += age < 20 ? -6 : age < 22 ? -3 : age < 24 ? -1 : age > 34 ? -4 : age > 32 ? -2 : 0;
     // Игровая практика за сезон: известна не во всех источниках.
     if (apps !== null) base += (Math.min(apps, 30) / 30 - 0.5) * 8;
+    // Без статистики высокий номер — признак дубля или позднего новичка.
+    else base -= number > 30 ? 6 : number > 23 ? 3 : 0;
     if (goals !== null && apps > 0 && position !== 'GK') base += Math.min(4, (goals / apps) * 8);
   }
   const stats = {};
@@ -203,28 +207,50 @@ function assignNumbers(squad) {
 }
 
 const kit = ([pattern, shirt, shirtAlt, shorts, socks]) => ({ pattern, shirt, shirtAlt, shorts, socks });
+/** Источники, по которым состав может быть неполным или не того месяца: команда `partial`. */
+const PARTIAL = new Set(['wikipedia', 'wikipedia-copa']);
 const SOURCES = {
+  'wikipedia-tournament': 'Wikipedia, заявки Евро-2000 (CC BY-SA)',
+  'wikipedia-copa': 'Wikipedia, заявки Копа Америка 1999 (CC BY-SA)',
   footballsquads: 'FootballSquads.com',
   'wikipedia-season': 'Wikipedia, страница сезона клуба (CC BY-SA)',
   wikipedia: 'Wikipedia (биографии игроков, CC BY-SA), кандидаты из Wikidata',
 };
 
-function buildTeam(club, league, rows, overrides) {
+/**
+ * Поправки: сначала своя `"<team_id>:<name>"`, затем общая `"*:<name>"`. Сборным достаются и
+ * клубные поправки того же игрока: отдельный список для них не нужен.
+ */
+function overrideFinder(overrides) {
+  const common = new Map();
+  const anyClub = new Map();
+  for (const [key, value] of Object.entries(overrides)) {
+    const at = key.indexOf(':');
+    const name = fold(key.slice(at + 1));
+    (key.startsWith('*:') ? common : anyClub).set(name, value);
+  }
+  return (team, name) => overrides[`${team.id}:${name}`] ?? common.get(fold(name))
+    ?? (team.national ? anyClub.get(fold(name)) : undefined);
+}
+
+function buildTeam(club, league, rows, findOverride) {
   const byName = new Map();
   for (const row of rows) {
     const position = parsePosition(row.position);
-    if (!position || byName.has(row.name)) continue;
-    const override = overrides[`${club.id}:${row.name}`];
+    // Тёзки в одном клубе бывают (два «Toni»), различает дата рождения.
+    const key = `${row.name}|${row.born}`;
+    if (!position || byName.has(key)) continue;
+    const override = findOverride(club, row.name);
     const year = birthYear(row.born, row.age);
     const apps = row.apps === '' ? null : Number(row.apps);
     const goals = row.goals === '' ? null : Number(row.goals);
     const stats = calibrate(
       `${club.id}:${row.name}`, position, year === null ? null : SEASON_YEAR - year,
-      league.tier, club.prestige, apps, goals, override,
+      league.tier, club.prestige, apps, goals, Number(row.number) || 0, override,
     );
     // Низкий номер — слабый признак основы, когда статистики игр нет.
     const number = Number(row.number) || 0;
-    byName.set(row.name, {
+    byName.set(key, {
       name: row.name, position, birthYear: year, nationality: row.nationality.toUpperCase().slice(0, 3),
       number, stats, override, score: overall(position, stats) + (number > 0 && number <= 11 ? 3 : 0),
     });
@@ -233,8 +259,8 @@ function buildTeam(club, league, rows, overrides) {
   const keepers = all.filter((p) => p.position === 'GK').length;
   const filled = all.length >= MIN_SQUAD && keepers >= MIN_KEEPERS;
   const summary = {
-    id: club.id, name: club.name, shortName: club.shortName, countryId: league.countryId,
-    leagueId: league.id, tier: league.tier, prestige: club.prestige, budget: club.budget,
+    id: club.id, name: club.name, shortName: club.shortName, countryId: club.countryId ?? league.countryId,
+    leagueId: club.national ? null : league.id, tier: club.national ? null : league.tier, prestige: club.prestige, budget: club.budget,
     defaultFormation: club.formation, ratings: null, homeKit: kit(club.home), awayKit: kit(club.away),
     rosterStatus: 'pending_import',
   };
@@ -246,7 +272,7 @@ function buildTeam(club, league, rows, overrides) {
   const xi = squad.slice(0, 11);
   const line = (...positions) => mean(xi.filter((p) => positions.includes(p.position)).map((p) => overall(p.position, p.stats)));
   summary.ratings = { att: line('FW'), mid: line('MF'), def: line('DF', 'GK'), ovr: line('GK', 'DF', 'MF', 'FW') };
-  summary.rosterStatus = rows.every((r) => r.source !== 'wikipedia') ? 'verified' : 'partial';
+  summary.rosterStatus = rows.every((r) => !PARTIAL.has(r.source)) ? 'verified' : 'partial';
   const players = squad.map((p) => ({
     id: `${club.id}-${p.number}`, name: p.name, shortName: p.override?.shortName ? ascii(p.override.shortName.replace('_', ' ')).toUpperCase().slice(0, 12) : shortName(p.name),
     number: p.number, position: p.position, birthYear: p.birthYear, nationality: p.nationality,
@@ -255,16 +281,42 @@ function buildTeam(club, league, rows, overrides) {
   }));
   return {
     summary,
-    team: { ...summary, kind: 'club', numbersAssigned, source: SOURCES[source] ?? source, players },
+    team: { ...summary, kind: club.national ? 'national' : 'club', numbersAssigned, source: SOURCES[source] ?? source, players },
     found: all.length,
   };
 }
 
 // ───────────────────────── Сборка ─────────────────────────
 
+/** Сборные — по файлу на конфедерацию; в общий список команд попадают только с составом. */
+function importNational(world, summaries, pending, findOverride) {
+  const teams = json(new URL('national/teams.json', RAW));
+  const rows = records(new URL('national/squads.csv', RAW));
+  const unknown = rows.find((r) => !teams.some((t) => t.id === r.team));
+  if (unknown) throw new Error(`national/squads.csv: неизвестная сборная ${unknown.team}`);
+  const byConfederation = new Map(world.confederations.map((c) => [c.id, []]));
+  for (const team of teams) {
+    const slot = world.nationalTeams.find((n) => n.id === team.id);
+    if (!slot) throw new Error(`Нет сборной ${team.id} в world.json`);
+    const built = buildTeam(
+      { ...team, national: true }, { tier: 1 }, rows.filter((r) => r.team === team.id), findOverride,
+    );
+    if (!built.team) {
+      pending.push(`сборная ${team.name} (найдено ${built.found})`);
+      continue;
+    }
+    slot.rosterStatus = built.summary.rosterStatus;
+    summaries.push(built.summary);
+    byConfederation.get(slot.confederation).push(built.team);
+  }
+  for (const [id, list] of byConfederation) {
+    writeFileSync(new URL(`national/${id.toLowerCase()}.json`, OUT), JSON.stringify({ confederation: id, teams: list }));
+  }
+}
+
 export function importSeason() {
   const world = json(new URL('world.json', RAW));
-  const overrides = json(new URL('overrides.json', RAW));
+  const findOverride = overrideFinder(json(new URL('overrides.json', RAW)));
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(new URL('leagues/', OUT), { recursive: true });
   mkdirSync(new URL('national/', OUT), { recursive: true });
@@ -284,7 +336,7 @@ export function importSeason() {
     if (unknown) throw new Error(`${league.id}.csv: неизвестный клуб ${unknown.team}`);
     const teams = [];
     for (const club of clubs) {
-      const built = buildTeam(club, league, rows.filter((r) => r.team === club.id), overrides);
+      const built = buildTeam(club, league, rows.filter((r) => r.team === club.id), findOverride);
       summaries.push(built.summary);
       if (built.team) teams.push(built.team);
       else pending.push(`${league.id}: ${club.name} (найдено ${built.found})`);
@@ -297,13 +349,13 @@ export function importSeason() {
   }
   if (files.size) throw new Error(`Нет лиги в world.json: ${[...files].join(', ')}`);
 
-  for (const { id } of world.confederations) {
-    writeFileSync(new URL(`national/${id.toLowerCase()}.json`, OUT), JSON.stringify({ confederation: id, teams: [] }));
-  }
+  const clubCount = summaries.length;
+  importNational(world, summaries, pending, findOverride);
   writeFileSync(new URL('world_index.json', OUT), JSON.stringify({ ...world, teams: summaries }));
 
+  const national = summaries.length - clubCount;
   const by = (status) => summaries.filter((t) => t.rosterStatus === status).length;
-  console.log(`стран ${world.countries.length}, лиг ${world.leagues.length}, клубов ${summaries.length}: `
+  console.log(`стран ${world.countries.length}, лиг ${world.leagues.length}, клубов ${clubCount}, сборных ${national}: `
     + `verified ${by('verified')}, partial ${by('partial')}, pending_import ${by('pending_import')}`);
   for (const line of pending) console.log(`  pending ${line}`);
 }

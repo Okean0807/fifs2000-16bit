@@ -1,0 +1,397 @@
+team_id,number,name,position,birth_date,nationality,apps,goals,source
+nt_eng,1,David Seaman,GK,1963-09-19,ENG,57,,wikipedia-tournament
+nt_eng,2,Gary Neville,DF,1975-02-18,ENG,38,,wikipedia-tournament
+nt_eng,3,Phil Neville,DF,1977-01-21,ENG,25,,wikipedia-tournament
+nt_eng,4,Sol Campbell,DF,1974-09-18,ENG,32,,wikipedia-tournament
+nt_eng,5,Tony Adams,DF,1966-10-10,ENG,62,,wikipedia-tournament
+nt_eng,6,Martin Keown,DF,1966-07-24,ENG,30,,wikipedia-tournament
+nt_eng,7,David Beckham,MF,1975-05-02,ENG,30,,wikipedia-tournament
+nt_eng,8,Paul Scholes,MF,1974-11-16,ENG,22,,wikipedia-tournament
+nt_eng,9,Alan Shearer,FW,1970-08-13,ENG,60,,wikipedia-tournament
+nt_eng,10,Michael Owen,FW,1979-12-14,ENG,19,,wikipedia-tournament
+nt_eng,11,Steve McManaman,MF,1972-02-11,ENG,27,,wikipedia-tournament
+nt_eng,12,Gareth Southgate,DF,1970-09-03,ENG,35,,wikipedia-tournament
+nt_eng,13,Nigel Martyn,GK,1966-08-11,ENG,11,,wikipedia-tournament
+nt_eng,14,Paul Ince,MF,1967-10-21,ENG,50,,wikipedia-tournament
+nt_eng,15,Gareth Barry,DF,1981-02-23,ENG,2,,wikipedia-tournament
+nt_eng,16,Steven Gerrard,MF,1980-05-30,ENG,1,,wikipedia-tournament
+nt_eng,17,Dennis Wise,MF,1966-12-16,ENG,16,,wikipedia-tournament
+nt_eng,18,Nick Barmby,MF,1974-02-11,ENG,13,,wikipedia-tournament
+nt_eng,19,Emile Heskey,FW,1978-01-11,ENG,7,,wikipedia-tournament
+nt_eng,20,Kevin Phillips,FW,1973-07-25,ENG,5,,wikipedia-tournament
+nt_eng,21,Robbie Fowler,FW,1975-04-09,ENG,14,,wikipedia-tournament
+nt_eng,22,Richard Wright,GK,1977-11-05,ENG,1,,wikipedia-tournament
+nt_deu,1,Oliver Kahn,GK,1969-06-15,DEU,24,,wikipedia-tournament
+nt_deu,2,Markus Babbel,DF,1972-09-08,DEU,49,,wikipedia-tournament
+nt_deu,3,Marko Rehmer,DF,1972-04-29,DEU,11,,wikipedia-tournament
+nt_deu,4,Thomas Linke,DF,1969-12-26,DEU,15,,wikipedia-tournament
+nt_deu,5,Marco Bode,MF,1969-07-23,DEU,20,,wikipedia-tournament
+nt_deu,6,Jens Nowotny,DF,1974-01-11,DEU,19,,wikipedia-tournament
+nt_deu,7,Mehmet Scholl,MF,1970-10-16,DEU,26,,wikipedia-tournament
+nt_deu,8,Thomas Häßler,MF,1966-05-30,DEU,99,,wikipedia-tournament
+nt_deu,9,Ulf Kirsten,FW,1965-12-04,DEU,49,,wikipedia-tournament
+nt_deu,10,Lothar Matthäus,DF,1961-03-21,DEU,147,,wikipedia-tournament
+nt_deu,11,Paulo Rink,FW,1973-02-21,DEU,8,,wikipedia-tournament
+nt_deu,12,Jens Lehmann,GK,1969-11-10,DEU,12,,wikipedia-tournament
+nt_deu,13,Michael Ballack,MF,1976-09-26,DEU,6,,wikipedia-tournament
+nt_deu,14,Dietmar Hamann,MF,1973-08-27,DEU,24,,wikipedia-tournament
+nt_deu,15,Dariusz Wosz,MF,1969-06-08,DEU,15,,wikipedia-tournament
+nt_deu,16,Jens Jeremies,MF,1974-03-05,DEU,23,,wikipedia-tournament
+nt_deu,17,Christian Ziege,DF,1972-02-01,DEU,50,,wikipedia-tournament
+nt_deu,18,Sebastian Deisler,MF,1980-01-05,DEU,2,,wikipedia-tournament
+nt_deu,19,Carsten Jancker,FW,1974-08-28,DEU,7,,wikipedia-tournament
+nt_deu,20,Oliver Bierhoff,FW,1968-05-01,DEU,49,,wikipedia-tournament
+nt_deu,21,Carsten Ramelow,MF,1974-03-20,DEU,9,,wikipedia-tournament
+nt_deu,22,Hans-Jörg Butt,GK,1974-05-28,DEU,1,,wikipedia-tournament
+nt_prt,1,Vítor Baía,GK,1969-10-15,PRT,69,,wikipedia-tournament
+nt_prt,2,Jorge Costa,DF,1971-10-14,PRT,25,,wikipedia-tournament
+nt_prt,3,Rui Jorge,DF,1973-03-27,PRT,3,,wikipedia-tournament
+nt_prt,4,José Luís Vidigal,MF,1973-03-15,PRT,3,,wikipedia-tournament
+nt_prt,5,Fernando Couto,DF,1969-08-02,PRT,62,,wikipedia-tournament
+nt_prt,6,Paulo Sousa,MF,1970-08-30,PRT,43,,wikipedia-tournament
+nt_prt,7,Luís Figo,MF,1972-11-04,PRT,59,,wikipedia-tournament
+nt_prt,8,João Pinto,FW,1971-08-19,PRT,56,,wikipedia-tournament
+nt_prt,9,Ricardo Sá Pinto,FW,1972-10-10,PRT,36,,wikipedia-tournament
+nt_prt,10,Rui Costa,MF,1972-03-29,PRT,50,,wikipedia-tournament
+nt_prt,11,Sérgio Conceição,MF,1974-11-15,PRT,22,,wikipedia-tournament
+nt_prt,12,Pedro Espinha,GK,1965-09-25,PRT,3,,wikipedia-tournament
+nt_prt,13,Dimas Teixeira,DF,1969-02-16,PRT,33,,wikipedia-tournament
+nt_prt,14,Abel Xavier,DF,1972-11-30,PRT,13,,wikipedia-tournament
+nt_prt,15,Costinha,MF,1974-12-01,PRT,3,,wikipedia-tournament
+nt_prt,16,Beto,DF,1976-05-03,PRT,4,,wikipedia-tournament
+nt_prt,17,Paulo Bento,MF,1969-06-20,PRT,20,,wikipedia-tournament
+nt_prt,18,Pauleta,FW,1973-04-28,PRT,13,,wikipedia-tournament
+nt_prt,19,Capucho,MF,1972-02-21,PRT,12,,wikipedia-tournament
+nt_prt,20,Carlos Secretário,DF,1970-05-12,PRT,28,,wikipedia-tournament
+nt_prt,21,Nuno Gomes,FW,1976-07-05,PRT,10,,wikipedia-tournament
+nt_prt,22,Quim,GK,1975-11-13,PRT,2,,wikipedia-tournament
+nt_rou,1,Bogdan Lobonț,GK,1978-01-18,ROU,10,,wikipedia-tournament
+nt_rou,2,Dan Petrescu,DF,1967-12-22,ROU,89,,wikipedia-tournament
+nt_rou,3,Liviu Ciobotariu,DF,1971-03-26,ROU,22,,wikipedia-tournament
+nt_rou,4,Iulian Filipescu,DF,1974-03-29,ROU,34,,wikipedia-tournament
+nt_rou,5,Constantin Gâlcă,MF,1972-03-08,ROU,54,,wikipedia-tournament
+nt_rou,6,Gheorghe Popescu,DF,1967-10-09,ROU,98,,wikipedia-tournament
+nt_rou,7,Adrian Mutu,FW,1979-01-08,ROU,4,,wikipedia-tournament
+nt_rou,8,Dorinel Munteanu,MF,1968-06-25,ROU,86,,wikipedia-tournament
+nt_rou,9,Viorel Moldovan,FW,1972-07-08,ROU,48,,wikipedia-tournament
+nt_rou,10,Gheorghe Hagi,MF,1965-02-05,ROU,122,,wikipedia-tournament
+nt_rou,11,Adrian Ilie,FW,1974-04-20,ROU,34,,wikipedia-tournament
+nt_rou,12,Bogdan Stelea,GK,1967-12-05,ROU,65,,wikipedia-tournament
+nt_rou,13,Cristian Chivu,DF,1980-10-26,ROU,3,,wikipedia-tournament
+nt_rou,14,Florentin Petre,MF,1976-01-15,ROU,15,,wikipedia-tournament
+nt_rou,15,Ioan Lupescu,MF,1968-12-09,ROU,68,,wikipedia-tournament
+nt_rou,16,Laurențiu Roșu,FW,1975-10-26,ROU,12,,wikipedia-tournament
+nt_rou,17,Miodrag Belodedici,DF,1964-05-20,ROU,50,,wikipedia-tournament
+nt_rou,18,Ionel Ganea,FW,1973-08-10,ROU,12,,wikipedia-tournament
+nt_rou,19,Eric Lincar,MF,1978-10-16,ROU,3,,wikipedia-tournament
+nt_rou,20,Cătălin Hîldan,MF,1976-02-03,ROU,5,,wikipedia-tournament
+nt_rou,21,Florin Prunea,GK,1968-08-08,ROU,36,,wikipedia-tournament
+nt_rou,22,Cosmin Contra,DF,1975-12-15,ROU,12,,wikipedia-tournament
+nt_bel,1,Filip De Wilde,GK,1964-07-05,BEL,31,,wikipedia-tournament
+nt_bel,2,Eric Deflandre,DF,1973-08-02,BEL,22,,wikipedia-tournament
+nt_bel,3,Joos Valgaeren,DF,1976-03-03,BEL,4,,wikipedia-tournament
+nt_bel,4,Lorenzo Staelens,DF,1964-04-30,BEL,69,,wikipedia-tournament
+nt_bel,5,Philippe Clement,MF,1974-03-22,BEL,11,,wikipedia-tournament
+nt_bel,6,Yves Vanderhaeghe,MF,1970-01-30,BEL,13,,wikipedia-tournament
+nt_bel,7,Marc Wilmots,MF,1969-02-22,BEL,47,,wikipedia-tournament
+nt_bel,8,Bart Goor,MF,1973-04-09,BEL,17,,wikipedia-tournament
+nt_bel,9,Émile Mpenza,FW,1978-07-04,BEL,23,,wikipedia-tournament
+nt_bel,10,Branko Strupar,FW,1970-02-09,BEL,9,,wikipedia-tournament
+nt_bel,11,Gert Verheyen,FW,1970-09-20,BEL,30,,wikipedia-tournament
+nt_bel,12,Geert De Vlieger,GK,1971-10-16,BEL,7,,wikipedia-tournament
+nt_bel,13,Frédéric Herpoel,GK,1974-08-16,BEL,1,,wikipedia-tournament
+nt_bel,14,Johan Walem,MF,1972-02-01,BEL,20,,wikipedia-tournament
+nt_bel,15,Jacky Peeters,DF,1969-12-13,BEL,6,,wikipedia-tournament
+nt_bel,16,Luc Nilis,FW,1967-05-25,BEL,54,,wikipedia-tournament
+nt_bel,17,Philippe Léonard,DF,1974-02-12,BEL,18,,wikipedia-tournament
+nt_bel,18,Nico Van Kerckhoven,DF,1970-12-14,BEL,24,,wikipedia-tournament
+nt_bel,19,Eric Van Meir,DF,1968-02-28,BEL,17,,wikipedia-tournament
+nt_bel,20,Gilles De Bilde,FW,1971-06-09,BEL,22,,wikipedia-tournament
+nt_bel,21,Mbo Mpenza,FW,1976-12-04,BEL,18,,wikipedia-tournament
+nt_bel,22,Marc Hendrikx,MF,1974-07-02,BEL,8,,wikipedia-tournament
+nt_ita,1,Christian Abbiati,GK,1977-07-08,ITA,0,,wikipedia-tournament
+nt_ita,2,Ciro Ferrara,DF,1967-02-11,ITA,48,,wikipedia-tournament
+nt_ita,3,Paolo Maldini,DF,1968-06-26,ITA,105,,wikipedia-tournament
+nt_ita,4,Demetrio Albertini,MF,1971-08-23,ITA,67,,wikipedia-tournament
+nt_ita,5,Fabio Cannavaro,DF,1973-09-13,ITA,35,,wikipedia-tournament
+nt_ita,6,Paolo Negro,DF,1972-04-16,ITA,7,,wikipedia-tournament
+nt_ita,7,Angelo Di Livio,MF,1966-07-26,ITA,27,,wikipedia-tournament
+nt_ita,8,Antonio Conte,MF,1969-07-31,ITA,17,,wikipedia-tournament
+nt_ita,9,Filippo Inzaghi,FW,1973-08-09,ITA,21,,wikipedia-tournament
+nt_ita,10,Alessandro Del Piero,FW,1974-11-09,ITA,30,,wikipedia-tournament
+nt_ita,11,Gianluca Pessotto,DF,1970-08-11,ITA,15,,wikipedia-tournament
+nt_ita,12,Francesco Toldo,GK,1971-12-02,ITA,8,,wikipedia-tournament
+nt_ita,13,Alessandro Nesta,DF,1976-03-19,ITA,25,,wikipedia-tournament
+nt_ita,14,Luigi Di Biagio,MF,1971-06-03,ITA,15,,wikipedia-tournament
+nt_ita,15,Mark Iuliano,DF,1973-08-12,ITA,5,,wikipedia-tournament
+nt_ita,16,Massimo Ambrosini,MF,1977-05-29,ITA,5,,wikipedia-tournament
+nt_ita,17,Gianluca Zambrotta,MF,1977-02-19,ITA,6,,wikipedia-tournament
+nt_ita,18,Stefano Fiore,MF,1975-04-17,ITA,4,,wikipedia-tournament
+nt_ita,19,Vincenzo Montella,FW,1974-06-18,ITA,4,,wikipedia-tournament
+nt_ita,20,Francesco Totti,FW,1976-09-27,ITA,13,,wikipedia-tournament
+nt_ita,21,Marco Delvecchio,FW,1973-04-07,ITA,4,,wikipedia-tournament
+nt_ita,22,Francesco Antonioli,GK,1969-09-14,ITA,0,,wikipedia-tournament
+nt_swe,1,Magnus Hedman,GK,1973-03-19,SWE,23,,wikipedia-tournament
+nt_swe,2,Roland Nilsson,DF,1963-11-27,SWE,112,,wikipedia-tournament
+nt_swe,3,Patrik Andersson,DF,1971-08-18,SWE,77,,wikipedia-tournament
+nt_swe,4,Joachim Björklund,DF,1971-03-15,SWE,73,,wikipedia-tournament
+nt_swe,5,Teddy Lučić,DF,1973-04-15,SWE,30,,wikipedia-tournament
+nt_swe,6,Gary Sundgren,DF,1967-10-25,SWE,28,,wikipedia-tournament
+nt_swe,7,Håkan Mild,MF,1971-06-14,SWE,56,,wikipedia-tournament
+nt_swe,8,Tomas Gustafsson,DF,1973-05-07,SWE,2,,wikipedia-tournament
+nt_swe,9,Freddie Ljungberg,MF,1977-04-16,SWE,15,,wikipedia-tournament
+nt_swe,10,Jörgen Pettersson,FW,1975-05-29,SWE,24,,wikipedia-tournament
+nt_swe,11,Niclas Alexandersson,MF,1971-12-29,SWE,42,,wikipedia-tournament
+nt_swe,12,Magnus Kihlstedt,GK,1972-02-29,SWE,6,,wikipedia-tournament
+nt_swe,13,Magnus Svensson,MF,1969-03-10,SWE,12,,wikipedia-tournament
+nt_swe,14,Olof Mellberg,DF,1977-09-03,SWE,4,,wikipedia-tournament
+nt_swe,15,Daniel Andersson,MF,1977-08-28,SWE,20,,wikipedia-tournament
+nt_swe,16,Anders Andersson,MF,1974-03-15,SWE,13,,wikipedia-tournament
+nt_swe,17,Johan Mjällby,MF,1971-02-09,SWE,19,,wikipedia-tournament
+nt_swe,18,Yksel Osmanovski,FW,1977-02-24,SWE,5,,wikipedia-tournament
+nt_swe,19,Kennet Andersson,FW,1967-10-06,SWE,76,,wikipedia-tournament
+nt_swe,20,Henrik Larsson,FW,1971-09-20,SWE,48,,wikipedia-tournament
+nt_swe,21,Marcus Allbäck,FW,1973-07-05,SWE,4,,wikipedia-tournament
+nt_swe,22,Mattias Asper,GK,1974-03-20,SWE,2,,wikipedia-tournament
+nt_tur,1,Rüştü Reçber,GK,1973-05-10,TUR,42,,wikipedia-tournament
+nt_tur,2,Tayfur Havutçu,MF,1970-04-23,TUR,22,,wikipedia-tournament
+nt_tur,3,Ogün Temizkanoğlu,DF,1969-10-06,TUR,60,,wikipedia-tournament
+nt_tur,4,Fatih Akyel,DF,1977-12-26,TUR,14,,wikipedia-tournament
+nt_tur,5,Alpay Özalan,DF,1973-05-29,TUR,45,,wikipedia-tournament
+nt_tur,6,Arif Erdem,FW,1972-01-02,TUR,33,,wikipedia-tournament
+nt_tur,7,Okan Buruk,MF,1973-10-19,TUR,10,,wikipedia-tournament
+nt_tur,8,Tugay Kerimoğlu,MF,1970-08-24,TUR,56,,wikipedia-tournament
+nt_tur,9,Hakan Şükür,FW,1971-09-01,TUR,53,,wikipedia-tournament
+nt_tur,10,Sergen Yalçın,MF,1972-10-05,TUR,29,,wikipedia-tournament
+nt_tur,11,Tayfun Korkut,MF,1974-04-02,TUR,23,,wikipedia-tournament
+nt_tur,12,Ömer Çatkıç,GK,1974-10-15,TUR,0,,wikipedia-tournament
+nt_tur,13,Osman Özköylü,DF,1971-08-26,TUR,11,,wikipedia-tournament
+nt_tur,14,Suat Kaya,MF,1967-08-26,TUR,7,,wikipedia-tournament
+nt_tur,15,Muzzy Izzet,MF,1974-10-31,TUR,0,,wikipedia-tournament
+nt_tur,16,Ergün Penbe,DF,1972-05-17,TUR,4,,wikipedia-tournament
+nt_tur,17,Oktay Derelioğlu,FW,1975-12-17,TUR,13,,wikipedia-tournament
+nt_tur,18,Ayhan Akman,MF,1977-02-23,TUR,6,,wikipedia-tournament
+nt_tur,19,Abdullah Ercan,MF,1971-12-08,TUR,52,,wikipedia-tournament
+nt_tur,20,Hakan Ünsal,DF,1973-05-14,TUR,13,,wikipedia-tournament
+nt_tur,21,Fevzi Tuncay,GK,1977-09-14,TUR,1,,wikipedia-tournament
+nt_tur,22,Ümit Davala,MF,1973-07-30,TUR,7,,wikipedia-tournament
+nt_yug,1,Milorad Korać,GK,1969-03-10,YUG,0,,wikipedia-tournament
+nt_yug,2,Ivan Dudić,DF,1977-02-13,YUG,3,,wikipedia-tournament
+nt_yug,3,Goran Đorović,DF,1971-11-11,YUG,42,,wikipedia-tournament
+nt_yug,4,Slaviša Jokanović,MF,1968-08-16,YUG,52,,wikipedia-tournament
+nt_yug,5,Miroslav Đukić,DF,1966-02-19,YUG,37,,wikipedia-tournament
+nt_yug,6,Dejan Stanković,MF,1978-09-11,YUG,20,,wikipedia-tournament
+nt_yug,7,Vladimir Jugović,MF,1969-08-30,YUG,34,,wikipedia-tournament
+nt_yug,8,Predrag Mijatović,FW,1969-01-19,YUG,49,,wikipedia-tournament
+nt_yug,9,Savo Milošević,FW,1973-09-02,YUG,44,,wikipedia-tournament
+nt_yug,10,Dragan Stojković,MF,1965-03-03,YUG,78,,wikipedia-tournament
+nt_yug,11,Siniša Mihajlović,DF,1969-02-20,YUG,44,,wikipedia-tournament
+nt_yug,12,Željko Cicović,GK,1970-09-02,YUG,3,,wikipedia-tournament
+nt_yug,13,Slobodan Komljenović,DF,1971-01-02,YUG,18,,wikipedia-tournament
+nt_yug,14,Niša Saveljić,DF,1970-03-27,YUG,28,,wikipedia-tournament
+nt_yug,15,Goran Bunjevčević,DF,1973-02-17,YUG,5,,wikipedia-tournament
+nt_yug,16,Dejan Govedarica,MF,1969-10-02,YUG,26,,wikipedia-tournament
+nt_yug,17,Ljubinko Drulović,MF,1968-09-11,YUG,27,,wikipedia-tournament
+nt_yug,18,Darko Kovačević,FW,1973-11-18,YUG,35,,wikipedia-tournament
+nt_yug,19,Jovan Stanković,MF,1971-03-04,YUG,7,,wikipedia-tournament
+nt_yug,20,Mateja Kežman,FW,1979-04-12,YUG,3,,wikipedia-tournament
+nt_yug,21,Albert Nađ,MF,1974-10-29,YUG,33,,wikipedia-tournament
+nt_yug,22,Ivica Kralj,GK,1973-03-26,YUG,33,,wikipedia-tournament
+nt_nor,1,Thomas Myhre,GK,1973-10-16,NOR,10,,wikipedia-tournament
+nt_nor,2,André Bergdølmo,DF,1971-10-13,NOR,24,,wikipedia-tournament
+nt_nor,3,Bjørn Otto Bragstad,DF,1971-01-05,NOR,11,,wikipedia-tournament
+nt_nor,4,Henning Berg,DF,1969-09-01,NOR,70,,wikipedia-tournament
+nt_nor,5,Trond Andersen,DF,1975-01-06,NOR,8,,wikipedia-tournament
+nt_nor,6,Roar Strand,MF,1970-02-02,NOR,23,,wikipedia-tournament
+nt_nor,7,Erik Mykland,MF,1971-07-21,NOR,72,,wikipedia-tournament
+nt_nor,8,Ståle Solbakken,MF,1968-02-27,NOR,57,,wikipedia-tournament
+nt_nor,9,Tore André Flo,FW,1973-06-15,NOR,48,,wikipedia-tournament
+nt_nor,10,Kjetil Rekdal,MF,1968-11-06,NOR,83,,wikipedia-tournament
+nt_nor,11,Bent Skammelsrud,MF,1966-05-18,NOR,35,,wikipedia-tournament
+nt_nor,12,Frode Olsen,GK,1967-10-12,NOR,14,,wikipedia-tournament
+nt_nor,13,Morten Bakke,GK,1968-12-16,NOR,1,,wikipedia-tournament
+nt_nor,14,Vegard Heggem,DF,1975-07-13,NOR,18,,wikipedia-tournament
+nt_nor,15,John Arne Riise,DF,1980-09-24,NOR,5,,wikipedia-tournament
+nt_nor,16,Dan Eggen,DF,1970-01-13,NOR,17,,wikipedia-tournament
+nt_nor,17,John Carew,FW,1979-09-05,NOR,12,,wikipedia-tournament
+nt_nor,18,Steffen Iversen,FW,1976-11-10,NOR,15,,wikipedia-tournament
+nt_nor,19,Eirik Bakke,MF,1977-09-13,NOR,5,,wikipedia-tournament
+nt_nor,20,Ole Gunnar Solskjær,FW,1973-02-26,NOR,30,,wikipedia-tournament
+nt_nor,21,Vidar Riseth,DF,1972-04-21,NOR,25,,wikipedia-tournament
+nt_nor,22,Stig Inge Bjørnebye,DF,1969-12-11,NOR,71,,wikipedia-tournament
+nt_svn,1,Marko Simeunovič,GK,1967-12-06,SVN,26,,wikipedia-tournament
+nt_svn,2,Spasoje Bulajič,DF,1975-11-24,SVN,8,,wikipedia-tournament
+nt_svn,3,Željko Milinovič,DF,1969-10-12,SVN,16,,wikipedia-tournament
+nt_svn,4,Darko Milanič,DF,1967-12-18,SVN,40,,wikipedia-tournament
+nt_svn,5,Marinko Galič,DF,1970-04-22,SVN,50,,wikipedia-tournament
+nt_svn,6,Aleksander Knavs,DF,1975-12-05,SVN,21,,wikipedia-tournament
+nt_svn,7,Džoni Novak,MF,1969-09-04,SVN,47,,wikipedia-tournament
+nt_svn,8,Aleš Čeh,MF,1968-04-07,SVN,51,,wikipedia-tournament
+nt_svn,9,Sašo Udovič,FW,1968-12-13,SVN,37,,wikipedia-tournament
+nt_svn,10,Zlatko Zahovič,MF,1971-02-01,SVN,46,,wikipedia-tournament
+nt_svn,11,Miran Pavlin,MF,1971-10-08,SVN,24,,wikipedia-tournament
+nt_svn,12,Mladen Dabanovič,GK,1971-09-13,SVN,12,,wikipedia-tournament
+nt_svn,13,Mladen Rudonja,FW,1971-07-26,SVN,37,,wikipedia-tournament
+nt_svn,14,Saša Gajser,MF,1974-02-11,SVN,5,,wikipedia-tournament
+nt_svn,15,Rudi Istenič,MF,1971-01-10,SVN,17,,wikipedia-tournament
+nt_svn,16,Anton Žlogar,MF,1977-11-24,SVN,1,,wikipedia-tournament
+nt_svn,17,Ermin Šiljak,FW,1973-05-11,SVN,19,,wikipedia-tournament
+nt_svn,18,Milenko Ačimovič,MF,1977-02-15,SVN,20,,wikipedia-tournament
+nt_svn,19,Amir Karič,DF,1973-12-31,SVN,24,,wikipedia-tournament
+nt_svn,20,Milan Osterc,FW,1975-07-04,SVN,20,,wikipedia-tournament
+nt_svn,21,Zoran Pavlovič,MF,1976-06-27,SVN,4,,wikipedia-tournament
+nt_svn,22,Dejan Nemec,GK,1977-03-01,SVN,0,,wikipedia-tournament
+nt_esp,1,Santiago Cañizares,GK,1969-12-18,ESP,24,,wikipedia-tournament
+nt_esp,2,Míchel Salgado,DF,1975-10-22,ESP,13,,wikipedia-tournament
+nt_esp,3,Agustín Aranzábal,DF,1973-03-15,ESP,18,,wikipedia-tournament
+nt_esp,4,Pep Guardiola,MF,1971-01-18,ESP,35,,wikipedia-tournament
+nt_esp,5,Abelardo,DF,1970-04-19,ESP,43,,wikipedia-tournament
+nt_esp,6,Fernando Hierro,DF,1968-03-23,ESP,71,,wikipedia-tournament
+nt_esp,7,Iván Helguera,MF,1975-03-28,ESP,6,,wikipedia-tournament
+nt_esp,8,Fran,MF,1969-07-14,ESP,10,,wikipedia-tournament
+nt_esp,9,Pedro Munitis,FW,1975-06-19,ESP,10,,wikipedia-tournament
+nt_esp,10,Raúl,FW,1977-06-27,ESP,31,,wikipedia-tournament
+nt_esp,11,Alfonso,FW,1972-09-26,ESP,32,,wikipedia-tournament
+nt_esp,12,Sergi,DF,1971-12-28,ESP,44,,wikipedia-tournament
+nt_esp,13,Iker Casillas,GK,1981-05-20,ESP,1,,wikipedia-tournament
+nt_esp,14,Gerard,MF,1979-03-12,ESP,0,,wikipedia-tournament
+nt_esp,15,Vicente Engonga,MF,1965-10-20,ESP,13,,wikipedia-tournament
+nt_esp,16,Gaizka Mendieta,MF,1974-03-27,ESP,13,,wikipedia-tournament
+nt_esp,17,Joseba Etxeberria,FW,1977-09-05,ESP,26,,wikipedia-tournament
+nt_esp,18,Paco Jémez,DF,1970-04-18,ESP,12,,wikipedia-tournament
+nt_esp,19,Juan Velasco,DF,1977-05-17,ESP,3,,wikipedia-tournament
+nt_esp,20,Ismael Urzaiz,FW,1971-10-07,ESP,16,,wikipedia-tournament
+nt_esp,21,Juan Carlos Valerón,MF,1975-06-17,ESP,9,,wikipedia-tournament
+nt_esp,22,José Molina,GK,1970-08-08,ESP,8,,wikipedia-tournament
+nt_cze,1,Pavel Srníček,GK,1968-03-10,CZE,32,,wikipedia-tournament
+nt_cze,2,Tomáš Řepka,DF,1974-01-02,CZE,37,,wikipedia-tournament
+nt_cze,3,Radoslav Látal,MF,1970-01-06,CZE,55,,wikipedia-tournament
+nt_cze,4,Pavel Nedvěd,MF,1972-08-30,CZE,44,,wikipedia-tournament
+nt_cze,5,Milan Fukal,DF,1975-05-16,CZE,4,,wikipedia-tournament
+nt_cze,6,Petr Vlček,DF,1973-10-18,CZE,15,,wikipedia-tournament
+nt_cze,7,Jiří Němec,MF,1966-05-15,CZE,80,,wikipedia-tournament
+nt_cze,8,Karel Poborský,MF,1972-03-30,CZE,56,,wikipedia-tournament
+nt_cze,9,Pavel Kuka,FW,1968-07-19,CZE,77,,wikipedia-tournament
+nt_cze,10,Jan Koller,FW,1973-03-30,CZE,15,,wikipedia-tournament
+nt_cze,11,Tomáš Rosický,MF,1980-10-04,CZE,2,,wikipedia-tournament
+nt_cze,12,Vratislav Lokvenc,FW,1973-09-27,CZE,30,,wikipedia-tournament
+nt_cze,13,Radek Bejbl,MF,1972-08-29,CZE,48,,wikipedia-tournament
+nt_cze,14,Pavel Horváth,MF,1975-04-22,CZE,8,,wikipedia-tournament
+nt_cze,15,Marek Jankulovski,DF,1977-05-09,CZE,1,,wikipedia-tournament
+nt_cze,16,Ladislav Maier,GK,1966-01-04,CZE,6,,wikipedia-tournament
+nt_cze,17,Vladimír Šmicer,FW,1973-05-24,CZE,42,,wikipedia-tournament
+nt_cze,18,Jiří Novotný,DF,1970-04-07,CZE,24,,wikipedia-tournament
+nt_cze,19,Karel Rada,DF,1971-03-02,CZE,43,,wikipedia-tournament
+nt_cze,20,Patrik Berger,MF,1973-11-10,CZE,39,,wikipedia-tournament
+nt_cze,21,Petr Gabriel,DF,1973-05-17,CZE,8,,wikipedia-tournament
+nt_cze,22,Jaromír Blažek,GK,1972-12-29,CZE,0,,wikipedia-tournament
+nt_dnk,1,Peter Schmeichel,GK,1963-11-18,DNK,122,,wikipedia-tournament
+nt_dnk,2,Michael Schjønberg,DF,1967-01-19,DNK,42,,wikipedia-tournament
+nt_dnk,3,René Henriksen,DF,1969-08-27,DNK,18,,wikipedia-tournament
+nt_dnk,4,Jes Høgh,DF,1966-05-07,DNK,57,,wikipedia-tournament
+nt_dnk,5,Jan Heintze,DF,1963-08-17,DNK,63,,wikipedia-tournament
+nt_dnk,6,Thomas Helveg,DF,1971-06-24,DNK,50,,wikipedia-tournament
+nt_dnk,7,Allan Nielsen,MF,1971-03-13,DNK,34,,wikipedia-tournament
+nt_dnk,8,Jesper Grønkjær,FW,1977-08-12,DNK,10,,wikipedia-tournament
+nt_dnk,9,Jon Dahl Tomasson,FW,1976-08-29,DNK,19,,wikipedia-tournament
+nt_dnk,10,Martin Jørgensen,MF,1975-10-06,DNK,24,,wikipedia-tournament
+nt_dnk,11,Ebbe Sand,FW,1972-07-19,DNK,25,,wikipedia-tournament
+nt_dnk,12,Søren Colding,DF,1972-09-02,DNK,24,,wikipedia-tournament
+nt_dnk,13,Martin Laursen,DF,1977-07-26,DNK,3,,wikipedia-tournament
+nt_dnk,14,Brian Steen Nielsen,MF,1968-12-28,DNK,50,,wikipedia-tournament
+nt_dnk,15,Stig Tøfting,MF,1969-08-14,DNK,20,,wikipedia-tournament
+nt_dnk,16,Thomas Sørensen,GK,1976-06-12,DNK,1,,wikipedia-tournament
+nt_dnk,17,Bjarne Goldbæk,MF,1968-10-06,DNK,23,,wikipedia-tournament
+nt_dnk,18,Miklos Molnar,FW,1970-04-10,DNK,17,,wikipedia-tournament
+nt_dnk,19,Morten Bisgaard,MF,1974-06-25,DNK,4,,wikipedia-tournament
+nt_dnk,20,Thomas Gravesen,MF,1976-03-11,DNK,7,,wikipedia-tournament
+nt_dnk,21,Mikkel Beck,FW,1973-05-12,DNK,18,,wikipedia-tournament
+nt_dnk,22,Peter Kjær,GK,1965-11-05,DNK,0,,wikipedia-tournament
+nt_fra,1,Bernard Lama,GK,1963-04-07,FRA,42,,wikipedia-tournament
+nt_fra,2,Vincent Candela,DF,1973-10-24,FRA,21,,wikipedia-tournament
+nt_fra,3,Bixente Lizarazu,DF,1969-12-09,FRA,55,,wikipedia-tournament
+nt_fra,4,Patrick Vieira,MF,1976-06-23,FRA,25,,wikipedia-tournament
+nt_fra,5,Laurent Blanc,DF,1965-11-19,FRA,91,,wikipedia-tournament
+nt_fra,6,Youri Djorkaeff,MF,1968-03-09,FRA,63,,wikipedia-tournament
+nt_fra,7,Didier Deschamps,MF,1968-10-15,FRA,96,,wikipedia-tournament
+nt_fra,8,Marcel Desailly,DF,1968-09-07,FRA,67,,wikipedia-tournament
+nt_fra,9,Nicolas Anelka,FW,1979-03-14,FRA,12,,wikipedia-tournament
+nt_fra,10,Zinedine Zidane,MF,1972-06-23,FRA,55,,wikipedia-tournament
+nt_fra,11,Robert Pires,MF,1973-10-29,FRA,35,,wikipedia-tournament
+nt_fra,12,Thierry Henry,FW,1977-08-17,FRA,17,,wikipedia-tournament
+nt_fra,13,Sylvain Wiltord,FW,1974-05-10,FRA,14,,wikipedia-tournament
+nt_fra,14,Johan Micoud,MF,1973-07-24,FRA,6,,wikipedia-tournament
+nt_fra,15,Lilian Thuram,DF,1972-01-01,FRA,58,,wikipedia-tournament
+nt_fra,16,Fabien Barthez,GK,1971-06-28,FRA,34,,wikipedia-tournament
+nt_fra,17,Emmanuel Petit,MF,1970-09-22,FRA,39,,wikipedia-tournament
+nt_fra,18,Frank Lebœuf,DF,1968-01-22,FRA,29,,wikipedia-tournament
+nt_fra,19,Christian Karembeu,MF,1970-12-03,FRA,43,,wikipedia-tournament
+nt_fra,20,David Trezeguet,FW,1977-10-15,FRA,18,,wikipedia-tournament
+nt_fra,21,Christophe Dugarry,FW,1972-03-24,FRA,39,,wikipedia-tournament
+nt_fra,22,Ulrich Ramé,GK,1972-09-19,FRA,2,,wikipedia-tournament
+nt_nld,1,Edwin van der Sar,GK,1970-10-29,NLD,48,,wikipedia-tournament
+nt_nld,2,Michael Reiziger,DF,1973-05-03,NLD,41,,wikipedia-tournament
+nt_nld,3,Jaap Stam,DF,1972-07-17,NLD,33,,wikipedia-tournament
+nt_nld,4,Frank de Boer,DF,1970-05-15,NLD,77,,wikipedia-tournament
+nt_nld,5,Boudewijn Zenden,MF,1976-08-15,NLD,22,,wikipedia-tournament
+nt_nld,6,Clarence Seedorf,MF,1976-04-01,NLD,49,,wikipedia-tournament
+nt_nld,7,Phillip Cocu,MF,1970-10-29,NLD,42,,wikipedia-tournament
+nt_nld,8,Edgar Davids,MF,1973-03-13,NLD,30,,wikipedia-tournament
+nt_nld,9,Patrick Kluivert,FW,1976-07-01,NLD,42,,wikipedia-tournament
+nt_nld,10,Dennis Bergkamp,FW,1969-05-10,NLD,75,,wikipedia-tournament
+nt_nld,11,Marc Overmars,MF,1973-03-29,NLD,56,,wikipedia-tournament
+nt_nld,12,Giovanni van Bronckhorst,DF,1975-02-05,NLD,17,,wikipedia-tournament
+nt_nld,13,Bert Konterman,DF,1971-01-14,NLD,10,,wikipedia-tournament
+nt_nld,14,Peter van Vossen,FW,1968-04-21,NLD,29,,wikipedia-tournament
+nt_nld,15,Paul Bosvelt,MF,1970-03-26,NLD,3,,wikipedia-tournament
+nt_nld,16,Ronald de Boer,MF,1970-05-15,NLD,59,,wikipedia-tournament
+nt_nld,17,Pierre van Hooijdonk,FW,1969-11-29,NLD,20,,wikipedia-tournament
+nt_nld,18,Ed de Goey,GK,1966-12-20,NLD,31,,wikipedia-tournament
+nt_nld,19,Arthur Numan,DF,1969-12-14,NLD,38,,wikipedia-tournament
+nt_nld,20,Aron Winter,MF,1967-03-01,NLD,81,,wikipedia-tournament
+nt_nld,21,Roy Makaay,FW,1975-03-09,NLD,6,,wikipedia-tournament
+nt_nld,22,Sander Westerveld,GK,1974-10-23,NLD,2,,wikipedia-tournament
+nt_bra,1,Dida,GK,1973-10-07,BRA,,,wikipedia-copa
+nt_bra,2,Cafu,DF,1970-06-07,BRA,,,wikipedia-copa
+nt_bra,3,Odvan,DF,1974-03-26,BRA,,,wikipedia-copa
+nt_bra,4,Antônio Carlos,DF,1969-03-14,BRA,,,wikipedia-copa
+nt_bra,5,Emerson,MF,1976-04-04,BRA,,,wikipedia-copa
+nt_bra,6,Roberto Carlos,DF,1973-04-10,BRA,,,wikipedia-copa
+nt_bra,7,Amoroso,FW,1974-07-05,BRA,,,wikipedia-copa
+nt_bra,8,Vampeta,MF,1974-03-13,BRA,,,wikipedia-copa
+nt_bra,9,Ronaldo,FW,1976-09-22,BRA,,,wikipedia-copa
+nt_bra,10,Rivaldo,FW,1972-04-19,BRA,,,wikipedia-copa
+nt_bra,11,Alex,MF,1977-09-14,BRA,,,wikipedia-copa
+nt_bra,12,Marcos,GK,1973-08-04,BRA,,,wikipedia-copa
+nt_bra,13,Evanílson,DF,1975-09-12,BRA,,,wikipedia-copa
+nt_bra,14,César Belli,DF,1975-11-16,BRA,,,wikipedia-copa
+nt_bra,15,João Carlos,DF,1972-09-10,BRA,,,wikipedia-copa
+nt_bra,16,Serginho,DF,1971-06-27,BRA,,,wikipedia-copa
+nt_bra,17,Marcos Paulo,MF,1977-05-11,BRA,,,wikipedia-copa
+nt_bra,18,Flávio Conceição,MF,1974-06-13,BRA,,,wikipedia-copa
+nt_bra,19,Beto,MF,1975-01-07,BRA,,,wikipedia-copa
+nt_bra,20,Christian,FW,1975-04-23,BRA,,,wikipedia-copa
+nt_bra,21,Ronaldinho,FW,1980-03-21,BRA,,,wikipedia-copa
+nt_bra,22,Zé Roberto,MF,1974-07-06,BRA,,,wikipedia-copa
+nt_arg,1,Germán Burgos,GK,1969-04-16,ARG,,,wikipedia-copa
+nt_arg,2,Roberto Ayala,DF,1973-04-14,ARG,,,wikipedia-copa
+nt_arg,3,Juan Pablo Sorín,DF,1976-05-05,ARG,,,wikipedia-copa
+nt_arg,4,Hugo Ibarra,DF,1974-04-01,ARG,,,wikipedia-copa
+nt_arg,5,Diego Simeone,MF,1970-04-28,ARG,,,wikipedia-copa
+nt_arg,6,Walter Samuel,DF,1978-03-23,ARG,,,wikipedia-copa
+nt_arg,7,Guillermo Barros Schelotto,FW,1973-05-04,ARG,,,wikipedia-copa
+nt_arg,8,Javier Zanetti,DF,1973-08-10,ARG,,,wikipedia-copa
+nt_arg,9,Martín Palermo,FW,1973-11-07,ARG,,,wikipedia-copa
+nt_arg,10,Ariel Ortega,FW,1974-03-04,ARG,,,wikipedia-copa
+nt_arg,11,Gustavo Adrián López,MF,1973-04-13,ARG,,,wikipedia-copa
+nt_arg,12,Albano Bizzarri,GK,1977-11-09,ARG,,,wikipedia-copa
+nt_arg,13,Nelson Vivas,DF,1969-10-18,ARG,,,wikipedia-copa
+nt_arg,14,Mauricio Pochettino,DF,1972-03-02,ARG,,,wikipedia-copa
+nt_arg,15,Eduardo Berizzo,DF,1969-11-13,ARG,,,wikipedia-copa
+nt_arg,16,Andrés Guglielminpietro,MF,1974-04-10,ARG,,,wikipedia-copa
+nt_arg,17,Claudio Husaín,MF,1974-11-20,ARG,,,wikipedia-copa
+nt_arg,18,Diego Cagna,MF,1970-04-19,ARG,,,wikipedia-copa
+nt_arg,19,José Luis Calderón,FW,1970-10-24,ARG,,,wikipedia-copa
+nt_arg,20,Pablo Aimar,MF,1979-11-03,ARG,,,wikipedia-copa
+nt_arg,21,Kily González,MF,1974-08-04,ARG,,,wikipedia-copa
+nt_arg,22,Juan Román Riquelme,MF,1978-06-24,ARG,,,wikipedia-copa

@@ -13,7 +13,8 @@ const STAT_KEYS: readonly (keyof PlayerStats)[] = [
 
 export class TeamRepository {
   private index: Promise<WorldIndex> | null = null;
-  private readonly leagues = new Map<string, Promise<TeamData[]>>();
+  /** Файлы составов по пути: лиги и сборные конфедераций. */
+  private readonly files = new Map<string, Promise<TeamData[]>>();
 
   constructor(private readonly base: string, private readonly signal?: AbortSignal) {}
 
@@ -31,19 +32,23 @@ export class TeamRepository {
 
   /** Команды лиги с составами; повторный вызов берёт из кэша. */
   loadLeague(leagueId: string): Promise<TeamData[]> {
-    let league = this.leagues.get(leagueId);
-    if (!league) {
-      league = this.fetchJson(`leagues/${encodeURIComponent(leagueId)}.json`).then((raw) => {
+    return this.loadTeams(`leagues/${encodeURIComponent(leagueId)}.json`);
+  }
+
+  private loadTeams(path: string): Promise<TeamData[]> {
+    let file = this.files.get(path);
+    if (!file) {
+      file = this.fetchJson(path).then((raw) => {
         const teams = (raw as { teams?: unknown })?.teams;
-        if (!Array.isArray(teams)) throw new Error(`${leagueId}: нет списка команд`);
+        if (!Array.isArray(teams)) throw new Error(`${path}: нет списка команд`);
         return (teams as TeamData[]).filter((team) => team.rosterStatus !== 'pending_import').map(check);
       }).catch((error: unknown) => {
-        this.leagues.delete(leagueId);
+        this.files.delete(path);
         throw error;
       });
-      this.leagues.set(leagueId, league);
+      this.files.set(path, file);
     }
-    return league;
+    return file;
   }
 
   async summary(teamId: string): Promise<TeamSummary> {
@@ -55,9 +60,17 @@ export class TeamRepository {
   /** Команда с составом. Бросает, если её нет или состав ещё не импортирован. */
   async loadTeam(teamId: string): Promise<TeamData> {
     const { leagueId } = await this.summary(teamId);
-    const team = leagueId === null ? undefined : (await this.loadLeague(leagueId)).find((t) => t.id === teamId);
+    const teams = leagueId === null ? await this.loadNational(teamId) : await this.loadLeague(leagueId);
+    const team = teams.find((t) => t.id === teamId);
     if (!team) throw new Error(`Состав ${teamId} ещё не импортирован`);
     return team;
+  }
+
+  /** Сборные лежат по файлу на конфедерацию. */
+  private async loadNational(teamId: string): Promise<TeamData[]> {
+    const found = (await this.loadIndex()).nationalTeams.find((team) => team.id === teamId);
+    if (!found) throw new Error(`Нет сборной ${teamId}`);
+    return this.loadTeams(`national/${found.confederation.toLowerCase()}.json`);
   }
 
   private async fetchJson(path: string): Promise<unknown> {

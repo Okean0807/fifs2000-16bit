@@ -1,4 +1,151 @@
 team_id,number,name,position,birth_date,nationality,apps,goals,source
+it_bari,1,Francesco Mancini,GK,1968-10-10,,,,footballsquads
+it_bari,2,Luigi Garzya,DF,1969-07-07,,,,footballsquads
+it_bari,3,Alessandro del Grosso,DF,1972-08-27,,,,footballsquads
+it_bari,4,Gaetano De Rosa,DF,1973-05-10,,,,footballsquads
+it_bari,5,Michael Madsen,DF,1974-01-24,,,,footballsquads
+it_bari,6,Matteo Ferrari,DF,1979-12-05,,,,footballsquads
+it_bari,7,Grégory Campi,MF,1976-02-24,,,,footballsquads
+it_bari,8,Daniel Andersson,MF,1977-08-28,SWE,,,footballsquads
+it_bari,9,Yksel Osmanovski,FW,1977-02-24,SWE,,,footballsquads
+it_bari,10,Michele Marcolini,MF,1975-10-02,,,,footballsquads
+it_bari,11,Phil Masinga,FW,1969-06-28,,,,footballsquads
+it_bari,12,Giovanni Indiveri,GK,1974-09-29,,,,footballsquads
+it_bari,13,Duccio Innocenti,DF,1975-09-20,,,,footballsquads
+it_bari,14,Davide Olivares,MF,1971-06-21,,,,footballsquads
+it_bari,15,Antonio Bellavista,MF,1977-11-19,,,,footballsquads
+it_bari,16,Antonio Lafortezza,MF,1982-04-01,,,,footballsquads
+it_bari,17,Simone Perrotta,MF,1977-09-17,,,,footballsquads
+it_bari,18,Antonio Cassano,FW,1982-07-12,,,,footballsquads
+it_bari,19,Raphael Ndukwe Chukwu,FW,1978-07-22,,,,footballsquads
+it_bari,20,Jaime Valdes Zapata,FW,1981-06-11,,,,footballsquads
+it_bari,21,Rodolfo Giorgetti,MF,1971-08-19,,,,footballsquads
+it_bari,22,Diego Markic,DF,1977-01-09,,,,footballsquads
+it_bari,23,Pascual Renato De Gregorio,FW,1972-03-05,,,,footballsquads
+it_bari,24,Gionatha Spinesi,FW,1978-03-08,,,,footballsquads
+it_bari,25,Mattia Collauto,FW,1973-11-10,,,,footballsquads
+it_bari,26,Hugo Ennynnaya,FW,1981-05-08,,,,footballsquads
+it_bari,27,Lorenzo Sibilano,DF,1978-07-10,,,,footballsquads
+it_bari,28,Rachid Neqrouz,DF,1972-04-10,,,,footballsquads
+it_bari,30,Attilio Gregori,GK,1965-10-04,,,,footballsquads
+it_bari,31,Miguel Guerrero,FW,1967-09-07,,,,footballsquads
+it_bologna,1,Gianluca Pagliuca,GK,1966-12-18,,,,footballsquads
+it_bologna,2,Giovanni Bia,DF,1968-10-24,,,,footballsquads
+it_bologna,3,Michele Paramatti,DF,1968-03-10,,,,footballsquads
+it_bologna,4,Jose Ze Elias,MF,1976-09-25,,,,footballsquads
+it_bologna,5,Giancarlo Marocchi,MF,1965-07-04,,,,footballsquads
+it_bologna,6,Massimo Tarantino,DF,1971-05-20,,,,footballsquads
+it_bologna,7,Carlo Nervo,MF,1971-10-29,,,,footballsquads
+it_bologna,8,Klas Ingesson,MF,1968-08-20,,,,footballsquads
+it_bologna,9,Nicola Ventola,FW,1978-05-24,,,,footballsquads
+it_bologna,10,Giuseppe Signori,FW,1968-02-17,,,,footballsquads
+it_bologna,11,Igor Kolyvanov,FW,1968-03-06,,,,footballsquads
+it_bologna,13,Nicola Boselli,DF,1972-12-07,,,,footballsquads
+it_bologna,14,Alessandro Gamberini,DF,1981-08-27,,,,footballsquads
+it_bologna,15,Eriberto da Conceição,MF,1979-01-21,,,,footballsquads
+it_bologna,16,Giulio Falcone,DF,1974-05-31,,,,footballsquads
+it_bologna,17,Paolo Orlandoni,GK,1972-08-12,,,,footballsquads
+it_bologna,18,Davide Fontolan,FW,1966-02-24,,,,footballsquads
+it_bologna,19,Massimo Paganin,DF,1970-07-19,,,,footballsquads
+it_bologna,20,Pierre Womé,DF,1979-03-26,,,,footballsquads
+it_bologna,21,Jonatan Binotto,MF,1975-09-08,,,,footballsquads
+it_bologna,22,Andrea Ferrari,GK,1977-06-15,,,,footballsquads
+it_bologna,23,Alessandro Dal Canto,DF,1975-03-10,,,,footballsquads
+it_bologna,24,John Mensah,DF,1982-11-29,,,,footballsquads
+it_bologna,25,Roberto Goretti,MF,1976-05-28,,,,footballsquads
+it_bologna,26,Max Tonneto,DF,1974-11-18,,,,footballsquads
+it_bologna,27,Kennet Andersson,FW,1967-10-06,SWE,,,footballsquads
+it_bologna,28,Giovanni Piacentini,MF,1968-04-09,,,,footballsquads
+it_bologna,29,Marco Foschini,MF,1981-08-03,,,,footballsquads
+it_bologna,30,Cristian Zaccardo,DF,1981-12-02,,,,footballsquads
+it_cagliari,1,Alessio Scarpi,GK,1973-04-19,,,,footballsquads
+it_cagliari,2,Nicola Diliso,DF,1974-10-10,,,,footballsquads
+it_cagliari,3,Gianluca Grassadonia,DF,1972-05-20,,,,footballsquads
+it_cagliari,4,Matteo Villa,DF,1970-01-23,,,,footballsquads
+it_cagliari,5,Gianni Cavezzi,MF,1969-08-07,,,,footballsquads
+it_cagliari,6,Diego Luis Lopez,DF,1974-08-22,,,,footballsquads
+it_cagliari,7,Jason Nono Mayelé,MF,1976-01-04,,,,footballsquads
+it_cagliari,8,Tiziano de Patre,MF,1968-12-18,,,,footballsquads
+it_cagliari,9,Patrick Mboma,FW,1970-11-15,,,,footballsquads
+it_cagliari,10,Fabian O'Neill,MF,1973-10-14,,,,footballsquads
+it_cagliari,11,Daniele Conti,MF,1979-01-09,,,,footballsquads
+it_cagliari,12,Maurizio Franzone,GK,1969-05-25,,,,footballsquads
+it_cagliari,13,Fabio Macellari,DF,1974-08-23,,,,footballsquads
+it_cagliari,14,Daniele Berretta,MF,1972-03-08,,,,footballsquads
+it_cagliari,15,Jonathan Zebina,DF,1978-07-19,,,,footballsquads
+it_cagliari,18,Nelson Abeijon,DF,1973-07-21,,,,footballsquads
+it_cagliari,19,Raffaele Ametrano,MF,1973-02-15,,,,footballsquads
+it_cagliari,20,Giovanni Sulcis,MF,1975-06-17,,,,footballsquads
+it_cagliari,21,Bernardo Corradi,FW,1976-03-30,,,,footballsquads
+it_cagliari,22,Christian Chessari,GK,1981-08-24,,,,footballsquads
+it_cagliari,24,François Modesto,DF,1978-08-19,,,,footballsquads
+it_cagliari,25,Moustapha Keita,DF,1980-05-11,,,,footballsquads
+it_cagliari,26,Emiliano Melis,MF,1979-03-03,,,,footballsquads
+it_cagliari,27,Davide Carrus,MF,1979-03-19,,,,footballsquads
+it_cagliari,28,Giovanni Soro,MF,1980-08-08,,,,footballsquads
+it_cagliari,29,David Suazo,FW,1979-11-10,,,,footballsquads
+it_cagliari,30,Luis Oliveira,FW,1969-03-24,,,,footballsquads
+it_cagliari,36,Stefano Bianconi,DF,1968-12-31,,,,footballsquads
+it_fiorentina,1,Francesco Toldo,GK,1971-12-02,ITA,,,footballsquads
+it_fiorentina,2,Tomáš Řepka,DF,1974-01-02,CZE,,,footballsquads
+it_fiorentina,3,Moreno Torricelli,DF,1970-01-23,,,,footballsquads
+it_fiorentina,4,Daniele Adani,DF,1974-07-10,,,,footballsquads
+it_fiorentina,5,Pasquale Padalino,DF,1972-07-26,,,,footballsquads
+it_fiorentina,6,Aldo Firicano,DF,1967-03-12,,,,footballsquads
+it_fiorentina,7,Guillermo Amor,MF,1967-12-04,,,,footballsquads
+it_fiorentina,8,Pedrag Mijatovic,FW,1969-01-19,,,,footballsquads
+it_fiorentina,9,Gabriel Batistuta,FW,1969-02-01,,,,footballsquads
+it_fiorentina,10,Rui Costa,MF,1972-03-29,PRT,,,footballsquads
+it_fiorentina,11,Fabio Rossitto,MF,1971-09-21,,,,footballsquads
+it_fiorentina,12,Giuseppe Taglialatela,GK,1969-01-02,,,,footballsquads
+it_fiorentina,13,Luigi Pagliuca,DF,1979-08-29,,,,footballsquads
+it_fiorentina,14,Sandro Cois,MF,1972-06-09,,,,footballsquads
+it_fiorentina,15,Paul Okon,MF,1972-04-05,,,,footballsquads
+it_fiorentina,16,Angelo Di Livio,MF,1966-07-26,ITA,,,footballsquads
+it_fiorentina,17,Jörg Heinrich,DF,1969-12-06,,,,footballsquads
+it_fiorentina,18,Abel Balbo,FW,1966-06-01,,,,footballsquads
+it_fiorentina,19,Christian Amoroso,MF,1976-10-22,,,,footballsquads
+it_fiorentina,20,Enrico Chiesa,FW,1970-12-29,,,,footballsquads
+it_fiorentina,21,Mauro Bressan,MF,1971-01-05,,,,footballsquads
+it_fiorentina,22,Gianmatteo Mareggini,GK,1967-01-08,,,,footballsquads
+it_fiorentina,23,Alessandro Pierini,DF,1973-03-22,,,,footballsquads
+it_fiorentina,27,Andrea Tarozzi,DF,1973-10-17,,,,footballsquads
+it_fiorentina,31,Riccardo Taddei,FW,1980-09-05,,,,footballsquads
+it_fiorentina,32,Marco Mugnaini,MF,1981-03-11,,,,footballsquads
+it_fiorentina,33,Simone Pelanti,MF,1981-01-22,,,,footballsquads
+it_fiorentina,34,Mattia Passarini,GK,1980-07-29,,,,footballsquads
+it_fiorentina,35,Roberto Musso,MF,1980-06-17,,,,footballsquads
+it_fiorentina,36,Giacomo Bonora,MF,1980-02-11,,,,footballsquads
+it_fiorentina,37,Georgios Vakouftsis,FW,1980-01-30,,,,footballsquads
+it_inter,1,Angelo Peruzzi,GK,1970-02-16,,,,footballsquads
+it_inter,2,Christian Panucci,DF,1973-04-12,,,,footballsquads
+it_inter,3,Francesco Colonnese,DF,1971-08-10,,,,footballsquads
+it_inter,4,Javier Zanetti,DF,1973-08-10,ARG,,,footballsquads
+it_inter,5,Laurent Blanc,DF,1965-11-19,FRA,,,footballsquads
+it_inter,6,Michele Serena,DF,1970-03-10,,,,footballsquads
+it_inter,7,Francesco Moriero,MF,1969-03-31,,,,footballsquads
+it_inter,8,Vladimir Jugović,MF,1969-08-30,YUG,,,footballsquads
+it_inter,9,Ronaldo,FW,1976-09-22,BRA,,,footballsquads
+it_inter,10,Roberto Baggio,FW,1967-02-18,,,,footballsquads
+it_inter,11,Salvatore Fresi,DF,1973-01-16,,,,footballsquads
+it_inter,12,Giorgio Frezzolini,GK,1976-01-21,,,,footballsquads
+it_inter,13,Dario Simic,DF,1975-11-12,,,,footballsquads
+it_inter,14,Clarence Seedorf,MF,1976-04-01,NLD,,,footballsquads
+it_inter,15,Benoît Cauet,MF,1969-05-02,,,,footballsquads
+it_inter,16,Adrian Mutu,FW,1979-01-08,ROU,,,footballsquads
+it_inter,17,Cyril Domoraud,DF,1971-07-22,,,,footballsquads
+it_inter,18,Iván Zamorano,FW,1967-01-18,,,,footballsquads
+it_inter,19,Nello Russo,FW,1981-05-11,,,,footballsquads
+it_inter,20,Álvaro Recoba,FW,1976-03-13,,,,footballsquads
+it_inter,21,Ivan Córdoba,DF,1976-08-11,,,,footballsquads
+it_inter,22,Fabrizio Ferron,GK,1965-09-05,,,,footballsquads
+it_inter,23,Luigi Di Biagio,MF,1971-06-03,ITA,,,footballsquads
+it_inter,25,Martin Rivas,DF,1977-02-10,,,,footballsquads
+it_inter,26,Carlo Raffaele Trezzi,MF,1982-05-31,,,,footballsquads
+it_inter,28,Giuseppe Imburgia,MF,1980-05-01,,,,footballsquads
+it_inter,29,Antonio Guarino,MF,1981-01-05,,,,footballsquads
+it_inter,31,Grigoris Georgatos,DF,1972-10-31,,,,footballsquads
+it_inter,32,Christian Vieri,FW,1973-07-12,,,,footballsquads
 it_juventus,1,Edwin van der Sar,GK,1970-10-29,NLD,,,footballsquads
 it_juventus,2,Ciro Ferrera,DF,1967-02-11,,,,footballsquads
 it_juventus,3,Zoran Mirković,DF,1971-09-21,YUG,,,footballsquads
@@ -29,3 +176,335 @@ it_juventus,31,Luigi Lavecchia,MF,1981-08-25,ITA,,,footballsquads
 it_juventus,32,Vito Redavid,MF,1981-02-07,,,,footballsquads
 it_juventus,33,Andrea Gasbarroni,FW,1981-08-06,,,,footballsquads
 it_juventus,34,Andréa D'Amico,GK,1981-03-16,,,,footballsquads
+it_lazio,1,Luca Marchegiani,GK,1966-02-22,,,,footballsquads
+it_lazio,2,Paolo Negro,DF,1972-04-16,ITA,,,footballsquads
+it_lazio,3,Stefano Di Fiordo,DF,1980-02-05,,,,footballsquads
+it_lazio,4,Dario Marcolin,MF,1971-10-28,,,,footballsquads
+it_lazio,5,Giuseppe Favalli,DF,1972-01-08,,,,footballsquads
+it_lazio,6,Roberto Sensini,DF,1966-10-12,,,,footballsquads
+it_lazio,7,Sérgio Conceição,MF,1974-11-15,PRT,,,footballsquads
+it_lazio,8,Alen Bokšić,FW,1970-01-21,,,,footballsquads
+it_lazio,9,Marcelo Salas,FW,1974-12-24,,,,footballsquads
+it_lazio,10,Roberto Mancini,FW,1964-11-27,,,,footballsquads
+it_lazio,11,Siniša Mihajlović,DF,1969-02-20,YUG,,,footballsquads
+it_lazio,12,Emanuele Concetti,GK,1978-06-03,,,,footballsquads
+it_lazio,13,Alessandro Nesta,DF,1976-03-19,ITA,,,footballsquads
+it_lazio,14,Diego Simeone,MF,1970-04-28,ARG,,,footballsquads
+it_lazio,15,Giuseppe Pancaro,DF,1971-08-26,,,,footballsquads
+it_lazio,16,Attilio Lombardo,MF,1966-01-06,,,,footballsquads
+it_lazio,17,Guerino Gottardi,DF,1970-12-18,,,,footballsquads
+it_lazio,18,Pavel Nedvěd,MF,1972-08-30,CZE,,,footballsquads
+it_lazio,20,Dejan Stankovic,MF,1978-09-11,YUG,,,footballsquads
+it_lazio,21,Simone Inzaghi,FW,1976-04-05,,,,footballsquads
+it_lazio,22,Marco Ballotta,GK,1964-04-03,,,,footballsquads
+it_lazio,23,Juan Sebastian Veron,MF,1975-03-09,,,,footballsquads
+it_lazio,24,Manuel Fernando Couto,DF,1969-08-02,,,,footballsquads
+it_lazio,25,Matias Jesus Almeyda,MF,1973-12-21,,,,footballsquads
+it_lazio,26,Gasperino Cinelli,FW,1982-01-03,,,,footballsquads
+it_lazio,27,Giampiero Pinzi,MF,1981-03-11,,,,footballsquads
+it_lazio,28,Luca Mondini,GK,1970-02-25,,,,footballsquads
+it_lazio,33,Fabrizio Ravanelli,FW,1968-12-11,,,,footballsquads
+it_lecce,1,Antonio Chimenti,GK,1970-06-30,,,,footballsquads
+it_lecce,2,Juarez De Souza,DF,1973-09-25,,,,footballsquads
+it_lecce,3,Gianluca Colonnello,DF,1973-02-08,,,,footballsquads
+it_lecce,4,Luigi Piangerelli,MF,1973-10-19,,,,footballsquads
+it_lecce,5,Alberto Savino,DF,1973-09-01,,,,footballsquads
+it_lecce,6,Martino Traversa,DF,1974-02-06,,,,footballsquads
+it_lecce,7,David Sesa,FW,1973-07-10,,,,footballsquads
+it_lecce,8,Alessandro Conticchio,MF,1974-01-19,,,,footballsquads
+it_lecce,9,Cristiano Lucarelli,FW,1975-10-04,,,,footballsquads
+it_lecce,10,Francisco Lima,MF,1971-04-17,,,,footballsquads
+it_lecce,11,Emiliano Biliotti,FW,1974-09-30,,,,footballsquads
+it_lecce,12,Massimo Lotti,GK,1969-03-07,,,,footballsquads
+it_lecce,14,Mirco Sadotti,DF,1975-05-18,,,,footballsquads
+it_lecce,15,Jorge Casanova,MF,1976-07-26,,,,footballsquads
+it_lecce,16,Claudio Bonomi,MF,1972-12-28,,,,footballsquads
+it_lecce,18,Francesco Marino,FW,1970-12-26,,,,footballsquads
+it_lecce,19,Riccardo Maspero,MF,1970-02-19,,,,footballsquads
+it_lecce,20,Giacomo Cipriani,FW,1980-10-28,,,,footballsquads
+it_lecce,22,Domenico Di Carlo,MF,1964-03-23,,,,footballsquads
+it_lecce,23,William Viali,DF,1974-11-16,,,,footballsquads
+it_lecce,24,Christian Cimarelli,MF,1975-11-06,,,,footballsquads
+it_lecce,25,Ivan Aiardi,GK,1971-01-16,,,,footballsquads
+it_lecce,26,Mark Edusei,MF,1976-09-29,,,,footballsquads
+it_lecce,27,Matteo Pivotto,DF,1974-09-05,,,,footballsquads
+it_lecce,28,Marco De Braco,DF,1979-01-07,,,,footballsquads
+it_lecce,30,David Balleri,DF,1969-03-28,,,,footballsquads
+it_lecce,31,Giovanni De Toma,DF,1980-10-29,,,,footballsquads
+it_lecce,35,Fabrizio Lorieri,GK,1964-02-11,,,,footballsquads
+it_milan,1,Sebastiano Rossi,GK,1964-07-20,,,,footballsquads
+it_milan,2,Thomas Helveg,DF,1971-06-24,DNK,,,footballsquads
+it_milan,3,Paolo Maldini,DF,1968-06-26,ITA,,,footballsquads
+it_milan,4,Demetrio Albertini,MF,1971-08-23,ITA,,,footballsquads
+it_milan,5,Alessandro Costacurta,DF,1966-04-24,,,,footballsquads
+it_milan,7,Andriy Shevchenko,FW,1976-09-29,,,,footballsquads
+it_milan,8,Gennaro Gattuso,MF,1978-01-09,,,,footballsquads
+it_milan,10,Zvonimir Boban,MF,1968-10-08,,,,footballsquads
+it_milan,12,Christian Abbiati,GK,1977-07-08,ITA,,,footballsquads
+it_milan,13,Taribo West,DF,1974-03-26,,,,footballsquads
+it_milan,14,Roberto Ayala,DF,1973-04-12,ARG,,,footballsquads
+it_milan,15,Diego De Ascentis,MF,1976-07-31,,,,footballsquads
+it_milan,18,Leonardo,MF,1969-09-05,,,,footballsquads
+it_milan,19,José Chamot,DF,1969-05-17,,,,footballsquads
+it_milan,20,Oliver Bierhoff,FW,1968-05-01,DEU,,,footballsquads
+it_milan,21,Federico Giunti,MF,1971-08-06,,,,footballsquads
+it_milan,22,Roberto Colombo,GK,1975-08-24,,,,footballsquads
+it_milan,23,Massimo Ambrosini,MF,1977-05-29,ITA,,,footballsquads
+it_milan,24,Andreas Guglielminpietro,MF,1974-04-14,,,,footballsquads
+it_milan,26,Luigi Sala,DF,1974-02-21,,,,footballsquads
+it_milan,27,Serginho,DF,1971-06-27,BRA,,,footballsquads
+it_milan,28,Fabricio Coloccini,DF,1982-01-22,,,,footballsquads
+it_milan,30,Mattia Graffiedi,FW,1980-05-26,,,,footballsquads
+it_milan,31,Lorenzo Rossetti,MF,1980-07-01,,,,footballsquads
+it_milan,32,Andrea Rabito,FW,1980-05-11,,,,footballsquads
+it_milan,33,Mohammed Aliyu Datti,FW,1982-03-14,,,,footballsquads
+it_milan,36,Michele Ferri,DF,1981-05-28,,,,footballsquads
+it_milan,40,Valerio Fiori,GK,1969-04-27,,,,footballsquads
+it_milan,41,José Mari,FW,1978-12-10,,,,footballsquads
+it_parma,1,Gianluigi Buffon,GK,1978-01-28,,,,footballsquads
+it_parma,2,Luigi Sartor,DF,1975-01-30,,,,footballsquads
+it_parma,3,Antonio Benarrivo,DF,1968-08-21,,,,footballsquads
+it_parma,4,Roberto Breda,MF,1969-10-21,,,,footballsquads
+it_parma,5,Ousmane Dabo,MF,1977-02-08,,,,footballsquads
+it_parma,6,Saliou Lassissi,DF,1978-08-15,,,,footballsquads
+it_parma,7,Diego Fuser,MF,1968-11-11,,,,footballsquads
+it_parma,8,Dino Baggio,MF,1971-07-24,,,,footballsquads
+it_parma,9,Hernan Crespo,FW,1975-07-05,,,,footballsquads
+it_parma,10,Ariel Ortega,FW,1974-03-04,ARG,,,footballsquads
+it_parma,11,Marcio Amoroso,FW,1974-07-05,,,,footballsquads
+it_parma,12,Matteo Guardalben,GK,1974-06-05,,,,footballsquads
+it_parma,13,Mario Stanic,MF,1972-04-10,,,,footballsquads
+it_parma,14,Alain Boghossian,MF,1970-10-27,,,,footballsquads
+it_parma,15,Raffaele Longo,MF,1977-09-06,,,,footballsquads
+it_parma,16,Paulo Sousa,MF,1970-08-30,PRT,,,footballsquads
+it_parma,17,Fabio Cannavaro,DF,1973-09-13,ITA,,,footballsquads
+it_parma,18,Giampiero Maini,MF,1971-09-29,,,,footballsquads
+it_parma,19,Stefano Torrisi,DF,1971-05-07,,,,footballsquads
+it_parma,20,Marco Di Vaio,FW,1976-07-15,,,,footballsquads
+it_parma,21,Lilian Thuram,DF,1972-01-01,FRA,,,footballsquads
+it_parma,22,Davide Micillo,GK,1971-04-17,,,,footballsquads
+it_parma,23,Davide Zoboli,DF,1981-10-08,,,,footballsquads
+it_parma,24,Paolo Vanoli,DF,1972-08-12,,,,footballsquads
+it_parma,25,Johan Walem,MF,1972-02-01,BEL,,,footballsquads
+it_parma,26,Johnnier Montaño,FW,1983-01-14,,,,footballsquads
+it_parma,28,Paolo Cannavaro,DF,1981-06-26,,,,footballsquads
+it_parma,29,Jorge Bolaño,MF,1977-04-24,,,,footballsquads
+it_parma,32,Manuel Saccani,MF,1982-07-05,,,,footballsquads
+it_perugia,1,Andrea Mazzantini,GK,1968-07-11,,,,footballsquads
+it_perugia,2,Daniele Daino,DF,1979-09-08,,,,footballsquads
+it_perugia,3,Mauro Milanese,DF,1971-09-17,,,,footballsquads
+it_perugia,4,Renato Olive,MF,1971-04-06,,,,footballsquads
+it_perugia,5,Alessandro Melli,FW,1969-12-11,,,,footballsquads
+it_perugia,6,Alessandro Calori,DF,1966-08-29,,,,footballsquads
+it_perugia,8,Massimiliano Esposito,MF,1972-05-27,,,,footballsquads
+it_perugia,9,Nicola Amoruso,FW,1974-08-29,,,,footballsquads
+it_perugia,10,Giovanni Tedesco,MF,1972-05-13,,,,footballsquads
+it_perugia,11,Milan Rapaić,MF,1973-08-16,,,,footballsquads
+it_perugia,12,Angelo Pagotto,GK,1973-11-21,,,,footballsquads
+it_perugia,13,Roberto Ripa,DF,1967-10-29,,,,footballsquads
+it_perugia,14,Hilario,DF,1974-05-15,,,,footballsquads
+it_perugia,15,Claudio Rivalta,DF,1978-06-30,,,,footballsquads
+it_perugia,16,Dani Garcia,FW,1979-01-27,,,,footballsquads
+it_perugia,17,Mladen Rakić,GK,,,,,footballsquads
+it_perugia,18,Pierpaolo Bisoli,MF,1966-11-20,,,,footballsquads
+it_perugia,19,Sean Sogliano,DF,1971-02-28,,,,footballsquads
+it_perugia,20,Hector Tapia,FW,1977-09-30,,,,footballsquads
+it_perugia,21,Sergio Quinto Campolo,MF,1972-03-04,,,,footballsquads
+it_perugia,22,Marco Capparella,MF,1975-03-24,,,,footballsquads
+it_perugia,23,Marco Materazzi,DF,1973-08-19,,,,footballsquads
+it_perugia,25,Ibrahim Ba,MF,1973-11-12,,,,footballsquads
+it_perugia,26,Massimiliano Cappioli,MF,1968-01-17,,,,footballsquads
+it_perugia,27,Salvatore Monaco,DF,1972-12-28,,,,footballsquads
+it_perugia,28,Dmitri Alenitchev,MF,1972-10-20,,,,footballsquads
+it_perugia,29,Giovanni Proietti,GK,1977-07-27,,,,footballsquads
+it_perugia,30,Giorgio Sterchele,GK,1970-01-08,,,,footballsquads
+it_piacenza,1,Flavio Roma,GK,1974-06-21,,,,footballsquads
+it_piacenza,2,Gianluca Lamacchi,DF,1972-01-28,,,,footballsquads
+it_piacenza,3,Cleto Polonia,DF,1968-04-09,,,,footballsquads
+it_piacenza,4,Sandro Mazzola,MF,1969-06-15,,,,footballsquads
+it_piacenza,5,Pietro Vierchowod,DF,1959-04-06,,,,footballsquads
+it_piacenza,6,Alessandro Lucarelli,DF,1977-07-22,,,,footballsquads
+it_piacenza,7,Massimo Rastelli,FW,1968-12-27,,,,footballsquads
+it_piacenza,8,Paolo Cristallini,MF,1971-09-20,,,,footballsquads
+it_piacenza,11,Ruggiero Rizzitelli,FW,1967-09-02,,,,footballsquads
+it_piacenza,12,Michele Nicoletti,GK,1977-04-08,,,,footballsquads
+it_piacenza,13,Alberto Gilardino,FW,1982-07-05,,,,footballsquads
+it_piacenza,14,Renato Buso,FW,1969-12-19,,,,footballsquads
+it_piacenza,15,Daniele Delli Carri,DF,1971-09-18,,,,footballsquads
+it_piacenza,16,Giordano Caini,DF,1969-03-28,,,,footballsquads
+it_piacenza,17,Stefano Morrone,MF,1978-10-26,,,,footballsquads
+it_piacenza,18,Stefano Sacchetti,DF,1972-08-10,,,,footballsquads
+it_piacenza,19,Francesco Zerbini,FW,1979-10-26,,,,footballsquads
+it_piacenza,20,Gianpetro Piovani,FW,1968-06-12,,,,footballsquads
+it_piacenza,21,Gianpaolo Manighetti,DF,1969-01-24,,,,footballsquads
+it_piacenza,22,Davide Bagnacani,GK,1980-01-08,,,,footballsquads
+it_piacenza,23,Arturo Di Napoli,FW,1974-04-18,,,,footballsquads
+it_piacenza,24,Andrea Maccagni,DF,1980-05-09,,,,footballsquads
+it_piacenza,25,Andrea Tagliaferri,MF,1978-07-26,,,,footballsquads
+it_piacenza,26,Francesco Statuto,MF,1971-07-13,,,,footballsquads
+it_piacenza,27,Carmine Gautieri,MF,1970-07-20,,,,footballsquads
+it_piacenza,28,Francesco Zitolo,MF,1981-11-20,,,,footballsquads
+it_piacenza,29,Luigi Forlini,FW,1981-05-31,,,,footballsquads
+it_piacenza,30,Matteo Savioni,DF,1983-01-26,,,,footballsquads
+it_reggina,1,Massimo Taibi,GK,1970-02-08,,,,footballsquads
+it_reggina,2,Mohamed Kallon,FW,1979-08-20,,,,footballsquads
+it_reggina,4,Jorge Vargas,DF,1976-02-08,,,,footballsquads
+it_reggina,5,Bruno Cirillo,DF,1977-03-21,,,,footballsquads
+it_reggina,6,Giovanni Morabito,DF,1978-08-28,,,,footballsquads
+it_reggina,8,Roberto Baronio,MF,1977-12-11,,,,footballsquads
+it_reggina,9,Alessandro Iannuzzi,FW,1975-10-09,,,,footballsquads
+it_reggina,10,Francesco Cozza,MF,1974-01-19,,,,footballsquads
+it_reggina,11,Davide Possanzini,FW,1976-02-09,,,,footballsquads
+it_reggina,12,Antonio Castelli,GK,1980-11-09,,,,footballsquads
+it_reggina,13,Giandomenico Mesto,MF,1982-05-25,,,,footballsquads
+it_reggina,14,Simone Giacchetta,DF,1969-07-28,,,,footballsquads
+it_reggina,15,Vladimiro Sbaglia,DF,1979-01-01,,,,footballsquads
+it_reggina,17,Salvatore Vicari,MF,1981-01-31,,,,footballsquads
+it_reggina,18,Paolo Foglio,DF,1975-09-08,,,,footballsquads
+it_reggina,19,Josef Oshadogan,DF,1976-06-27,,,,footballsquads
+it_reggina,20,Ezio Pietro Brevi,MF,1970-01-20,,,,footballsquads
+it_reggina,21,Lorenzo Stovini,DF,1976-11-24,,,,footballsquads
+it_reggina,22,Emanuele Belardi,GK,1977-10-09,,,,footballsquads
+it_reggina,23,Andrea Bernini,MF,1973-10-06,,,,footballsquads
+it_reggina,24,Riccardo Marrocolo,FW,1979-05-22,,,,footballsquads
+it_reggina,25,Serge Dié,MF,1977-10-04,,,,footballsquads
+it_reggina,27,Erjon Bogdani,FW,1977-04-14,,,,footballsquads
+it_reggina,28,Gustavo Enrique Reggi,FW,1973-05-28,,,,footballsquads
+it_reggina,29,Nenad Pralija,MF,1970-12-11,,,,footballsquads
+it_reggina,30,Andrea Pirlo,MF,1979-05-19,,,,footballsquads
+it_roma,1,Edoardo Domanico,GK,1981-05-27,,,,footballsquads
+it_roma,2,Cafu,DF,1970-06-19,BRA,,,footballsquads
+it_roma,3,Antônio Carlos Zago,DF,1969-03-18,,,,footballsquads
+it_roma,4,Cristiano Zanetti,MF,1977-04-14,,,,footballsquads
+it_roma,5,Marcos Assunção,MF,1976-07-25,,,,footballsquads
+it_roma,6,Aldair,DF,1965-11-30,,,,footballsquads
+it_roma,8,Hidetoshi Nakata,MF,1977-01-22,,,,footballsquads
+it_roma,9,Vincenzo Montella,FW,1974-06-18,ITA,,,footballsquads
+it_roma,10,Francesco Totti,FW,1976-09-27,ITA,,,footballsquads
+it_roma,11,Eusebio di Francesco,MF,1969-09-08,,,,footballsquads
+it_roma,12,Cristiano Lupatelli,GK,1978-06-21,,,,footballsquads
+it_roma,13,Emanuele Blasi,MF,1980-08-17,,,,footballsquads
+it_roma,16,Iván Tomic,MF,1976-01-05,,,,footballsquads
+it_roma,17,Damiano Tommasi,MF,1974-05-17,,,,footballsquads
+it_roma,18,Paolo Poggi,FW,1971-02-16,,,,footballsquads
+it_roma,19,Siarhiei Hurenka,DF,1972-09-30,,,,footballsquads
+it_roma,20,Amedeo Mangone,DF,1968-07-12,,,,footballsquads
+it_roma,21,Gaetano D'Agostino,FW,1982-01-03,,,,footballsquads
+it_roma,22,Francesco Antonioli,GK,1969-09-14,ITA,,,footballsquads
+it_roma,23,Alessandro Rinaldi,DF,1974-11-23,,,,footballsquads
+it_roma,24,Marco Delvecchio,FW,1973-04-07,ITA,,,footballsquads
+it_roma,26,Ednilson,MF,1982-09-25,,,,footballsquads
+it_roma,28,Maurizio Lanzaro,DF,1982-03-14,,,,footballsquads
+it_roma,30,Fabio Petruzzi,DF,1970-10-24,,,,footballsquads
+it_roma,32,Vincent Candela,DF,1973-10-24,FRA,,,footballsquads
+it_roma,33,Nesat Gülünoglu,FW,1979-01-04,,,,footballsquads
+it_roma,34,Marco Amelia,GK,1982-04-02,,,,footballsquads
+it_torino,1,Luca Pastine,GK,1971-02-01,,,,footballsquads
+it_torino,2,Gustavo Méndez,DF,1971-02-03,,,,footballsquads
+it_torino,3,Francesco Coco,DF,1977-01-08,,,,footballsquads
+it_torino,4,Alessandro Grandoni,DF,1977-07-22,,,,footballsquads
+it_torino,5,Roberto Maltagliati,DF,1969-04-07,,,,footballsquads
+it_torino,6,Mauro Bonomi,DF,1972-08-23,,,,footballsquads
+it_torino,7,Alejandro Escalona,DF,1979-08-14,,,,footballsquads
+it_torino,8,Gianluigi Lentini,FW,1969-03-27,,,,footballsquads
+it_torino,9,Marco Ferrante,FW,1971-02-04,,,,footballsquads
+it_torino,10,Massimo Brambilla,MF,1973-03-04,,,,footballsquads
+it_torino,11,Edoardo Artistico,FW,1969-06-16,,,,footballsquads
+it_torino,13,Fabio Pecchia,MF,1973-08-24,,,,footballsquads
+it_torino,14,Alessio Scarchilli,MF,1972-09-10,,,,footballsquads
+it_torino,15,Fabio Tricarico,MF,1969-11-27,,,,footballsquads
+it_torino,16,Massimo Ficcadenti,MF,1967-11-06,,,,footballsquads
+it_torino,17,Abdullah Fusseini,MF,1982-07-01,,,,footballsquads
+it_torino,18,Massimo Crippa,MF,1965-05-17,,,,footballsquads
+it_torino,19,Vincenzo Sommese,MF,1976-06-22,,,,footballsquads
+it_torino,20,Fabio Galante,DF,1973-11-20,,,,footballsquads
+it_torino,21,Ilija Ivić,FW,1971-02-17,,,,footballsquads
+it_torino,22,Alessandro Nista,GK,1965-07-10,,,,footballsquads
+it_torino,23,Andrea Silenzi,FW,1966-02-10,,,,footballsquads
+it_torino,24,Pinga,FW,1981-04-27,,,,footballsquads
+it_torino,25,Luca Bucci,GK,1969-03-13,,,,footballsquads
+it_torino,26,Krunoslav Jurčić,MF,1969-11-26,,,,footballsquads
+it_torino,27,Djibril Diawara,DF,1975-01-03,,,,footballsquads
+it_torino,28,Jacopo Mariani,DF,1982-08-04,,,,footballsquads
+it_torino,29,Gennaro Scarlato,MF,1977-05-03,,,,footballsquads
+it_torino,30,Lorenzo Minotti,DF,1967-02-08,,,,footballsquads
+it_torino,31,Luigi Panarelli,MF,1976-04-26,,,,footballsquads
+it_torino,32,Fabio Quagliarella,FW,1983-01-31,,,,footballsquads
+it_torino,33,Emanuele Calaiò,FW,1982-01-08,,,,footballsquads
+it_udinese,1,Luigi Turci,GK,1970-01-27,,,,footballsquads
+it_udinese,4,Valerio Bertotto,DF,1973-01-15,,,,footballsquads
+it_udinese,5,Andrea Sottil,DF,1974-01-04,,,,footballsquads
+it_udinese,6,Mohammed Gargo,MF,1975-06-19,,,,footballsquads
+it_udinese,7,Stefano Fiore,MF,1975-04-17,ITA,,,footballsquads
+it_udinese,8,Henry Van Der Vegt,MF,1972-02-18,,,,footballsquads
+it_udinese,9,Roberto Sosa,FW,1975-01-24,,,,footballsquads
+it_udinese,10,Tomas Locatelli,MF,1976-06-09,,,,footballsquads
+it_udinese,12,Olivier Renard,GK,1979-05-24,,,,footballsquads
+it_udinese,13,Regis Genaux,DF,1973-08-31,,,,footballsquads
+it_udinese,15,Marco Zanchi,DF,1977-04-15,,,,footballsquads
+it_udinese,16,Giuliano Giannichedda,MF,1974-09-21,,,,footballsquads
+it_udinese,17,Mauro Esposito,FW,1981-01-08,,,,footballsquads
+it_udinese,19,Martin Jørgensen,MF,1975-10-06,DNK,,,footballsquads
+it_udinese,20,Roberto Muzzi,FW,1971-09-21,,,,footballsquads
+it_udinese,21,Alberto,MF,1975-03-22,,,,footballsquads
+it_udinese,22,Morgan De Sanctis,GK,1977-03-26,,,,footballsquads
+it_udinese,23,Morten Bisgaard,MF,1974-06-25,DNK,,,footballsquads
+it_udinese,24,David Pizarro,MF,1979-09-09,,,,footballsquads
+it_udinese,25,Mauricio Pineda,MF,1975-07-13,,,,footballsquads
+it_udinese,27,Thomas Manfredini,DF,1980-05-27,,,,footballsquads
+it_udinese,28,Warley,FW,1978-02-13,,,,footballsquads
+it_udinese,29,Massimo Margiotta,FW,1977-07-27,,,,footballsquads
+it_udinese,30,Marco Zamboni,DF,1977-12-07,,,,footballsquads
+it_udinese,34,Abdoulaye Camara,DF,1980-01-02,,,,footballsquads
+it_udinese,35,Stephan Appiah,MF,1980-12-24,,,,footballsquads
+it_venezia,1,Michael Konsel,GK,1962-03-06,,,,footballsquads
+it_venezia,2,Daniele Carnasciali,DF,1966-09-06,,,,footballsquads
+it_venezia,4,Giuseppe Iachini,MF,1964-05-07,,,,footballsquads
+it_venezia,5,Gianluca Luppi,DF,1966-08-23,,,,footballsquads
+it_venezia,6,Simone Pavan,DF,1974-04-29,,,,footballsquads
+it_venezia,7,Hiroshi Nanami,MF,1972-11-28,,,,footballsquads
+it_venezia,8,Sergio Volpi,MF,1974-02-02,,,,footballsquads
+it_venezia,9,Filippo Maniero,FW,1972-09-11,,,,footballsquads
+it_venezia,10,Maurizio Ganz,FW,1968-10-13,,,,footballsquads
+it_venezia,11,Fabian Valtolina,MF,1971-06-10,,,,footballsquads
+it_venezia,12,Francesco Benussi,GK,1981-10-15,,,,footballsquads
+it_venezia,13,Tomislav Rukavina,MF,1974-10-14,,,,footballsquads
+it_venezia,14,Nicola Marangon,DF,1971-04-14,,,,footballsquads
+it_venezia,15,Ciro Ginestra,FW,1979-08-03,,,,footballsquads
+it_venezia,16,Mauro Bianchi,DF,1980-01-19,,,,footballsquads
+it_venezia,18,Fabio Bilica,DF,1979-04-01,,,,footballsquads
+it_venezia,19,Igor Budan,FW,1980-04-22,,,,footballsquads
+it_venezia,20,Pierluigi Orlandini,MF,1972-10-09,,,,footballsquads
+it_venezia,21,Runar Berg,MF,1970-10-07,,,,footballsquads
+it_venezia,22,Fabrizio Casazza,GK,1970-09-16,,,,footballsquads
+it_venezia,23,Emanuele Brioschi,DF,1975-06-23,,,,footballsquads
+it_venezia,24,Giuseppe Cardone,DF,1974-03-03,,,,footballsquads
+it_venezia,25,Robert Ibertsberger,DF,1977-01-20,,,,footballsquads
+it_venezia,26,Francesco Pedone,MF,1968-06-06,,,,footballsquads
+it_venezia,27,Stefano Bettarini,DF,1972-02-06,,,,footballsquads
+it_venezia,28,Bruno N'Gotty,DF,1971-06-10,,,,footballsquads
+it_venezia,29,Ruben Maldonado,DF,1979-04-25,,,,footballsquads
+it_verona,1,Graziano Battistini,GK,1970-09-30,,,,footballsquads
+it_verona,2,Aimo Diana,DF,1978-01-02,,,,footballsquads
+it_verona,3,Gianluca Falsini,DF,1975-10-02,,,,footballsquads
+it_verona,4,Marco Franceschetti,MF,1967-01-19,,,,footballsquads
+it_verona,5,Antonio Marasco,MF,1970-02-19,,,,footballsquads
+it_verona,6,Natale Gonnella,DF,1976-10-19,,,,footballsquads
+it_verona,7,Marco Giandebiaggi,MF,1969-02-01,,,,footballsquads
+it_verona,9,Michele Cossato,FW,1970-04-28,,,,footballsquads
+it_verona,10,Adailton,FW,1977-11-24,,,,footballsquads
+it_verona,11,Fabrizio Cammarata,FW,1975-08-30,,,,footballsquads
+it_verona,12,Gianluca Pegolo,GK,1981-03-25,,,,footballsquads
+it_verona,15,Vincenzo Italiano,MF,1977-12-10,,,,footballsquads
+it_verona,16,Giuseppe Anastasi,DF,1974-09-24,,,,footballsquads
+it_verona,17,Sebastien Frey,GK,1980-03-18,,,,footballsquads
+it_verona,19,Emiliano Salvetti,MF,1974-01-01,,,,footballsquads
+it_verona,20,Anthony Seric,DF,1979-01-15,,,,footballsquads
+it_verona,21,Leonardo Colucci,MF,1972-12-29,,,,footballsquads
+it_verona,23,Cristian Brocchi,MF,1976-01-30,,,,footballsquads
+it_verona,24,Giancarlo Filippini,DF,1968-12-27,,,,footballsquads
+it_verona,25,Alessandro Romano,MF,1969-09-29,,,,footballsquads
+it_verona,26,Luigi Apolloni,DF,1967-05-02,,,,footballsquads
+it_verona,27,Martino Melis,MF,1973-11-24,,,,footballsquads
+it_verona,29,Martin Laursen,DF,1977-07-26,DNK,,,footballsquads
+it_verona,33,Domenico Morfeo,MF,1976-01-16,,,,footballsquads

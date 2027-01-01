@@ -28,7 +28,8 @@
    "acc": 93,
    "pow": 97,
    "cur": 90
-  }
+  },
+  "shortName": "R_CARLOS"
  },
  "es_real_madrid:Fernando Hierro": {
   "rating": 86,
@@ -738,5 +739,651 @@
  },
  "de_ulm:Evans Wise": {
   "skinTone": "dark"
+ },
+ "*:David Beckham": {
+  "rating": 87,
+  "traits": [
+   "crosser",
+   "freeKick",
+   "curve_shot",
+   "playmaker"
+  ],
+  "hairColor": "fair",
+  "stats": {
+   "cur": 96,
+   "pas": 92
+  }
+ },
+ "*:Ryan Giggs": {
+  "rating": 87,
+  "traits": [
+   "speedster",
+   "dribbler",
+   "leftFooted",
+   "crosser"
+  ],
+  "hairColor": "black"
+ },
+ "*:Roy Keane": {
+  "rating": 86,
+  "traits": [
+   "captain",
+   "ballWinner",
+   "engine"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Paul Scholes": {
+  "rating": 85,
+  "traits": [
+   "playmaker",
+   "power_shot"
+  ],
+  "hairColor": "ginger"
+ },
+ "*:Jaap Stam": {
+  "rating": 86,
+  "traits": [
+   "aerial",
+   "ballWinner"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Dwight Yorke": {
+  "rating": 85,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Andrew Cole": {
+  "rating": 83,
+  "traits": [
+   "poacher",
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Thierry Henry": {
+  "rating": 89,
+  "traits": [
+   "speedster",
+   "dribbler"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved",
+  "stats": {
+   "spd": 95,
+   "acc": 94
+  }
+ },
+ "*:Dennis Bergkamp": {
+  "rating": 88,
+  "traits": [
+   "playmaker",
+   "curve_shot"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Patrick Vieira": {
+  "rating": 86,
+  "traits": [
+   "ballWinner",
+   "engine",
+   "aerial"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Marc Overmars": {
+  "rating": 85,
+  "traits": [
+   "speedster",
+   "dribbler"
+  ],
+  "hairColor": "brown"
+ },
+ "*:David Seaman": {
+  "rating": 84,
+  "traits": [
+   "penaltyStopper"
+  ],
+  "hairColor": "brown"
+ },
+ "*:Tony Adams": {
+  "rating": 83,
+  "traits": [
+   "captain",
+   "aerial",
+   "ballWinner"
+  ]
+ },
+ "*:Michael Owen": {
+  "rating": 86,
+  "traits": [
+   "speedster",
+   "poacher"
+  ],
+  "stats": {
+   "spd": 94,
+   "acc": 95
+  }
+ },
+ "*:Robbie Fowler": {
+  "rating": 83,
+  "traits": [
+   "poacher",
+   "leftFooted"
+  ]
+ },
+ "*:Alan Shearer": {
+  "rating": 87,
+  "traits": [
+   "captain",
+   "poacher",
+   "power_shot",
+   "aerial",
+   "penaltyTaker"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Sol Campbell": {
+  "rating": 84,
+  "traits": [
+   "aerial",
+   "ballWinner"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Gianfranco Zola": {
+  "rating": 85,
+  "traits": [
+   "dribbler",
+   "freeKick",
+   "curve_shot",
+   "playmaker"
+  ],
+  "hairColor": "black"
+ },
+ "*:Harry Kewell": {
+  "rating": 83,
+  "traits": [
+   "dribbler",
+   "leftFooted"
+  ]
+ },
+ "*:Rivaldo": {
+  "rating": 92,
+  "traits": [
+   "dribbler",
+   "freeKick",
+   "curve_shot",
+   "power_shot",
+   "leftFooted"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Luís Figo": {
+  "rating": 90,
+  "traits": [
+   "dribbler",
+   "crosser",
+   "playmaker"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black",
+  "shortName": "FIGO"
+ },
+ "*:Josep Guardiola": {
+  "rating": 86,
+  "traits": [
+   "playmaker",
+   "captain"
+  ],
+  "hairColor": "shaved",
+  "shortName": "GUARDIOLA"
+ },
+ "*:Patrick Kluivert": {
+  "rating": 86,
+  "traits": [
+   "poacher",
+   "aerial"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "*:Gaizka Mendieta": {
+  "rating": 87,
+  "traits": [
+   "engine",
+   "playmaker",
+   "penaltyTaker"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Claudio López": {
+  "rating": 84,
+  "traits": [
+   "speedster",
+   "poacher"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Santiago Cañizares": {
+  "rating": 85,
+  "traits": [
+   "penaltyStopper"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Roy Makaay": {
+  "rating": 85,
+  "traits": [
+   "poacher",
+   "speedster"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Djalminha": {
+  "rating": 84,
+  "traits": [
+   "playmaker",
+   "dribbler"
+  ],
+  "skinTone": "tan",
+  "hairColor": "shaved"
+ },
+ "*:Juan Carlos Valerón": {
+  "rating": 82,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "*:Jimmy Hasselbaink": {
+  "rating": 84,
+  "traits": [
+   "power_shot",
+   "poacher"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Andriy Shevchenko": {
+  "rating": 89,
+  "traits": [
+   "speedster",
+   "poacher",
+   "power_shot"
+  ],
+  "hairColor": "brown"
+ },
+ "*:Paolo Maldini": {
+  "rating": 91,
+  "traits": [
+   "captain",
+   "ballWinner",
+   "leftFooted"
+  ],
+  "hairColor": "black"
+ },
+ "*:Ronaldo": {
+  "rating": 93,
+  "traits": [
+   "speedster",
+   "dribbler",
+   "poacher",
+   "power_shot",
+   "injuryProne"
+  ],
+  "skinTone": "tan",
+  "hairColor": "shaved"
+ },
+ "*:Christian Vieri": {
+  "rating": 88,
+  "traits": [
+   "poacher",
+   "aerial",
+   "power_shot",
+   "leftFooted"
+  ],
+  "hairColor": "black"
+ },
+ "*:Francesco Totti": {
+  "rating": 88,
+  "traits": [
+   "playmaker",
+   "captain",
+   "curve_shot",
+   "penaltyTaker"
+  ],
+  "hairColor": "brown"
+ },
+ "*:Gabriel Batistuta": {
+  "rating": 90,
+  "traits": [
+   "poacher",
+   "power_shot",
+   "aerial"
+  ],
+  "hairColor": "fair",
+  "stats": {
+   "pow": 96
+  }
+ },
+ "*:Juan Sebastián Verón": {
+  "rating": 88,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ],
+  "hairColor": "shaved",
+  "shortName": "VERON"
+ },
+ "*:Alessandro Nesta": {
+  "rating": 89,
+  "traits": [
+   "ballWinner"
+  ],
+  "hairColor": "black"
+ },
+ "*:Hernán Crespo": {
+  "rating": 87,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Gianluigi Buffon": {
+  "rating": 87,
+  "traits": [
+   "penaltyStopper"
+  ]
+ },
+ "*:Fabio Cannavaro": {
+  "rating": 87,
+  "traits": [
+   "ballWinner",
+   "speedster"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Lilian Thuram": {
+  "rating": 88,
+  "traits": [
+   "ballWinner",
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Pavel Nedved": {
+  "rating": 86,
+  "traits": [
+   "engine",
+   "leftFooted",
+   "power_shot"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Marcelo Salas": {
+  "rating": 85,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Rui Costa": {
+  "rating": 87,
+  "traits": [
+   "playmaker",
+   "dribbler"
+  ],
+  "hairColor": "black"
+ },
+ "*:Javier Zanetti": {
+  "rating": 86,
+  "traits": [
+   "engine"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Álvaro Recoba": {
+  "rating": 84,
+  "traits": [
+   "leftFooted",
+   "freeKick",
+   "curve_shot"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Clarence Seedorf": {
+  "rating": 85,
+  "traits": [
+   "power_shot",
+   "engine"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Cafu": {
+  "rating": 86,
+  "traits": [
+   "speedster",
+   "engine",
+   "crosser"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "*:George Weah": {
+  "rating": 83,
+  "traits": [
+   "dribbler"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Oliver Bierhoff": {
+  "rating": 83,
+  "traits": [
+   "aerial",
+   "poacher"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Laurent Blanc": {
+  "rating": 85,
+  "traits": [
+   "aerial",
+   "penaltyTaker"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Marcel Desailly": {
+  "rating": 87,
+  "traits": [
+   "ballWinner",
+   "aerial"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Didier Deschamps": {
+  "rating": 84,
+  "traits": [
+   "captain",
+   "ballWinner"
+  ],
+  "hairColor": "brown"
+ },
+ "*:Emmanuel Petit": {
+  "rating": 83,
+  "traits": [
+   "ballWinner",
+   "leftFooted"
+  ],
+  "hairColor": "fair"
+ },
+ "*:Fabien Barthez": {
+  "rating": 87,
+  "traits": [
+   "penaltyStopper"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:David Trezeguet": {
+  "rating": 85,
+  "traits": [
+   "poacher",
+   "aerial"
+  ],
+  "hairColor": "black"
+ },
+ "*:Youri Djorkaeff": {
+  "rating": 85,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ],
+  "hairColor": "shaved"
+ },
+ "*:Sylvain Wiltord": {
+  "rating": 83,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Robert Pirès": {
+  "rating": 84,
+  "traits": [
+   "dribbler",
+   "crosser"
+  ],
+  "hairColor": "black"
+ },
+ "*:Nicolas Anelka": {
+  "rating": 84,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "*:Marco Simone": {
+  "rating": 82,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "*:Sonny Anderson": {
+  "rating": 83,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "tan",
+  "hairColor": "shaved"
+ },
+ "*:Marcelo Gallardo": {
+  "rating": 82,
+  "traits": [
+   "playmaker"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Gheorghe Hagi": {
+  "rating": 85,
+  "traits": [
+   "playmaker",
+   "captain",
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "*:Davor Suker": {
+  "rating": 84,
+  "traits": [
+   "poacher",
+   "leftFooted"
+  ]
+ },
+ "*:Predrag Mijatovic": {
+  "rating": 83,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "*:Sinisa Mihajlovic": {
+  "rating": 85,
+  "traits": [
+   "freeKick",
+   "curve_shot",
+   "leftFooted"
+  ],
+  "stats": {
+   "cur": 96,
+   "pow": 92
+  }
+ },
+ "*:Hakan Şükür": {
+  "rating": 84,
+  "traits": [
+   "aerial",
+   "poacher"
+  ]
+ },
+ "*:Roberto Ayala": {
+  "rating": 84,
+  "traits": [
+   "ballWinner"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Ariel Ortega": {
+  "rating": 83,
+  "traits": [
+   "dribbler"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "*:Ronaldinho": {
+  "rating": 82,
+  "traits": [
+   "dribbler"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "*:Francesco Toldo": {
+  "rating": 87,
+  "traits": [
+   "penaltyStopper"
+  ]
+ },
+ "*:Filippo Inzaghi": {
+  "rating": 85,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "*:Denis Irwin": {
+  "rating": 82,
+  "traits": [
+   "freeKick"
+  ],
+  "hairColor": "brown"
  }
 }

@@ -9,6 +9,8 @@
 | `clubs/<leagueId>.json` | клубы лиги: id, названия, престиж 1..5, бюджет, схема, формы |
 | `squads/<leagueId>.csv` | игроки клубов этой лиги |
 | `overrides.json` | ручные поправки для отдельных игроков |
+| `national/teams.json` | сборные: id `nt_<страна>` из `world.json`, названия, формы |
+| `national/squads.csv` | заявки сборных в том же формате; `apps` — число матчей за сборную |
 
 Лига без файла в `clubs/` попадает в индекс как `pending_import` без команд. Клуб, у которого меньше
 16 игроков или двух вратарей, — `pending_import` без состава.
@@ -30,7 +32,8 @@
 | `apps`, `goals` | `appearances`, `caps`, `league_apps`, `gls` | за сезон |
 | `source` | | `footballsquads`, `wikipedia-season`, `wikipedia` или своё |
 
-Статус команды: `partial`, если хоть одна строка из `wikipedia`, иначе `verified`.
+Статус команды: `partial`, если хоть одна строка из `wikipedia` или `wikipedia-copa`, иначе `verified`.
+Без `apps` высокий номер снижает базовый уровень (больше 23 и больше 30).
 
 **CM 99/00, Transfermarkt, WorldFootball/Wikipedia:** выгрузите таблицу в CSV и переименуйте колонки
 по таблице выше; `team_id` добавьте сами. Атрибуты CM (1..20) не читаются — характеристики всегда
@@ -38,7 +41,8 @@
 
 ## overrides.json
 
-Ключ — `"<team_id>:<name>"` точно как в CSV. Все поля необязательны: `rating` (базовый уровень),
+Ключ — `"<team_id>:<name>"` точно как в CSV или `"*:<name>"` для игрока в любой команде (без учёта
+диакритики). Сборным достаются и клубные поправки того же игрока. Все поля необязательны: `rating` (базовый уровень),
 `stats` (`{"spd": 94}`), `traits`, `skinTone` (`light|tan|dark`), `hairColor`
 (`black|brown|fair|ginger|shaved`), `shortName`.
 
@@ -52,6 +56,8 @@
 - `footballsquads`: Source of Material is <http://www.footballsquads.com>. Material: © FootballSquads.com,
   1999 -, All Rights Reserved. **Только некоммерческое использование**, с этой пометкой
   (<http://www.footballsquads.co.uk/tou.htm>).
+- `wikipedia-tournament`: заявки с «UEFA Euro 2000 squads», `wikipedia-copa`: с «1999 Copa América
+  squads»; CC BY-SA 4.0.
 - `wikipedia-season`: составы со страниц сезона «Бохума» и «Теннис-Боруссии», CC BY-SA 4.0.
 - `wikipedia`: биографии игроков из английской и немецкой Википедии, CC BY-SA 4.0; список кандидатов —
   Wikidata, CC0.

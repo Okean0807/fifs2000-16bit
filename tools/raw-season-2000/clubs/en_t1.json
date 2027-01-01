@@ -1,0 +1,442 @@
+[
+ {
+  "id": "en_arsenal",
+  "name": "Arsenal",
+  "shortName": "ARS",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#102a60",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_aston_villa",
+  "name": "Aston Villa",
+  "shortName": "AVL",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "en_bradford",
+  "name": "Bradford City",
+  "shortName": "BRA",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7c1c3c",
+   "#c89820",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "en_chelsea",
+  "name": "Chelsea",
+  "shortName": "CHE",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#102a60",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_coventry",
+  "name": "Coventry City",
+  "shortName": "COV",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "en_derby",
+  "name": "Derby County",
+  "shortName": "DER",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "en_everton",
+  "name": "Everton",
+  "shortName": "EVE",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_leeds",
+  "name": "Leeds United",
+  "shortName": "LEE",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_leicester",
+  "name": "Leicester City",
+  "shortName": "LEI",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_liverpool",
+  "name": "Liverpool",
+  "shortName": "LIV",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "en_man_united",
+  "name": "Manchester United",
+  "shortName": "MUN",
+  "prestige": 5,
+  "budget": 55000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "en_middlesbrough",
+  "name": "Middlesbrough",
+  "shortName": "MID",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "en_newcastle",
+  "name": "Newcastle United",
+  "shortName": "NEW",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#102a60",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "en_sheffield_wed",
+  "name": "Sheffield Wednesday",
+  "shortName": "SHW",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#16181e",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_southampton",
+  "name": "Southampton",
+  "shortName": "SOU",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "en_sunderland",
+  "name": "Sunderland",
+  "shortName": "SUN",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "en_tottenham",
+  "name": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "prestige": 4,
+  "budget": 30000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#102a60",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "en_watford",
+  "name": "Watford",
+  "shortName": "WAT",
+  "prestige": 1,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "en_west_ham",
+  "name": "West Ham United",
+  "shortName": "WHU",
+  "prestige": 3,
+  "budget": 14000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7c1c3c",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "en_wimbledon",
+  "name": "Wimbledon",
+  "shortName": "WIM",
+  "prestige": 2,
+  "budget": 6000000,
+  "formation": "4-3-3",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ]
+ }
+]

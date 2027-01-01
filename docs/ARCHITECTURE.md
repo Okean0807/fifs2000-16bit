@@ -306,11 +306,13 @@ iso:   sx = x·cosθ + y·sinθ       sy = (−x·sinθ + y·cosθ)·scaleY − 
 tools/raw-season-2000/  →  npm run import-season  →  public/assets/fifa2000/data/
                                                        world_index.json      мир и команды без игроков
                                                        leagues/<id>.json     составы, грузятся лениво
-                                                       national/<confed>.json  пока пусто
+                                                       national/<confed>.json  сборные с составами
 ```
 
 - `data/` в `public/` — продукт сборки: руками не править, папка пересоздаётся.
-- `TeamRepository` кэширует индекс и лиги, проверяет составы и отдаёт `TeamData`.
+- Сборная с составом — обычный `TeamSummary` в индексе с `leagueId: null`; полный состав — в
+  `national/<confed>.json`.
+- `TeamRepository` кэширует индекс и файлы составов, проверяет составы и отдаёт `TeamData`.
 - `resolveMatchKits` разводит формы полевых и вратарей; результат лежит в `MatchRequest.kits`, и
   рендер, HUD и меню берут цвета только оттуда.
 - Первые 11 игроков `TeamData.players` — старт (вратарь, защита, полузащита, атака), дальше запас.

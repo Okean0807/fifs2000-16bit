@@ -1,4 +1,404 @@
 team_id,number,name,position,birth_date,nationality,apps,goals,source
+es_alaves,1,Martin Herrera,GK,1970-09-13,,,,footballsquads
+es_alaves,2,Cosmin Contra,DF,1975-12-15,ROU,,,footballsquads
+es_alaves,3,Ibón Begoña,DF,1973-11-17,,,,footballsquads
+es_alaves,4,Dan Eggen,DF,1970-01-13,NOR,,,footballsquads
+es_alaves,5,Antonio Karmona,DF,1968-03-24,,,,footballsquads
+es_alaves,6,óscar Téllez,DF,1975-04-02,,,,footballsquads
+es_alaves,7,Nan Ribera,MF,1975-04-22,,,,footballsquads
+es_alaves,9,Júlio Salinas,FW,1962-09-11,,,,footballsquads
+es_alaves,10,Pablo,MF,1970-05-21,,,,footballsquads
+es_alaves,11,Magno,FW,1974-02-26,,,,footballsquads
+es_alaves,14,Angel Morales,MF,1975-07-13,,,,footballsquads
+es_alaves,16,Hermes Desio,MF,1970-01-20,,,,footballsquads
+es_alaves,17,Raúl Gañan,DF,1974-12-22,,,,footballsquads
+es_alaves,18,Martin Astudillo,FW,1977-07-10,,,,footballsquads
+es_alaves,19,Javi Moreno,FW,1974-09-10,,,,footballsquads
+es_alaves,20,Jorge Azkoitia,MF,1974-07-27,,,,footballsquads
+es_alaves,21,José Ignacio Berruet,DF,1973-04-23,,,,footballsquads
+es_alaves,22,Josete,DF,1970-03-12,,,,footballsquads
+es_alaves,23,Meho Kodro,FW,1967-01-12,,,,footballsquads
+es_alaves,24,Torres Mestre,DF,1980-12-31,,,,footballsquads
+es_alaves,25,Kike,GK,1971-01-20,,,,footballsquads
+es_alaves,26,Benito Anguas,DF,1974-01-30,,,,footballsquads
+es_alaves,27,Asier Salcedo,MF,1980-09-04,,,,footballsquads
+es_alaves,28,Pablo Lusarreta,DF,1976-09-04,,,,footballsquads
+es_alaves,29,Jesús Herrera,MF,1975-03-09,,,,footballsquads
+es_alaves,30,Jon Pascua,GK,1972-07-25,,,,footballsquads
+es_athletic,2,Pablo Orbaiz,DF,1979-02-06,,,,footballsquads
+es_athletic,3,óskar Vales,DF,1974-09-13,,,,footballsquads
+es_athletic,4,Rafael Alkorta,DF,1968-09-16,,,,footballsquads
+es_athletic,5,Felipe Gurendez,MF,1975-11-18,,,,footballsquads
+es_athletic,6,Josu Urrutia,MF,1968-04-10,,,,footballsquads
+es_athletic,7,Andoni Imaz,MF,1971-09-05,,,,footballsquads
+es_athletic,8,Julen Guerrero,FW,1974-01-07,,,,footballsquads
+es_athletic,9,Santiago Ezquerro,FW,1976-12-14,,,,footballsquads
+es_athletic,10,Aitor Larrazabal,DF,1971-06-21,,,,footballsquads
+es_athletic,11,José María Lacruz,DF,1978-04-25,,,,footballsquads
+es_athletic,12,Carlos García,DF,1970-08-13,,,,footballsquads
+es_athletic,13,Imanol Etxeberría,GK,1973-03-27,,,,footballsquads
+es_athletic,14,José Mari,MF,1971-02-16,,,,footballsquads
+es_athletic,15,Francisco Ferreira,DF,1967-05-22,,,,footballsquads
+es_athletic,16,Sívori,FW,1976-09-14,,,,footballsquads
+es_athletic,17,Joseba Etxeberría,FW,1977-09-05,ESP,,,footballsquads
+es_athletic,18,Bittor Alkiza,MF,1970-10-26,,,,footballsquads
+es_athletic,19,Mikel Lasa,DF,1971-09-09,,,,footballsquads
+es_athletic,20,Ismael Urzaiz,FW,1971-10-07,ESP,,,footballsquads
+es_athletic,21,Iñigo Larrainzar,DF,1971-06-05,,,,footballsquads
+es_athletic,22,Javi González,MF,1974-03-22,,,,footballsquads
+es_athletic,23,Edu Alonso,DF,1974-05-30,,,,footballsquads
+es_athletic,24,Roberto Rios,DF,1971-10-08,,,,footballsquads
+es_athletic,26,Iñaki Lafuente,GK,1976-01-24,,,,footballsquads
+es_athletic,27,Daniel Aranzubia,GK,1979-09-18,,,,footballsquads
+es_athletic,28,Francisco Yeste,MF,1979-12-06,,,,footballsquads
+es_athletic,31,Tiko,MF,1976-09-15,,,,footballsquads
+es_athletic,32,Igor Cuesta,DF,1978-11-12,,,,footballsquads
+es_athletic,33,Asier Del Horno,DF,1981-01-19,,,,footballsquads
+es_athletic,34,Luis Prieto,DF,1979-02-19,,,,footballsquads
+es_athletic,35,David Asensio,FW,1980-05-31,,,,footballsquads
+es_athletic,36,David Karanka,FW,1978-04-24,,,,footballsquads
+es_athletic,37,Unai Expósito,DF,1980-01-23,,,,footballsquads
+es_athletic,38,Ignacio Garro,MF,1981-04-21,,,,footballsquads
+es_atletico,1,José Molina,GK,1970-08-08,ESP,,,footballsquads
+es_atletico,3,Toni,DF,1968-02-04,,,,footballsquads
+es_atletico,4,Carlos Gamarra,DF,1971-07-17,,,,footballsquads
+es_atletico,5,Juan Manuel López,DF,1969-09-03,,,,footballsquads
+es_atletico,6,Santi,DF,1974-03-09,,,,footballsquads
+es_atletico,7,Veljko Paunovic,MF,1977-08-21,,,,footballsquads
+es_atletico,8,Rubén Baraja,MF,1975-07-11,,,,footballsquads
+es_atletico,9,Jorge Solari,MF,1976-10-07,,,,footballsquads
+es_atletico,10,Celso Ayala,DF,1970-08-20,,,,footballsquads
+es_atletico,11,Jordi Lardin,FW,1973-06-04,,,,footballsquads
+es_atletico,12,Hugo Leal Miguel Ribeiro,MF,1980-05-25,,,,footballsquads
+es_atletico,13,Toni,GK,1970-10-12,,,,footballsquads
+es_atletico,14,Oscar Mena,MF,1971-11-30,,,,footballsquads
+es_atletico,15,Carlos Aguilera,MF,1969-05-22,,,,footballsquads
+es_atletico,16,Juan Carlos Valerón,MF,1975-06-17,ESP,,,footballsquads
+es_atletico,17,Jimmy Hasselbaink,FW,1972-03-27,,,,footballsquads
+es_atletico,18,Roberto,MF,1973-01-15,,,,footballsquads
+es_atletico,19,Kiko,FW,1972-04-26,,,,footballsquads
+es_atletico,20,Fernando Edgardo Correa,FW,1974-01-06,,,,footballsquads
+es_atletico,21,Gustavo,DF,1975-12-19,,,,footballsquads
+es_atletico,22,Juan Capdevila,DF,1978-03-02,,,,footballsquads
+es_atletico,23,Zoran Njegus,DF,1973-06-25,,,,footballsquads
+es_atletico,24,Radek Bejbl,MF,1972-08-29,CZE,,,footballsquads
+es_atletico,25,Leonel Pilipauskas,DF,1975-05-18,,,,footballsquads
+es_atletico,26,Gaspar Gálvez,DF,1979-07-07,,,,footballsquads
+es_atletico,30,José Juan Luque,FW,1977-10-16,,,,footballsquads
+es_barcelona,1,Ruud Hesp,GK,1965-10-31,,,,footballsquads
+es_barcelona,2,Michael Reiziger,DF,1973-05-03,NLD,,,footballsquads
+es_barcelona,3,Frédéric Dehu,DF,1972-10-24,,,,footballsquads
+es_barcelona,4,Josep Guardiola,MF,1971-01-18,,,,footballsquads
+es_barcelona,5,Abelardo Fernández,DF,1970-03-19,,,,footballsquads
+es_barcelona,6,Ronald De Boer,MF,1970-05-15,NLD,,,footballsquads
+es_barcelona,7,Luis Figo,MF,1972-11-04,PRT,,,footballsquads
+es_barcelona,8,Philip Cocu,MF,1970-10-29,,,,footballsquads
+es_barcelona,9,Patrick Kluivert,FW,1976-09-01,NLD,,,footballsquads
+es_barcelona,10,Jari Litmanen,FW,1971-02-20,,,,footballsquads
+es_barcelona,11,Rivaldo,MF,1972-04-19,BRA,,,footballsquads
+es_barcelona,12,Sergi Barjuán,DF,1971-12-28,,,,footballsquads
+es_barcelona,14,Emmanuel Amunike,FW,1970-12-25,,,,footballsquads
+es_barcelona,17,Winston Bogarde,DF,1970-10-22,,,,footballsquads
+es_barcelona,19,Dani,FW,1974-12-22,,,,footballsquads
+es_barcelona,20,Simão Sabrosa,FW,1979-10-31,,,,footballsquads
+es_barcelona,21,Luis Enrique,MF,1970-05-08,,,,footballsquads
+es_barcelona,22,Frank De Boer,DF,1970-05-15,NLD,,,footballsquads
+es_barcelona,23,Boudewijn Zenden,MF,1976-08-15,NLD,,,footballsquads
+es_barcelona,25,Francesco Arnau,GK,1975-03-23,,,,footballsquads
+es_barcelona,26,Xavi,MF,1980-01-25,,,,footballsquads
+es_barcelona,27,Mikel Arteta,MF,1982-03-26,,,,footballsquads
+es_barcelona,28,Gabri,MF,1979-02-10,,,,footballsquads
+es_barcelona,29,Mario,MF,1980-05-22,,,,footballsquads
+es_barcelona,30,José Manuel Reina,GK,1982-08-31,,,,footballsquads
+es_barcelona,31,Nano,FW,1982-04-20,,,,footballsquads
+es_barcelona,32,Carlos Puyol,DF,1978-04-13,,,,footballsquads
+es_barcelona,37,Sergio Santamaría,FW,1980-07-16,,,,footballsquads
+es_betis,1,Tony Prats,GK,1971-09-09,,,,footballsquads
+es_betis,2,Miroslav Karhan,DF,1976-06-21,,,,footballsquads
+es_betis,3,Luis Fernández,DF,1972-09-27,,,,footballsquads
+es_betis,4,Juan Antonio Ureña,DF,1967-12-13,,,,footballsquads
+es_betis,5,Hristo Vidakovic,DF,1969-01-05,,,,footballsquads
+es_betis,6,Juan Merino,DF,1980-08-24,,,,footballsquads
+es_betis,7,Alexis,MF,1965-07-30,,,,footballsquads
+es_betis,9,Oli,FW,1972-04-02,,,,footballsquads
+es_betis,10,Juan José Cañas,MF,1972-05-17,,,,footballsquads
+es_betis,11,Alfonso Peréz,FW,1972-09-26,,,,footballsquads
+es_betis,12,Joaquín Bornes,DF,1975-05-25,,,,footballsquads
+es_betis,13,Joaquín Enrique Valerio,GK,1973-01-12,,,,footballsquads
+es_betis,14,Jorge Otero Bouzas,DF,1969-01-28,,,,footballsquads
+es_betis,15,Ito,MF,1975-01-21,,,,footballsquads
+es_betis,16,Denilson,MF,1977-08-24,,,,footballsquads
+es_betis,17,Sebastián Romero,MF,1978-04-27,,,,footballsquads
+es_betis,18,Andrei Frascarelli,DF,1973-02-21,,,,footballsquads
+es_betis,19,Roberto Solozábal,DF,1969-09-15,,,,footballsquads
+es_betis,20,Angel Manuel Cuéllar,FW,1972-09-13,,,,footballsquads
+es_betis,21,Benjamín,MF,1976-03-02,,,,footballsquads
+es_betis,22,José Gálvez,FW,1974-08-03,,,,footballsquads
+es_betis,23,Iulian Filipescu,DF,1974-03-29,ROU,,,footballsquads
+es_betis,24,Diego Sebastián Crosa,DF,1976-04-18,,,,footballsquads
+es_betis,25,Finidi George,MF,1971-04-15,,,,footballsquads
+es_betis,26,Antonio Doblas,GK,1980-08-05,,,,footballsquads
+es_betis,27,Juanito,DF,1976-07-23,,,,footballsquads
+es_betis,28,Juan Jesús,MF,1977-03-31,,,,footballsquads
+es_betis,29,David Rivas,DF,1978-12-02,,,,footballsquads
+es_betis,30,Romerito,MF,1979-01-09,,,,footballsquads
+es_celta,1,Richard Dutruel,GK,1972-12-24,,,,footballsquads
+es_celta,2,Juan Velasco,DF,1977-05-17,ESP,,,footballsquads
+es_celta,3,Rafael Berges,DF,1971-01-21,,,,footballsquads
+es_celta,4,Fernando Cáceres,DF,1969-02-07,,,,footballsquads
+es_celta,5,Everton Giovanella,MF,1970-09-13,,,,footballsquads
+es_celta,6,Mazinho,MF,1966-04-08,,,,footballsquads
+es_celta,7,Tomás,MF,1970-11-25,,,,footballsquads
+es_celta,8,Valeri Karpin,MF,1969-02-02,,,,footballsquads
+es_celta,9,Haim Revivo,FW,1972-02-22,,,,footballsquads
+es_celta,10,Alexander Mostovoi,FW,1968-08-22,,,,footballsquads
+es_celta,11,Gustavo López,MF,1973-04-13,,,,footballsquads
+es_celta,12,Rick Hoogendorp,FW,1975-01-12,,,,footballsquads
+es_celta,13,José Manuel Pinto,GK,1975-11-08,,,,footballsquads
+es_celta,14,Juanfran,DF,1976-07-15,,,,footballsquads
+es_celta,16,Albert Celades,MF,1975-09-29,,,,footballsquads
+es_celta,17,Benni McCarthy,FW,1977-12-11,,,,footballsquads
+es_celta,18,Pablo Coira,DF,1979-10-18,,,,footballsquads
+es_celta,19,Goran Djorovic,MF,1971-11-11,,,,footballsquads
+es_celta,20,Nelson Vivas,DF,1969-10-18,ARG,,,footballsquads
+es_celta,21,Sergio Fernández,DF,1977-05-23,,,,footballsquads
+es_celta,22,Mario Hector Turdó,FW,1979-01-01,,,,footballsquads
+es_celta,23,Claude Makelele,MF,1973-02-18,,,,footballsquads
+es_celta,24,Djamel Belmadi,MF,1976-03-27,,,,footballsquads
+es_celta,25,Jacobo Campos,MF,1981-03-15,,,,footballsquads
+es_celta,26,Roberto,GK,1979-01-25,,,,footballsquads
+es_celta,27,Jonathan,MF,1982-02-28,,,,footballsquads
+es_celta,28,José María Mena,FW,1978-09-28,,,,footballsquads
+es_celta,29,Iago Bouzón,DF,1983-01-01,,,,footballsquads
+es_celta,30,Juan Diego Bugarín,DF,1978-11-06,,,,footballsquads
+es_deportivo,1,Jacques Songo'o,GK,1964-03-17,,,,footballsquads
+es_deportivo,2,Manuel Pablo,DF,1976-01-25,,,,footballsquads
+es_deportivo,3,Enrique Romero,DF,1971-06-23,,,,footballsquads
+es_deportivo,4,Noureddine Naybet,DF,1970-02-10,,,,footballsquads
+es_deportivo,5,Gabriel Schürrer,DF,1971-08-16,,,,footballsquads
+es_deportivo,6,Mauro Silva,MF,1968-01-12,,,,footballsquads
+es_deportivo,7,Roy Makaay,FW,1975-03-09,NLD,,,footballsquads
+es_deportivo,8,Djalminha,MF,1970-12-09,,,,footballsquads
+es_deportivo,9,Pauleta,FW,1973-04-28,PRT,,,footballsquads
+es_deportivo,10,Fran,MF,1969-07-14,ESP,,,footballsquads
+es_deportivo,11,José Turu Flores,FW,1971-05-16,,,,footballsquads
+es_deportivo,12,Lionel Scaloni,MF,1978-05-16,,,,footballsquads
+es_deportivo,13,Petr Kouba,GK,1969-01-28,,,,footballsquads
+es_deportivo,14,César Martin,DF,1977-04-02,,,,footballsquads
+es_deportivo,15,Iván Pérez,FW,1976-01-29,,,,footballsquads
+es_deportivo,16,Flavio Conceiçao,MF,1974-06-12,BRA,,,footballsquads
+es_deportivo,17,Manel,MF,1971-01-07,,,,footballsquads
+es_deportivo,18,Victor Sánchez,FW,1976-02-23,,,,footballsquads
+es_deportivo,19,Luis Miguel Ramis,DF,1970-07-25,,,,footballsquads
+es_deportivo,20,Donato,MF,1962-12-30,,,,footballsquads
+es_deportivo,21,Jaime,MF,1973-03-20,,,,footballsquads
+es_deportivo,23,José Ramón,MF,1968-05-20,,,,footballsquads
+es_deportivo,24,Slavisa Jokanovic,MF,1968-08-16,YUG,,,footballsquads
+es_deportivo,25,Fernando,MF,1971-09-12,,,,footballsquads
+es_deportivo,26,Dani Mallo,GK,1979-01-25,,,,footballsquads
+es_deportivo,28,Hugo Carreira,DF,1979-03-10,,,,footballsquads
+es_espanyol,1,José Luis Mora,GK,1973-07-12,,,,footballsquads
+es_espanyol,2,Cristóbal,DF,1967-08-21,,,,footballsquads
+es_espanyol,3,Pablo Rotchen,DF,1973-04-23,,,,footballsquads
+es_espanyol,4,Nando,DF,1967-10-30,,,,footballsquads
+es_espanyol,5,Mauricio Pochettino,DF,1972-03-12,ARG,,,footballsquads
+es_espanyol,7,Toni Velamazán,MF,1977-01-22,,,,footballsquads
+es_espanyol,8,Sergio Gonzalez,MF,1976-11-10,,,,footballsquads
+es_espanyol,9,Manuel Serrano,FW,1972-09-10,,,,footballsquads
+es_espanyol,10,Miguel Angel Benítez,FW,1970-05-19,,,,footballsquads
+es_espanyol,11,Martín Posse,FW,1975-08-20,,,,footballsquads
+es_espanyol,12,Délio César Toledo,DF,1976-02-10,,,,footballsquads
+es_espanyol,14,Enrique De Lucas,MF,1978-08-17,,,,footballsquads
+es_espanyol,15,Constantin Galca,MF,1972-03-08,ROU,,,footballsquads
+es_espanyol,16,Branko Brnovic,MF,1967-08-08,,,,footballsquads
+es_espanyol,17,César Santis,MF,1979-02-05,,,,footballsquads
+es_espanyol,18,Mauro Navas,DF,1974-10-20,,,,footballsquads
+es_espanyol,19,Moisés García Arteaga,MF,1969-09-01,,,,footballsquads
+es_espanyol,20,Carlos Casartelli,FW,1974-11-04,,,,footballsquads
+es_espanyol,21,Bárasz Molnár,MF,1977-07-01,,,,footballsquads
+es_espanyol,22,Manel,FW,1973-11-03,,,,footballsquads
+es_espanyol,23,Raúl Tamudo,FW,1977-10-19,,,,footballsquads
+es_espanyol,24,Roger García,MF,1976-12-15,,,,footballsquads
+es_espanyol,25,Pablo Cavallero,GK,1974-04-13,,,,footballsquads
+es_espanyol,26,Salvador Balbuena,GK,1978-02-03,,,,footballsquads
+es_espanyol,27,David García,DF,1981-01-16,,,,footballsquads
+es_espanyol,28,Raúl Vates,MF,1981-02-28,,,,footballsquads
+es_espanyol,29,Javi López,MF,1981-11-19,,,,footballsquads
+es_espanyol,30,Alberto Lopo,MF,1980-05-05,,,,footballsquads
+es_espanyol,31,Gerard,DF,1978-10-08,,,,footballsquads
+es_espanyol,32,Antoni Soldevilla,DF,1978-12-19,,,,footballsquads
+es_espanyol,33,Arnal,FW,1980-11-21,,,,footballsquads
+es_espanyol,34,Manolo Pérez,MF,1976-08-31,,,,footballsquads
+es_espanyol,35,Iván Díaz,MF,1978-07-10,,,,footballsquads
+es_espanyol,36,Bruno Saltor,MF,1981-10-01,,,,footballsquads
+es_espanyol,37,Diego Ribera,FW,1977-02-19,,,,footballsquads
+es_espanyol,,David Català,DF,1981-05-03,,,,footballsquads
+es_malaga,1,Rafa,GK,1970-10-25,,,,footballsquads
+es_malaga,2,Roberto Rojas,DF,1974-11-17,,,,footballsquads
+es_malaga,3,Francisco Bravo,DF,1974-04-06,,,,footballsquads
+es_malaga,4,Emmanuel Dorado,DF,1973-03-28,,,,footballsquads
+es_malaga,5,Miguel Angel Roteta,DF,1970-01-16,,,,footballsquads
+es_malaga,6,Raúl Iznata,DF,1977-09-21,,,,footballsquads
+es_malaga,7,José María Movilla,MF,1975-02-08,,,,footballsquads
+es_malaga,8,Francisco Manuel Ruano,MF,1974-07-16,,,,footballsquads
+es_malaga,9,Darío Silva,FW,1972-11-02,,,,footballsquads
+es_malaga,10,Peter Ofori-Quaye,FW,1980-03-21,,,,footballsquads
+es_malaga,11,Kiki Musampa,MF,1977-07-20,,,,footballsquads
+es_malaga,12,Vicente Valcarce,DF,1974-10-19,,,,footballsquads
+es_malaga,13,Pedro Contreras,GK,1972-01-07,,,,footballsquads
+es_malaga,14,Edgar,FW,1977-08-07,,,,footballsquads
+es_malaga,15,Genilson,FW,1974-02-25,,,,footballsquads
+es_malaga,16,Joaquin Agostinho,MF,1975-10-15,,,,footballsquads
+es_malaga,17,Albert Luque,FW,1978-03-11,,,,footballsquads
+es_malaga,18,Francisco Rufete,MF,1976-11-20,,,,footballsquads
+es_malaga,19,Fernando Sanz,DF,1974-01-04,,,,footballsquads
+es_malaga,21,Txomin Larrainzar,DF,1969-09-08,,,,footballsquads
+es_malaga,22,Gonzalo De Los Santos,MF,1968-10-16,,,,footballsquads
+es_malaga,23,Sandro,MF,1974-10-14,,,,footballsquads
+es_malaga,24,Catanha,FW,1972-03-06,,,,footballsquads
+es_malaga,25,Javier Sánchez Broto,GK,1971-08-25,,,,footballsquads
+es_malaga,26,Josemi,DF,1979-11-15,,,,footballsquads
+es_malaga,27,Juanito,MF,1980-02-17,,,,footballsquads
+es_malaga,28,Juanma,FW,1981-05-29,,,,footballsquads
+es_malaga,29,Burrezo,FW,,,,,footballsquads
+es_mallorca,1,César Gálvez,GK,1973-07-31,,,,footballsquads
+es_mallorca,2,Armando Alvarez,DF,1970-07-18,,,,footballsquads
+es_mallorca,3,Miquel Soler,DF,1965-03-13,,,,footballsquads
+es_mallorca,4,Juan José Serrizuela,DF,1977-01-25,,,,footballsquads
+es_mallorca,5,Fernando Niño,DF,1974-09-16,,,,footballsquads
+es_mallorca,6,Gustavo Lionel Siviero,DF,1969-09-13,,,,footballsquads
+es_mallorca,7,Luis Carreras,DF,1972-09-24,,,,footballsquads
+es_mallorca,8,Carlos Domínguez,FW,1976-09-18,,,,footballsquads
+es_mallorca,10,Ariel Ibagaza,MF,1976-10-27,,,,footballsquads
+es_mallorca,11,Jovan Stankovic,MF,1971-03-04,YUG,,,footballsquads
+es_mallorca,12,Lauren Mayer,MF,1977-01-19,,,,footballsquads
+es_mallorca,13,Germán Burgos,GK,1969-04-16,ARG,,,footballsquads
+es_mallorca,14,Javier Olaizola,DF,1969-11-28,,,,footballsquads
+es_mallorca,15,Paco Soler,MF,1970-03-05,,,,footballsquads
+es_mallorca,16,Samuel Eto'o,FW,1981-03-10,,,,footballsquads
+es_mallorca,17,Paco Sanz,DF,1972-11-29,,,,footballsquads
+es_mallorca,18,David Castedo,DF,1974-01-26,,,,footballsquads
+es_mallorca,19,Diego Tristán,FW,1976-01-05,,,,footballsquads
+es_mallorca,20,Miguel Angel Nadal,DF,1966-07-28,,,,footballsquads
+es_mallorca,21,Ardijan Djokaj,MF,1979-05-23,,,,footballsquads
+es_mallorca,22,Leo Biagini,FW,1977-04-13,,,,footballsquads
+es_mallorca,23,Vicente Engonga,MF,1965-10-20,ESP,,,footballsquads
+es_mallorca,24,Iván Gabrich,FW,1972-08-28,,,,footballsquads
+es_mallorca,25,Leo Franco,GK,1977-05-20,,,,footballsquads
+es_mallorca,26,Jorge Cordero,DF,1977-06-04,,,,footballsquads
+es_mallorca,29,Alvaro Novo,MF,1978-05-16,,,,footballsquads
+es_mallorca,30,João Mota,FW,1980-11-21,,,,footballsquads
+es_mallorca,31,Romerito,MF,1977-02-20,,,,footballsquads
+es_mallorca,33,José Luis Martí,MF,1975-04-28,,,,footballsquads
+es_mallorca,34,José Luis Perera,FW,1980-04-12,,,,footballsquads
+es_mallorca,35,Julian Robles,MF,1981-03-28,,,,footballsquads
+es_mallorca,37,Guiza,FW,1980-08-17,,,,footballsquads
+es_numancia,1,Roberto Urroz,GK,1976-04-16,,,,footballsquads
+es_numancia,2,Diego Jaume,DF,1973-10-09,,,,footballsquads
+es_numancia,3,Miguel Angel Soria,DF,1974-03-26,,,,footballsquads
+es_numancia,4,Eléder,DF,1968-09-08,,,,footballsquads
+es_numancia,5,Juan Ramon Muñiz,DF,1968-11-02,,,,footballsquads
+es_numancia,6,Txomin Nagore,MF,1974-08-26,,,,footballsquads
+es_numancia,7,Iñaki,MF,1972-02-26,,,,footballsquads
+es_numancia,9,Rubén Navarro,FW,1978-06-06,,,,footballsquads
+es_numancia,10,Julián Maidana,DF,1972-01-11,,,,footballsquads
+es_numancia,11,Octavio,DF,1970-08-19,,,,footballsquads
+es_numancia,12,Fabrice Moreau,MF,1967-10-07,,,,footballsquads
+es_numancia,13,Alvaro Nuñez,GK,1973-05-11,,,,footballsquads
+es_numancia,14,Francisco Castaño,MF,1972-12-29,,,,footballsquads
+es_numancia,15,Jorge Pérez,FW,1975-10-24,,,,footballsquads
+es_numancia,16,Chispa Delgado,FW,1975-09-30,,,,footballsquads
+es_numancia,17,Alberto Belsué,DF,1968-03-02,,,,footballsquads
+es_numancia,18,Raúl Muñoz,DF,1975-05-25,,,,footballsquads
+es_numancia,19,Iván Rocha,DF,1969-01-14,,,,footballsquads
+es_numancia,20,Pacheta,MF,1968-03-23,,,,footballsquads
+es_numancia,21,Constantin Barbu,FW,1971-05-16,,,,footballsquads
+es_numancia,22,Caco Morán,MF,1973-04-30,,,,footballsquads
+es_numancia,23,Alberto Rivera,MF,1978-02-19,,,,footballsquads
+es_numancia,24,Pedro Rafael Ojeda,FW,1972-11-15,,,,footballsquads
+es_numancia,25,Raúl Rodríguez,GK,1973-11-29,,,,footballsquads
+es_numancia,26,Bachi,MF,,,,,footballsquads
+es_oviedo,1,Esteban Andrés,GK,1975-06-27,,,,footballsquads
+es_oviedo,2,Óscar Álvarez,DF,1977-06-09,,,,footballsquads
+es_oviedo,3,Franck Rabarivony,DF,1970-10-15,,,,footballsquads
+es_oviedo,4,Rubén,FW,1975-11-18,,,,footballsquads
+es_oviedo,5,Ricardo Bango,DF,1968-09-18,,,,footballsquads
+es_oviedo,6,Iván Iglesias,MF,1971-12-16,,,,footballsquads
+es_oviedo,7,Viktor Onopko,DF,1969-10-14,,,,footballsquads
+es_oviedo,8,Fábio Pinto,FW,1980-10-09,,,,footballsquads
+es_oviedo,9,Julio César Dely Valdés,FW,1967-03-12,,,,footballsquads
+es_oviedo,10,Peter Dubovksy,FW,1972-05-07,,,,footballsquads
+es_oviedo,11,Juan Antonio González,FW,1972-05-27,,,,footballsquads
+es_oviedo,12,Roberto Pompei,MF,1970-03-14,,,,footballsquads
+es_oviedo,13,Mateo Corbo,DF,1976-04-21,,,,footballsquads
+es_oviedo,14,Frédéric Danjou,DF,1974-09-28,,,,footballsquads
+es_oviedo,15,Jaime,MF,1977-02-02,,,,footballsquads
+es_oviedo,16,Daniel Amieva,MF,1976-03-24,,,,footballsquads
+es_oviedo,17,Paulo Bento,MF,1969-06-20,PRT,,,footballsquads
+es_oviedo,18,Gert Claessens,MF,1972-02-21,,,,footballsquads
+es_oviedo,19,Iván Anía,MF,1977-10-24,,,,footballsquads
+es_oviedo,20,Idrissa Keita,MF,1977-04-10,,,,footballsquads
+es_oviedo,21,Albert Nadj,DF,1974-10-29,,,,footballsquads
+es_oviedo,22,Peter Møller,FW,1972-03-23,,,,footballsquads
+es_oviedo,23,Xabier Eskurza,MF,1970-01-17,,,,footballsquads
+es_oviedo,24,Roberto Losada,FW,1976-10-25,,,,footballsquads
+es_oviedo,25,Juan Carlos Unzué,GK,1967-04-22,,,,footballsquads
+es_oviedo,26,Bernardo,GK,1979-07-06,,,,footballsquads
+es_oviedo,27,Stéphane Lucas,GK,1978-04-18,,,,footballsquads
+es_oviedo,28,Oliver,MF,1979-02-26,,,,footballsquads
+es_oviedo,29,Geni,FW,1980-02-04,,,,footballsquads
+es_oviedo,30,Sergio Boris González,DF,1980-05-26,,,,footballsquads
+es_oviedo,31,Iván Pinel,GK,1979-01-14,,,,footballsquads
+es_racing,1,José Maria Ceballos,GK,1968-09-07,,,,footballsquads
+es_racing,2,Sigurd Rushfeldt,FW,1972-12-11,,,,footballsquads
+es_racing,3,Marcelo Espina,MF,1967-04-28,,,,footballsquads
+es_racing,4,Claudio David Arzeno,DF,1970-10-16,,,,footballsquads
+es_racing,5,Olof Mellberg,DF,1977-09-03,SWE,,,footballsquads
+es_racing,6,Ismael Ruiz,MF,1977-02-07,,,,footballsquads
+es_racing,7,Javier Manjarín,FW,1969-12-31,,,,footballsquads
+es_racing,8,David Billabona,MF,1969-05-12,,,,footballsquads
+es_racing,9,Salva Ballesta,FW,1975-05-25,,,,footballsquads
+es_racing,10,Ángel Manuel Vivar Dorado,MF,1974-02-12,,,,footballsquads
+es_racing,11,Vladimir Beschastnykh,FW,1974-04-01,,,,footballsquads
+es_racing,12,Leider Preciado,FW,1977-02-26,,,,footballsquads
+es_racing,13,Erwin Lemmens,GK,1976-05-12,,,,footballsquads
+es_racing,14,Fernando Morán,MF,1976-04-27,,,,footballsquads
+es_racing,15,Txema,DF,1971-04-29,,,,footballsquads
+es_racing,18,Gonzalo Colsa,MF,1979-04-02,,,,footballsquads
+es_racing,19,Sergei Shustikov,MF,1970-09-30,,,,footballsquads
+es_racing,20,Neru,DF,1974-01-20,,,,footballsquads
+es_racing,21,José Amavisca,MF,1971-06-19,,,,footballsquads
+es_racing,22,Sietes,DF,1974-02-18,,,,footballsquads
+es_racing,23,Pedro Munitis,FW,1975-06-19,ESP,,,footballsquads
+es_racing,24,Washington Tais,DF,1972-12-21,,,,footballsquads
+es_racing,25,Francisco Borja,GK,1977-12-24,,,,footballsquads
+es_racing,26,Mora,DF,1979-07-14,,,,footballsquads
+es_racing,27,César Porras,MF,1977-05-11,,,,footballsquads
+es_racing,28,Txomin,MF,1980-02-17,,,,footballsquads
+es_racing,29,Pablo Casar,DF,1978-09-17,,,,footballsquads
+es_racing,30,Dani Roiz,GK,1980-06-24,,,,footballsquads
+es_rayo,2,Jesus Diego Cota,DF,1967-07-28,,,,footballsquads
+es_rayo,3,Carlos Llorens,DF,1969-09-01,,,,footballsquads
+es_rayo,4,Iván Amaya,DF,1979-09-03,,,,footballsquads
+es_rayo,5,Dave van den Bergh,MF,1976-05-07,,,,footballsquads
+es_rayo,6,Angel Luis Alcazar,DF,1967-04-16,,,,footballsquads
+es_rayo,7,Eduardo Estíbariz,MF,1966-05-27,,,,footballsquads
+es_rayo,8,Míchel I,MF,1975-10-30,,,,footballsquads
+es_rayo,10,Michel II,FW,1977-08-03,,,,footballsquads
+es_rayo,12,David Clotet,DF,1972-12-01,,,,footballsquads
+es_rayo,13,Julen Lopetegui,GK,1966-08-20,,,,footballsquads
+es_rayo,14,Luis Cembranos,MF,1972-06-06,,,,footballsquads
+es_rayo,15,Martin Mandra,FW,1975-12-20,,,,footballsquads
+es_rayo,16,Manuel Canabal,FW,1974-11-30,,,,footballsquads
+es_rayo,17,Jean François Hernandez,DF,1969-04-23,,,,footballsquads
+es_rayo,18,Mark Draper,MF,1970-11-11,,,,footballsquads
+es_rayo,19,Gilmar,DF,1971-04-23,,,,footballsquads
+es_rayo,20,Gerhard Poschner,MF,1969-09-23,,,,footballsquads
+es_rayo,21,Bolo,FW,1974-03-05,,,,footballsquads
+es_rayo,22,Pablo Sanz,DF,1973-08-30,,,,footballsquads
+es_rayo,23,Jordi Ferrón,DF,1978-08-19,,,,footballsquads
+es_rayo,24,Helder,MF,1972-08-18,,,,footballsquads
+es_rayo,25,Kasey Keller,GK,1969-11-27,,,,footballsquads
 es_real_madrid,1,Bodo Illgner,GK,1967-04-07,DEU,,,footballsquads
 es_real_madrid,2,Michel Salgado,DF,1975-10-22,ESP,,,footballsquads
 es_real_madrid,3,Roberto Carlos,DF,1973-04-10,BRA,,,footballsquads
@@ -34,3 +434,150 @@ es_real_madrid,35,Alberto Rivera,MF,1978-02-19,,,,footballsquads
 es_real_madrid,36,Rolando Zárate,FW,1978-06-08,ARG,,,footballsquads
 es_real_madrid,37,Conrado Zafra,MF,1978-01-03,,,,footballsquads
 es_real_madrid,38,Fernando Fernández,MF,1974-06-02,,,,footballsquads
+es_real_sociedad,1,Alberto,GK,1969-05-20,,,,footballsquads
+es_real_sociedad,2,Miguel Angel Fuentes,DF,1964-08-06,,,,footballsquads
+es_real_sociedad,3,Agustín Aranzábal,DF,1973-03-15,ESP,,,footballsquads
+es_real_sociedad,4,Juán Gómez,MF,1972-01-25,,,,footballsquads
+es_real_sociedad,5,Loren,DF,1966-10-07,,,,footballsquads
+es_real_sociedad,6,José Antonio Pikabea,DF,1970-09-26,,,,footballsquads
+es_real_sociedad,7,Sá Pinto,FW,1972-10-10,,,,footballsquads
+es_real_sociedad,8,José Félix Guerrero,MF,1975-08-23,,,,footballsquads
+es_real_sociedad,9,Victor Bonilla,FW,1971-01-23,,,,footballsquads
+es_real_sociedad,10,Francisco De Pedro,MF,1973-08-04,,,,footballsquads
+es_real_sociedad,11,Mikel Aranburu,MF,1979-02-18,,,,footballsquads
+es_real_sociedad,12,Míkel Antía,DF,1973-02-13,,,,footballsquads
+es_real_sociedad,13,Javier Yubero,GK,1972-01-21,,,,footballsquads
+es_real_sociedad,14,Aitor López Rekarte,DF,1975-08-18,,,,footballsquads
+es_real_sociedad,15,Iker Sarriegi,DF,1967-12-07,,,,footballsquads
+es_real_sociedad,16,Aitor Aldeondo,FW,1975-01-25,,,,footballsquads
+es_real_sociedad,17,José Javier Barkero,MF,1979-04-27,,,,footballsquads
+es_real_sociedad,18,Iñigo Idiákez,MF,1973-11-08,,,,footballsquads
+es_real_sociedad,19,Dmitri Khokhlov,MF,1975-12-22,,,,footballsquads
+es_real_sociedad,20,Sergio Corino,DF,1974-10-10,,,,footballsquads
+es_real_sociedad,21,Oscar De Paula,FW,1975-05-31,,,,footballsquads
+es_real_sociedad,22,Dietmar Kühbauer,MF,1971-04-04,,,,footballsquads
+es_real_sociedad,23,Mutiu Adepoju,MF,1970-12-22,,,,footballsquads
+es_real_sociedad,24,Igor Jauregi,DF,1974-04-29,,,,footballsquads
+es_real_sociedad,25,Iker Álvarez,GK,1977-05-11,,,,footballsquads
+es_real_sociedad,29,Zuhaitz Gurrutxaga,DF,1980-11-23,,,,footballsquads
+es_real_sociedad,30,Joseba Llorente,FW,1979-11-24,,,,footballsquads
+es_real_sociedad,31,Xabi Alonso,MF,1981-11-25,,,,footballsquads
+es_real_sociedad,32,Diego Asorey,MF,1980-03-21,,,,footballsquads
+es_real_sociedad,34,Edgaras Jankauskas,FW,1975-03-12,,,,footballsquads
+es_real_sociedad,35,Ortemin,GK,,,,,footballsquads
+es_sevilla,1,Gerardo Rabadja,GK,1967-08-13,,,,footballsquads
+es_sevilla,2,Bakero,MF,1978-04-02,,,,footballsquads
+es_sevilla,3,Nando,DF,1967-05-31,,,,footballsquads
+es_sevilla,4,José Miguel Prieto,DF,1971-06-30,,,,footballsquads
+es_sevilla,5,Mirsad Hibic,DF,1973-10-11,,,,footballsquads
+es_sevilla,6,Carlos Marchena,DF,1978-07-31,,,,footballsquads
+es_sevilla,7,Jesuli,FW,1978-01-24,,,,footballsquads
+es_sevilla,8,Gabriel Moya,FW,1966-03-30,,,,footballsquads
+es_sevilla,9,Andrés Nicolás Oliviera,FW,1978-05-30,,,,footballsquads
+es_sevilla,10,Vassilis Tsartas,MF,1971-11-12,,,,footballsquads
+es_sevilla,11,Frode Olsen,GK,1967-10-12,NOR,,,footballsquads
+es_sevilla,12,Ángel Luis,MF,1973-09-21,,,,footballsquads
+es_sevilla,13,Juan José Valencia,GK,1971-09-18,,,,footballsquads
+es_sevilla,14,Alfredo,MF,1967-10-13,,,,footballsquads
+es_sevilla,16,Inti Podestá,MF,1978-04-23,,,,footballsquads
+es_sevilla,17,Héctor,DF,1974-10-11,,,,footballsquads
+es_sevilla,18,Tabaré Silva,DF,1974-08-30,,,,footballsquads
+es_sevilla,19,Loren,FW,1974-06-17,,,,footballsquads
+es_sevilla,20,Juan Carlos,FW,1974-04-05,,,,footballsquads
+es_sevilla,21,Ivan Juric,MF,1975-08-25,,,,footballsquads
+es_sevilla,22,José Maria Quevedo,MF,1969-06-01,,,,footballsquads
+es_sevilla,23,Francisco,MF,1975-11-18,,,,footballsquads
+es_sevilla,24,Marcelo Zalayeta,FW,1978-12-05,,,,footballsquads
+es_sevilla,25,Marcelo Otero,FW,1971-04-14,,,,footballsquads
+es_sevilla,26,Manuel Ángel,DF,1978-07-04,,,,footballsquads
+es_sevilla,27,Víctor Salas,MF,1980-06-16,,,,footballsquads
+es_sevilla,28,Paco Mije,DF,1978-03-22,,,,footballsquads
+es_sevilla,30,Francisco Soriano,FW,1979-03-21,,,,footballsquads
+es_sevilla,31,Manuel Jesús,GK,1976-10-14,,,,footballsquads
+es_sevilla,32,Marco,MF,1978-08-14,,,,footballsquads
+es_sevilla,33,Francisco Segovia,MF,1979-09-02,,,,footballsquads
+es_sevilla,34,José Antonio Reyes,FW,1983-09-01,,,,footballsquads
+es_sevilla,35,Germán Rojas,DF,1979-04-10,,,,footballsquads
+es_sevilla,36,Francisco Gallardo,MF,1980-01-13,,,,footballsquads
+es_valencia,1,Santiago Cañizares,GK,1969-12-18,ESP,,,footballsquads
+es_valencia,2,Mauricio Pellegrino,DF,1971-10-05,,,,footballsquads
+es_valencia,3,Joachim Björklund,DF,1971-02-12,SWE,,,footballsquads
+es_valencia,5,Miroslav Djukic,DF,1966-02-19,,,,footballsquads
+es_valencia,6,Gaizka Mendieta,MF,1974-03-27,ESP,,,footballsquads
+es_valencia,7,Claudio López,FW,1974-07-17,,,,footballsquads
+es_valencia,8,Francisco Javier Farinós,MF,1978-03-29,,,,footballsquads
+es_valencia,9,óscar García,MF,1973-04-26,,,,footballsquads
+es_valencia,10,Miguel Angulo,MF,1977-06-23,,,,footballsquads
+es_valencia,11,Adrian Ilie,FW,1974-04-22,ROU,,,footballsquads
+es_valencia,13,Jorge Bartual,GK,1971-08-18,,,,footballsquads
+es_valencia,14,Gerard,MF,1977-03-12,,,,footballsquads
+es_valencia,15,Amedeo Carboni,DF,1965-04-06,,,,footballsquads
+es_valencia,16,Alain Roche,DF,1967-10-14,,,,footballsquads
+es_valencia,17,Juan Sánchez,FW,1972-02-15,,,,footballsquads
+es_valencia,18,Kily González,MF,1974-08-04,ARG,,,footballsquads
+es_valencia,19,Goran Vlaović,FW,1972-08-07,,,,footballsquads
+es_valencia,20,Jocelyn Angloma,DF,1965-08-07,,,,footballsquads
+es_valencia,21,Luis Milla,MF,1966-03-12,,,,footballsquads
+es_valencia,22,Gerardo,MF,1974-12-07,,,,footballsquads
+es_valencia,23,David Albelda,MF,1977-09-01,,,,footballsquads
+es_valencia,24,Daniel Fernando Fagiani,DF,1974-01-22,,,,footballsquads
+es_valencia,25,Andrés Palop,GK,1973-10-22,,,,footballsquads
+es_valencia,27,Curro Montoya,DF,1977-02-13,,,,footballsquads
+es_valencia,29,Jonathan,GK,1981-04-16,,,,footballsquads
+es_valencia,30,Manuel Cabezas,DF,1978-02-06,,,,footballsquads
+es_valencia,37,Alex Pascual,MF,1977-05-21,,,,footballsquads
+es_valencia,38,José Braulio,MF,1978-04-08,,,,footballsquads
+es_valladolid,1,César Sanchez,GK,1971-09-02,,,,footballsquads
+es_valladolid,2,Gabriel Heinze,DF,1978-04-19,,,,footballsquads
+es_valladolid,3,Alberto Marcos,DF,1974-02-15,,,,footballsquads
+es_valladolid,4,Arilson,MF,1973-06-11,,,,footballsquads
+es_valladolid,5,José Antonio Garcia Calvo,DF,1975-04-01,,,,footballsquads
+es_valladolid,6,José Luis Santamaría,DF,1973-01-14,,,,footballsquads
+es_valladolid,7,Luis Márquez,MF,1971-11-01,,,,footballsquads
+es_valladolid,8,Javier Torres Gómez,DF,1970-01-09,,,,footballsquads
+es_valladolid,9,Alen Peternac,FW,1972-01-16,,,,footballsquads
+es_valladolid,10,Eusebio,MF,1964-04-13,,,,footballsquads
+es_valladolid,11,Rodrigo Fabri,FW,1976-01-15,,,,footballsquads
+es_valladolid,12,Dragan Isailovic,FW,1976-01-12,,,,footballsquads
+es_valladolid,13,Ricardo,GK,1971-12-30,,,,footballsquads
+es_valladolid,14,Chema,MF,1976-05-09,,,,footballsquads
+es_valladolid,15,Juan Vizcaíno,MF,1966-08-06,,,,footballsquads
+es_valladolid,16,Javi Jiménez,MF,1976-04-30,,,,footballsquads
+es_valladolid,17,Juan Manuel Peña,DF,1973-01-17,,,,footballsquads
+es_valladolid,18,Jesús Angel Turiel,MF,1973-10-06,,,,footballsquads
+es_valladolid,19,Alberto,FW,1967-02-25,,,,footballsquads
+es_valladolid,20,Harold Lozano,MF,1972-03-30,,,,footballsquads
+es_valladolid,21,Víctor Manuel,FW,1974-04-17,,,,footballsquads
+es_valladolid,22,José Luis Caminero,MF,1967-11-08,,,,footballsquads
+es_valladolid,23,Edwin Congo,FW,1976-10-07,,,,footballsquads
+es_valladolid,24,Manuel Tena,DF,1976-09-08,,,,footballsquads
+es_valladolid,25,Shoji Jo,FW,1975-06-17,,,,footballsquads
+es_valladolid,26,David Martín,MF,1978-11-01,,,,footballsquads
+es_valladolid,27,Emilio López,FW,1978-03-11,,,,footballsquads
+es_valladolid,28,Jorge Britez,MF,1981-02-08,,,,footballsquads
+es_valladolid,29,Orlando,DF,1976-03-18,,,,footballsquads
+es_valladolid,30,Gustavo Diaz Domínguez,DF,1974-11-07,,,,footballsquads
+es_zaragoza,1,Juanmi,GK,1971-03-09,,,,footballsquads
+es_zaragoza,2,Vladislav Radimov,MF,1975-11-26,,,,footballsquads
+es_zaragoza,3,Jesús Ángel Solana,DF,1964-12-25,,,,footballsquads
+es_zaragoza,4,Carlos Cuartero,DF,1975-08-17,,,,footballsquads
+es_zaragoza,5,Marco Lanna,DF,1968-07-13,,,,footballsquads
+es_zaragoza,6,Xabier Aguado,DF,1968-06-05,,,,footballsquads
+es_zaragoza,7,Juanele,FW,1971-04-10,,,,footballsquads
+es_zaragoza,8,Santiago Aragón,MF,1968-04-03,,,,footballsquads
+es_zaragoza,9,Savo Milosevic,FW,1973-09-02,YUG,,,footballsquads
+es_zaragoza,10,Ander Garitano,MF,1969-02-26,,,,footballsquads
+es_zaragoza,11,Martín Vellisca,MF,1971-02-28,,,,footballsquads
+es_zaragoza,12,Paulo Roberto Jamelli,FW,1974-07-22,,,,footballsquads
+es_zaragoza,13,César Láinez,GK,1977-04-10,,,,footballsquads
+es_zaragoza,14,José Ignacio,MF,1973-09-28,,,,footballsquads
+es_zaragoza,15,Juan José Camacho,FW,1980-08-02,,,,footballsquads
+es_zaragoza,16,Pablo Javier,DF,1971-08-05,,,,footballsquads
+es_zaragoza,17,Luis Helguera,MF,1976-06-09,,,,footballsquads
+es_zaragoza,19,Yordi,FW,1974-09-14,,,,footballsquads
+es_zaragoza,20,Roberto Acuña,MF,1972-03-25,,,,footballsquads
+es_zaragoza,22,Gary Sundgren,DF,1967-10-25,SWE,,,footballsquads
+es_zaragoza,23,Paco,DF,1970-04-18,,,,footballsquads
+es_zaragoza,24,Marcos Vales Llanes,MF,1975-04-05,,,,footballsquads
+es_zaragoza,25,Joaquín Moso,GK,1978-09-07,,,,footballsquads
+es_zaragoza,28,Raúl Rodríguez,FW,1979-03-31,,,,footballsquads
