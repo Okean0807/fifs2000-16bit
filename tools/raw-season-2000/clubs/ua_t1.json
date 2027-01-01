@@ -1,0 +1,354 @@
+[
+ {
+  "id": "ua_dynamo_kyiv",
+  "name": "Dynamo Kyiv",
+  "shortName": "DKV",
+  "prestige": 5,
+  "budget": 9166666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ua_shakhtar",
+  "name": "Shakhtar Donetsk",
+  "shortName": "SHD",
+  "prestige": 4,
+  "budget": 5000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f07810",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_kryvbas",
+  "name": "Kryvbas Kryvyi Rih",
+  "shortName": "KRY",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_vorskla",
+  "name": "Vorskla Poltava",
+  "shortName": "VOR",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_metalist",
+  "name": "Metalist Kharkiv",
+  "shortName": "MKH",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ua_metalurh_zp",
+  "name": "Metalurh Zaporizhzhia",
+  "shortName": "MZA",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "ua_metalurh_dn",
+  "name": "Metalurh Donetsk",
+  "shortName": "MDO",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f8d000",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_mariupol",
+  "name": "Metalurh Mariupol",
+  "shortName": "MMA",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_karpaty",
+  "name": "Karpaty Lviv",
+  "shortName": "KAR",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_cska_kyiv",
+  "name": "CSKA Kyiv",
+  "shortName": "CKV",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ua_dnipro",
+  "name": "Dnipro Dnipropetrovsk",
+  "shortName": "DNI",
+  "prestige": 3,
+  "budget": 2333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7cb8e8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ua_nyva",
+  "name": "Nyva Ternopil",
+  "shortName": "NYV",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f8d000",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_tavriya",
+  "name": "Tavriya Simferopol",
+  "shortName": "TAV",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_prykarpattia",
+  "name": "Prykarpattia Ivano-Frankivsk",
+  "shortName": "PRY",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_chornomorets",
+  "name": "Chornomorets Odesa",
+  "shortName": "CHO",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ua_zirka",
+  "name": "Zirka Kirovohrad",
+  "shortName": "ZIR",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f8d000",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

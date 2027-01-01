@@ -1,0 +1,222 @@
+[
+ {
+  "id": "at_tirol",
+  "name": "Tirol Innsbruck",
+  "shortName": "TIR",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "at_sturm",
+  "name": "Sturm Graz",
+  "shortName": "STU",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "at_rapid",
+  "name": "Rapid Wien",
+  "shortName": "RAP",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c"
+  ]
+ },
+ {
+  "id": "at_austria_wien",
+  "name": "Austria Wien",
+  "shortName": "AUS",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "at_ried",
+  "name": "Ried",
+  "shortName": "RIE",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#16181e",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "at_salzburg",
+  "name": "Austria Salzburg",
+  "shortName": "SAL",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "at_gak",
+  "name": "Grazer AK",
+  "shortName": "GAK",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "at_lask",
+  "name": "LASK Linz",
+  "shortName": "LSK",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "at_bregenz",
+  "name": "Bregenz",
+  "shortName": "BRE",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "at_lustenau",
+  "name": "Austria Lustenau",
+  "shortName": "ALU",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

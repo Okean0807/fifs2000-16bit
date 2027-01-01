@@ -412,5 +412,28 @@
    "#102a60",
    "#102a60"
   ]
+ },
+ {
+  "id": "nt_rus",
+  "countryId": "RUS",
+  "name": "Russia",
+  "shortName": "RUS",
+  "prestige": 4,
+  "budget": 0,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ]
  }
 ]

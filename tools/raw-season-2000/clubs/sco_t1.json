@@ -1,0 +1,222 @@
+[
+ {
+  "id": "sco_rangers",
+  "name": "Rangers",
+  "shortName": "RAN",
+  "prestige": 5,
+  "budget": 18333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_celtic",
+  "name": "Celtic",
+  "shortName": "CEL",
+  "prestige": 5,
+  "budget": 18333333,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#148038",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "sco_hearts",
+  "name": "Heart of Midlothian",
+  "shortName": "HOM",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_aberdeen",
+  "name": "Aberdeen",
+  "shortName": "ABE",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_dundee",
+  "name": "Dundee",
+  "shortName": "DND",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_dundee_utd",
+  "name": "Dundee United",
+  "shortName": "DUN",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#16181e",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_hibernian",
+  "name": "Hibernian",
+  "shortName": "HIB",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_kilmarnock",
+  "name": "Kilmarnock",
+  "shortName": "KIL",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "sco_motherwell",
+  "name": "Motherwell",
+  "shortName": "MOT",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#7c1c3c",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "sco_st_johnstone",
+  "name": "St Johnstone",
+  "shortName": "STJ",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ }
+]

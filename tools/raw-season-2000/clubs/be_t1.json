@@ -1,0 +1,398 @@
+[
+ {
+  "id": "be_anderlecht",
+  "name": "Anderlecht",
+  "shortName": "AND",
+  "prestige": 5,
+  "budget": 18333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_club_brugge",
+  "name": "Club Brugge",
+  "shortName": "BRG",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_gent",
+  "name": "Gent",
+  "shortName": "GNT",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_mouscron",
+  "name": "Mouscron",
+  "shortName": "MOU",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_standard",
+  "name": "Standard Liège",
+  "shortName": "STA",
+  "prestige": 4,
+  "budget": 10000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "be_westerlo",
+  "name": "Westerlo",
+  "shortName": "WES",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_germinal_beerschot",
+  "name": "Germinal Beerschot",
+  "shortName": "GBA",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_genk",
+  "name": "Genk",
+  "shortName": "GNK",
+  "prestige": 3,
+  "budget": 4666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_lierse",
+  "name": "Lierse",
+  "shortName": "LIE",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_lokeren",
+  "name": "Sporting Lokeren",
+  "shortName": "LOK",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "be_mechelen",
+  "name": "KV Mechelen",
+  "shortName": "MEC",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#d01828",
+   "#d01828",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_aalst",
+  "name": "Eendracht Aalst",
+  "shortName": "EEN",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_sint_truiden",
+  "name": "Sint-Truiden",
+  "shortName": "STV",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "be_harelbeke",
+  "name": "Harelbeke",
+  "shortName": "HAR",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#16181e",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_beveren",
+  "name": "Beveren",
+  "shortName": "BEV",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "be_charleroi",
+  "name": "Charleroi",
+  "shortName": "CHA",
+  "prestige": 2,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "be_geel",
+  "name": "Verbroedering Geel",
+  "shortName": "GEE",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "be_lommel",
+  "name": "Lommel",
+  "shortName": "LOM",
+  "prestige": 1,
+  "budget": 666666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ }
+]

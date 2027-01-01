@@ -1,0 +1,354 @@
+[
+ {
+  "id": "ru_spartak",
+  "name": "Spartak Moscow",
+  "shortName": "SPA",
+  "prestige": 5,
+  "budget": 9166666,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_lokomotiv",
+  "name": "Lokomotiv Moscow",
+  "shortName": "LOK",
+  "prestige": 4,
+  "budget": 5000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#148038",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_cska",
+  "name": "CSKA Moscow",
+  "shortName": "CSK",
+  "prestige": 4,
+  "budget": 5000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#1c50b8",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_torpedo",
+  "name": "Torpedo Moscow",
+  "shortName": "TOR",
+  "prestige": 3,
+  "budget": 2333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "ru_dynamo",
+  "name": "Dynamo Moscow",
+  "shortName": "DYN",
+  "prestige": 3,
+  "budget": 2333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ru_alania",
+  "name": "Alania Vladikavkaz",
+  "shortName": "ALA",
+  "prestige": 3,
+  "budget": 2333333,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f8d000",
+   "#d01828",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_rostov",
+  "name": "Rostselmash",
+  "shortName": "ROS",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_zenit",
+  "name": "Zenit St Petersburg",
+  "shortName": "ZEN",
+  "prestige": 3,
+  "budget": 2333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#7cb8e8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_uralan",
+  "name": "Uralan Elista",
+  "shortName": "URA",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f8d000",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "ru_saturn",
+  "name": "Saturn Ramenskoye",
+  "shortName": "SAT",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#1c50b8",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_loko_nn",
+  "name": "Lokomotiv Nizhny Novgorod",
+  "shortName": "LNN",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_krylia",
+  "name": "Krylia Sovetov Samara",
+  "shortName": "KRS",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#7cb8e8",
+   "#148038",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_rotor",
+  "name": "Rotor Volgograd",
+  "shortName": "ROT",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#7cb8e8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "ru_chernomorets",
+  "name": "Chernomorets Novorossiysk",
+  "shortName": "CHN",
+  "prestige": 2,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "ru_zhemchuzhina",
+  "name": "Zhemchuzhina Sochi",
+  "shortName": "ZHE",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#102a60",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "ru_shinnik",
+  "name": "Shinnik Yaroslavl",
+  "shortName": "SHI",
+  "prestige": 1,
+  "budget": 333333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#1c50b8",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ }
+]

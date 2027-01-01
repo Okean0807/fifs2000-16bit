@@ -2,7 +2,7 @@
  "season": "1999/2000",
  "credits": [
   "Club squads: Source of Material is http://www.footballsquads.com . Material: © FootballSquads.com, 1999 - , All Rights Reserved. Non-commercial use only.",
-  "National squads (UEFA Euro 2000, 1999 Copa América), 1999/2000 squads of the Segunda División, Serie B, Division 2, Eredivisie and Primeira Liga, and part of the 2. Bundesliga and Regionalliga squads: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
+  "National squads (UEFA Euro 2000, 1999 Copa América, Russia's 1999 Euro qualifiers), 1999/2000 club squads of the Russian, Ukrainian, Turkish, Greek, Belgian, Austrian, Swiss, Dutch and Portuguese top divisions and of the Spanish, Italian, French and German lower divisions: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
  ],
  "confederations": [
   {
@@ -1622,11 +1622,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "ru_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 4
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1679,11 +1692,20 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "ua_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1736,11 +1758,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "tr_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1793,11 +1828,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": "gr_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 4
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1854,7 +1902,16 @@
     "playoff": 0,
     "targetLeagueId": "sco_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 3
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1907,11 +1964,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "be_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 4
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -1964,11 +2034,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 1,
     "playoff": 0,
     "targetLeagueId": "at_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2022,10 +2105,23 @@
    },
    "relegation": {
     "direct": 0,
-    "playoff": 0,
+    "playoff": 4,
     "targetLeagueId": "ch_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {

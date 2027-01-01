@@ -1593,5 +1593,245 @@
  },
  "fr_le_mans:Didier Drogba": {
   "rating": 65
+ },
+ "ru_spartak:Yegor Titov": {
+  "rating": 83,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "ru_spartak:Andrey Tikhonov": {
+  "rating": 82,
+  "traits": [
+   "captain",
+   "freeKick"
+  ]
+ },
+ "ru_spartak:Luis Robson": {
+  "rating": 77,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "ru_lokomotiv:Dmitri Loskov": {
+  "rating": 80,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ]
+ },
+ "ru_lokomotiv:Ruslan Nigmatullin": {
+  "rating": 79
+ },
+ "ru_cska:Sergei Semak": {
+  "rating": 78,
+  "traits": [
+   "captain"
+  ]
+ },
+ "ua_dynamo_kyiv:Serhiy Rebrov": {
+  "rating": 85,
+  "traits": [
+   "playmaker",
+   "penaltyTaker"
+  ]
+ },
+ "ua_dynamo_kyiv:Oleksandr Shovkovskyi": {
+  "rating": 80
+ },
+ "ua_dynamo_kyiv:Kakha Kaladze": {
+  "rating": 80
+ },
+ "ua_dynamo_kyiv:Andriy Husin": {
+  "rating": 77,
+  "traits": [
+   "engine"
+  ]
+ },
+ "ua_dynamo_kyiv:Vladyslav Vashchuk": {
+  "rating": 76
+ },
+ "sco_celtic:Henrik Larsson": {
+  "rating": 86,
+  "traits": [
+   "speedster",
+   "penaltyTaker"
+  ]
+ },
+ "sco_celtic:Mark Viduka": {
+  "rating": 80
+ },
+ "sco_celtic:Ľubomír Moravčík": {
+  "rating": 79,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "sco_celtic:Paul Lambert": {
+  "rating": 78,
+  "traits": [
+   "captain",
+   "engine"
+  ]
+ },
+ "sco_celtic:Stilian Petrov": {
+  "rating": 75
+ },
+ "sco_rangers:Giovanni Van Bronckhorst": {
+  "rating": 82,
+  "traits": [
+   "power_shot",
+   "leftFooted"
+  ]
+ },
+ "sco_rangers:Jorg Albertz": {
+  "rating": 79,
+  "traits": [
+   "power_shot",
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "sco_rangers:Michael Mols": {
+  "rating": 79
+ },
+ "sco_rangers:Andrei Kanchelskis": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "sco_rangers:Lorenzo Amoruso": {
+  "rating": 78,
+  "traits": [
+   "captain"
+  ]
+ },
+ "sco_rangers:Barry Ferguson": {
+  "rating": 78,
+  "traits": [
+   "engine"
+  ]
+ },
+ "sco_rangers:Stefan Klos": {
+  "rating": 79
+ },
+ "sco_rangers:Arthur Numan": {
+  "rating": 79,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "tr_galatasaray:Gheorghe Hagi": {
+  "rating": 88,
+  "traits": [
+   "playmaker",
+   "freeKick",
+   "leftFooted",
+   "captain"
+  ]
+ },
+ "tr_galatasaray:Hakan Şükür": {
+  "rating": 85,
+  "traits": [
+   "penaltyTaker"
+  ]
+ },
+ "tr_galatasaray:Cláudio Taffarel": {
+  "rating": 82
+ },
+ "tr_galatasaray:Gheorghe Popescu": {
+  "rating": 82
+ },
+ "tr_galatasaray:Emre Belözoğlu": {
+  "rating": 76,
+  "traits": [
+   "engine",
+   "leftFooted"
+  ]
+ },
+ "tr_galatasaray:Okan Buruk": {
+  "rating": 78
+ },
+ "tr_galatasaray:Ümit Davala": {
+  "rating": 77,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "tr_galatasaray:Arif Erdem": {
+  "rating": 78,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "gr_olympiacos:Giovanni": {
+  "rating": 84,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ]
+ },
+ "gr_olympiacos:Zlatko Zahovič": {
+  "rating": 82,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "gr_panathinaikos:Krzysztof Warzycha": {
+  "rating": 79,
+  "traits": [
+   "captain"
+  ]
+ },
+ "gr_panathinaikos:Nikos Liberopoulos": {
+  "rating": 79
+ },
+ "gr_aek:Demis Nikolaidis": {
+  "rating": 80
+ },
+ "be_anderlecht:Jan Koller": {
+  "rating": 81
+ },
+ "be_anderlecht:Tomasz Radzinski": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "be_anderlecht:Bart Goor": {
+  "rating": 78,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "be_anderlecht:Filip De Wilde": {
+  "rating": 76
+ },
+ "be_club_brugge:Gert Verheyen": {
+  "rating": 77,
+  "traits": [
+   "captain"
+  ]
+ },
+ "at_sturm:Ivica Vastić": {
+  "rating": 81,
+  "traits": [
+   "playmaker",
+   "penaltyTaker",
+   "captain"
+  ]
+ },
+ "at_sturm:Hannes Reinmayr": {
+  "rating": 76
+ },
+ "ch_grasshopper:Stéphane Chapuisat": {
+  "rating": 79
+ },
+ "ch_st_gallen:Charles Amoah": {
+  "rating": 75,
+  "traits": [
+   "speedster"
+  ]
  }
 }

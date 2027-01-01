@@ -272,11 +272,12 @@ function generate(club, league, positions, taken) {
 
 const kit = ([pattern, shirt, shirtAlt, shorts, socks]) => ({ pattern, shirt, shirtAlt, shorts, socks });
 /** Источники, по которым состав может быть неполным или не того месяца: команда `partial`. */
-const PARTIAL = new Set(['wikipedia', 'wikipedia-copa']);
+const PARTIAL = new Set(['wikipedia', 'wikipedia-copa', 'wikipedia-match']);
 const SOURCES = {
   'wikipedia-tournament': 'Wikipedia, заявки Евро-2000 (CC BY-SA)',
   'wikipedia-copa': 'Wikipedia, заявки Копа Америка 1999 (CC BY-SA)',
   footballsquads: 'FootballSquads.com',
+  'wikipedia-match': 'Wikipedia, заявки на матчи отбора Евро-2000 (CC BY-SA)',
   'wikipedia-season': 'Wikipedia, страница сезона клуба (CC BY-SA)',
   wikipedia: 'Wikipedia (биографии игроков, CC BY-SA), кандидаты из Wikidata',
 };
