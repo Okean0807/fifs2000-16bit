@@ -100,6 +100,7 @@ export class MatchRenderer {
   private readonly fieldSheets: HTMLCanvasElement[] = [];
   private readonly keeperSheets: (HTMLCanvasElement | null)[] = [];
   private readonly numbers: HTMLCanvasElement[] = [];
+  private readonly keeperNumbers: HTMLCanvasElement[] = [];
   private readonly ballSheet = buildBallSheet(this.pool);
   private readonly playerShadow = buildShadow(this.pool, 22, 10);
   private readonly ballShadow = buildShadow(this.pool, 12, 6);
@@ -115,7 +116,9 @@ export class MatchRenderer {
       const keeper = data.position === 'GK';
       this.fieldSheets.push(this.sheetOf(m, i, false));
       this.keeperSheets.push(keeper ? this.sheetOf(m, i, true) : null);
-      this.numbers.push(buildNumber(this.pool, data.number, this.kitOf(m, i, keeper)));
+      this.numbers.push(buildNumber(this.pool, data.number, this.kitOf(m, i, false)));
+      // Номера обеих расцветок: по ходу матча игрока могут поставить в ворота или вернуть в поле.
+      this.keeperNumbers.push(buildNumber(this.pool, data.number, this.kitOf(m, i, true)));
     }
   }
 
@@ -208,7 +211,7 @@ export class MatchRenderer {
       const nx = this.master.numbers[anchor];
       if (nx >= 0) {
         this.queue.add(
-          this.numbers[p.squadIndex], 0, 0, NUMBER_W, NUMBER_H,
+          (keeper ? this.keeperNumbers : this.numbers)[p.squadIndex], 0, 0, NUMBER_W, NUMBER_H,
           left + nx - (NUMBER_W >> 1), top + this.master.numbers[anchor + 1], depth, layer,
         );
       }

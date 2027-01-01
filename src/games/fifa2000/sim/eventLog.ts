@@ -3,6 +3,8 @@
 export const EVENT_GOAL = 0;
 export const EVENT_CARD = 1;
 export const EVENT_INJURY = 2;
+/** `player` — вышел, `other` — ушёл, `detail` — причина. */
+export const EVENT_SUB = 3;
 
 const CAPACITY = 256;
 

@@ -256,7 +256,9 @@ export interface MatchRequest {
   home: TeamData;
   away: TeamData;
   kits: MatchKits;
-  /** Id 11 игроков старта, первый — вратарь. */
+  homeFormation: Formation;
+  awayFormation: Formation;
+  /** Id 11 игроков старта в порядке мест схемы, первый — вратарь. */
   homeLineup: string[];
   awayLineup: string[];
   homeBench: string[];
@@ -271,6 +273,14 @@ export interface MatchRequest {
 }
 
 // ───────────────────────── sim → season ─────────────────────────
+
+export interface MatchSubstitutionEvent {
+  minute: number;
+  side: TeamSide;
+  playerOutId: string;
+  playerInId: string;
+  reason: 'tactical' | 'injury';
+}
 
 export interface MatchGoalEvent {
   /** Игровая минута, 1..120. */
@@ -307,6 +317,7 @@ export interface MatchResult {
   goals: MatchGoalEvent[];
   cards: MatchCardEvent[];
   injuries: MatchInjuryEvent[];
+  substitutions: MatchSubstitutionEvent[];
   /** Накопленная за матч усталость 0..1 по id всех, кто выходил на поле. Пусто без `rules.fatigue`. */
   fatigueDelta: Record<string, number>;
 }

@@ -1,6 +1,7 @@
 import { PITCH_CX, PITCH_CY } from '../core/constants';
 import { CUE_OUTRAGE } from './cues';
 import { EVENT_CARD, EVENT_INJURY } from './eventLog';
+import { bringOn, logSubstitution, SUB_INJURY, SUB_TACTICAL } from './substitutions';
 import type { Footballer } from './footballer';
 import { inOwnBox } from './keeper';
 import type { MatchState } from './matchState';
@@ -110,23 +111,27 @@ function expel(m: MatchState, p: Footballer): void {
   m.squadStatus[sacrificed.squadIndex] = 2;
   sacrificed.sendOff();
   m.replacePlayer(p, next, 3);
-  if (sub >= 0) team.substitutions++;
+  if (sub >= 0) {
+    team.substitutions++;
+    logSubstitution(m, p.team, sub, sacrificed.squadIndex, SUB_TACTICAL);
+  }
 }
 
 function injure(m: MatchState, p: Footballer, severity: number): void {
   const matches = 1 + Math.floor(m.rng.next() * m.rng.next() * 12 * severity);
   m.log.add(EVENT_INJURY, logMinute(m), p.team, p.squadIndex, -1, matches);
-  const sub = m.findSubstitute(p.team, p.data);
-  m.subOut = p.squadIndex;
-  m.subIn = sub;
-  m.subTimer = 4;
-  if (sub < 0) {
-    p.injured = true;
+  // Команду человека менять решает он: травмированный доигрывает медленнее, пока его не заменят.
+  const sub = p.team === m.humanTeam ? -1 : m.findSubstitute(p.team, p.data);
+  if (sub >= 0) {
+    // Замена ИИ сразу: остановка на носилки ритм аркады не выдерживает.
+    bringOn(m, p, sub, SUB_INJURY);
     return;
   }
-  // Замена сразу: остановка на носилки ритм аркады не выдерживает.
-  m.teams[p.team].substitutions++;
-  m.replacePlayer(p, sub, 2);
+  p.injured = true;
+  m.subOut = p.squadIndex;
+  m.subIn = -1;
+  m.subInjury = true;
+  m.subTimer = 4;
 }
 
 /** Игрок, бывший вне игры в момент паса, дотянулся до мяча. */

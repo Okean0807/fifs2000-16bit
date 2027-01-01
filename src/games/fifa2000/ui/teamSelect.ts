@@ -12,11 +12,12 @@ import { VIEW_H, VIEW_W } from '../core/constants';
 import { type Catalog, type Confederation, isPlayable, type Place } from '../data/catalog';
 import { resolveMatchKits } from '../data/kits';
 import { displayName } from '../data/names';
-import { playerOverall } from '../data/ratings';
+import type { TeamSetup } from '../data/exhibition';
 import type { TeamRepository } from '../data/teamRepository';
-import type { MatchMode, TeamSummary } from '../types/contracts';
+import type { MatchKits, MatchMode, TeamSummary } from '../types/contracts';
 import type { MenuFrame } from './frame';
 import { JerseyCache } from './jersey';
+import { MANAGEMENT_HINTS, TeamManagement, TeamPlan } from './teamManagement';
 
 const R_CONF = 0;
 const R_COUNTRY = 1;
@@ -41,21 +42,9 @@ const HINTS: readonly ButtonHint[] = [
   { button: 'B', key: 'K', label: 'BACK' },
   { button: 'X', key: 'U', label: 'FILTER' },
   { button: 'Y', key: 'I', label: 'SIDE' },
-  { button: 'Z', key: 'O', label: 'LINEUP' },
+  { button: 'Z', key: 'O', label: 'SQUAD' },
   { button: 'S', key: 'ENTER', label: 'KICK OFF' },
 ];
-const HINTS_LINEUP: readonly ButtonHint[] = [
-  { button: 'D', key: 'AD', label: 'HOME / AWAY' },
-  { button: 'B', key: 'K', label: 'CLOSE' },
-];
-
-interface LineupRow {
-  number: number;
-  name: string;
-  position: string;
-  overall: number;
-}
-
 /** Всё видимое об одной стороне. */
 interface SideView {
   team: TeamSummary;
@@ -64,6 +53,7 @@ interface SideView {
   name: string;
   tier: string;
   playable: boolean;
+  formation: string;
   ratings: number[];
   jersey: HTMLCanvasElement | null;
   kitLabel: string;
@@ -74,6 +64,9 @@ export interface Selection {
   away: TeamSummary;
   homeAlternate: boolean;
   awayAlternate: boolean;
+  /** Заявки, собранные игроком; `undefined` — по умолчанию. */
+  homeSetup?: TeamSetup;
+  awaySetup?: TeamSetup;
 }
 
 export type SelectAction = 'none' | 'back' | 'start';
@@ -87,14 +80,16 @@ export class TeamSelect {
   private notice = '';
   private noticeTime = 0;
   private warning = '';
+  private kits!: MatchKits;
   private held = 0;
   private readonly nav = new MenuNav();
   private readonly jerseys: JerseyCache;
   private readonly places: Place[];
   private readonly alternate = [false, false];
   private readonly views: SideView[] = [];
-  /** Составы по id команды: строки, `null` — грузится, пустой список — не загрузился. */
-  private readonly lineups = new Map<string, LineupRow[] | null>();
+  /** Заявки по id команды: `null` — грузится, `false` — не загрузилась. */
+  private readonly plans = new Map<string, TeamPlan | null | false>();
+  private readonly management: TeamManagement;
 
   constructor(
     private readonly ui: UiKit,
@@ -108,6 +103,7 @@ export class TeamSelect {
     awayId: string,
   ) {
     this.jerseys = new JerseyCache(pool);
+    this.management = new TeamManagement(ui, frame, audio);
     const home = catalog.find(catalog.playable, homeId) ?? { confederation: 0, country: 0, division: 0, team: 0 };
     this.places = [home, catalog.find(catalog.playable, awayId) ?? { ...home }];
     this.refresh(0);
@@ -129,6 +125,8 @@ export class TeamSelect {
       away: this.views[1].team,
       homeAlternate: this.alternate[0],
       awayAlternate: this.alternate[1],
+      homeSetup: this.planOf(0)?.setup,
+      awaySetup: this.planOf(1)?.setup,
     };
   }
 
@@ -140,10 +138,12 @@ export class TeamSelect {
     const press = input.A.justPressed || input.C.justPressed;
 
     if (this.lineupOpen) {
-      if (stepX !== 0) this.showLineup(stepX > 0 ? 1 : 0);
-      else if (input.B.justPressed || input.Z.justPressed || press) {
+      if (input.Y.justPressed) this.showLineup(this.side === 0 ? 1 : 0);
+      else if (this.management.update(input, nav, stepX, this.planOf(this.side))) {
         this.lineupOpen = false;
-        this.audio.ui(UI_BACK);
+        // Схема и оценки на карточке — из заявки.
+        this.refresh(0);
+        this.refresh(1);
       }
       return 'none';
     }
@@ -273,7 +273,8 @@ export class TeamSelect {
     const division = country.divisions[place.division];
     const team = division?.teams[place.team] ?? emptyTeam();
     const playable = isPlayable(team);
-    const r = team.ratings;
+    const plan = this.plans.get(team.id);
+    const r = plan ? plan.ratings : team.ratings;
     const tier = division?.league ? `TIER ${division.league.tier}` : '';
     this.views[side] = {
       team,
@@ -286,6 +287,7 @@ export class TeamSelect {
       name: displayName(team.name),
       tier,
       playable,
+      formation: plan ? plan.formation : team.defaultFormation,
       ratings: r ? [r.att, r.mid, r.def, r.ovr] : [0, 0, 0, 0],
       jersey: null,
       kitLabel: '',
@@ -297,6 +299,7 @@ export class TeamSelect {
   private dress(): void {
     const [home, away] = this.views;
     const kits = resolveMatchKits(home.team, away.team, this.alternate[0], this.alternate[1]);
+    this.kits = kits;
     const wanted = this.alternate[1] ? away.team.awayKit : away.team.homeKit;
     this.warning = home.playable && away.playable && kits.away !== wanted
       ? (kits.away === away.team.homeKit || kits.away === away.team.awayKit
@@ -316,22 +319,23 @@ export class TeamSelect {
     return `${text.slice(0, cut)}..`;
   }
 
-  /** Состав грузится при первом просмотре; файл лиги кэширует репозиторий. */
+  private planOf(side: number): TeamPlan | null {
+    return this.plans.get(this.views[side].team.id) || null;
+  }
+
+  /** Состав грузится при первом открытии; файл лиги кэширует репозиторий. */
   private showLineup(side: 0 | 1): void {
     const { team, playable } = this.views[side];
     this.side = side;
     this.lineupOpen = true;
+    this.management.open();
     this.audio.ui(UI_SELECT);
-    if (!playable || this.lineups.get(team.id)?.length || this.lineups.get(team.id) === null) return;
-    this.lineups.set(team.id, null);
+    if (!playable || this.plans.get(team.id) || this.plans.get(team.id) === null) return;
+    this.plans.set(team.id, null);
     this.repository.loadTeam(team.id).then(
-      (data) => {
-        this.lineups.set(team.id, data.players.slice(0, 11).map((p) => ({
-          number: p.number, name: displayName(p.name), position: p.position, overall: playerOverall(p),
-        })));
-      },
+      (data) => this.plans.set(team.id, new TeamPlan(data)),
       (error: unknown) => {
-        this.lineups.set(team.id, []);
+        this.plans.set(team.id, false);
         console.warn(error);
       },
     );
@@ -341,12 +345,14 @@ export class TeamSelect {
     const { ui, frame } = this;
     ctx.fillStyle = '#0a1416';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    frame.draw(ctx, this.mode === 'match' ? 'TEAM SELECT' : 'PENALTIES');
-    ui.drawCapsule(ctx, 62, 15, 128, 20, this.allWorld);
-    ui.small.drawCentered(ctx, this.allWorld ? 'ALL WORLD' : 'PLAYABLE ONLY', 126, 21);
+    frame.draw(ctx, this.lineupOpen ? (this.showKeys ? 'TEAM MANAGEMENT' : 'MANAGEMENT') : this.mode === 'match' ? 'TEAM SELECT' : 'PENALTIES');
+    if (!this.lineupOpen) {
+      ui.drawCapsule(ctx, 62, 15, 128, 20, this.allWorld);
+      ui.small.drawCentered(ctx, this.allWorld ? 'ALL WORLD' : 'PLAYABLE ONLY', 126, 21);
+    }
     if (this.lineupOpen) {
-      this.renderLineup(ctx);
-      ui.drawButtonHints(ctx, HINTS_LINEUP, this.showKeys);
+      this.renderManagement(ctx);
+      ui.drawButtonHints(ctx, MANAGEMENT_HINTS, this.showKeys);
       return;
     }
     this.renderSide(ctx, 0);
@@ -376,7 +382,7 @@ export class TeamSelect {
     ui.drawInset(ctx, x, 156, SIDE_W, 132);
     ui.smallGold.draw(ctx, view.tier, x + 10, 164);
     ui.drawStars(ctx, x + 104, 161, view.team.prestige);
-    ui.small.drawRight(ctx, view.team.defaultFormation, x + SIDE_W - 10, 164);
+    ui.small.drawRight(ctx, view.formation, x + SIDE_W - 10, 164);
     if (view.jersey) {
       // Карточка гостей зеркальна: шкалы ближе к середине и не прячутся под тач-кнопками.
       const bars = side === 0 ? x + 88 : x + 10;
@@ -397,37 +403,22 @@ export class TeamSelect {
     ui.drawCapsule(ctx, x + 10, 263, 124, 20, kit);
     (kit ? ui.smallLime : ui.small).drawCentered(ctx, view.kitLabel, x + 72, 269);
     ui.drawCapsule(ctx, x + 144, 263, 124, 20, lineup);
-    (lineup ? ui.smallLime : ui.small).drawCentered(ctx, 'LINEUP', x + 206, 269);
+    (lineup ? ui.smallLime : ui.small).drawCentered(ctx, 'MANAGE XI', x + 206, 269);
   }
 
   private valueFont(selected: boolean): SportFont {
     return selected ? this.ui.smallLime : this.ui.small;
   }
 
-  private renderLineup(ctx: CanvasRenderingContext2D): void {
-    const { ui } = this;
-    const view = this.views[this.side];
-    ui.drawInset(ctx, 150, 62, 384, 266);
-    ui.smallLime.draw(ctx, this.side === 0 ? 'HOME' : 'AWAY', 164, 72);
-    ui.item.drawCentered(ctx, view.name, 342, 72);
-    const rows = view.playable ? this.lineups.get(view.team.id) : [];
-    if (!rows?.length) {
-      const message = !view.playable ? 'NO ROSTER' : rows === null ? 'LOADING...' : 'LOAD ERROR';
-      ui.gold.drawCentered(ctx, message, 342, 180);
-      return;
-    }
-    ui.dim.draw(ctx, 'NO', 170, 94);
-    ui.dim.draw(ctx, 'PLAYER', 206, 94);
-    ui.dim.draw(ctx, 'POS', 430, 94);
-    ui.dim.draw(ctx, 'OVR', 492, 94);
-    for (let i = 0; i < rows.length; i++) {
-      const y = 112 + i * 19;
-      const row = rows[i];
-      ui.smallGold.drawInt(ctx, row.number, 170, y);
-      ui.small.draw(ctx, row.name, 206, y);
-      ui.dim.draw(ctx, row.position, 430, y);
-      ui.smallLime.drawInt(ctx, row.overall, 494, y);
-    }
+  private renderManagement(ctx: CanvasRenderingContext2D): void {
+    const { team, playable } = this.views[this.side];
+    const kits = this.kits;
+    const plan = playable ? this.planOf(this.side) : null;
+    const message = !playable ? 'NO ROSTER' : this.plans.get(team.id) === false ? 'LOAD ERROR' : 'LOADING...';
+    this.management.render(
+      ctx, plan, this.side, this.side === 0 ? kits.home : kits.away,
+      this.side === 0 ? kits.homeKeeper : kits.awayKeeper, message,
+    );
   }
 }
 

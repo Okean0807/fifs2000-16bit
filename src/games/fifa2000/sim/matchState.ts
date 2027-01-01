@@ -30,7 +30,7 @@ export const SHOT_PENALTY = 3;
 export const SHOT_OWN_GOAL = 4;
 
 export const MAX_SHOOTOUT_KICKS = 40;
-const MAX_SUBSTITUTIONS = 3;
+export const MAX_SUBSTITUTIONS = 3;
 
 /** До этой высоты мяч берётся ногами. */
 export const CONTROL_HEIGHT = 14;
@@ -185,6 +185,9 @@ export class MatchState {
   subOut = -1;
   subIn = -1;
   subTimer = 0;
+  subInjury = false;
+  /** Сколько плановых замен ИИ уже рассмотрел. */
+  readonly aiSubWindows = new Uint8Array(2);
 
   // ── Заявка ──
   /** Все заявленные: старт и запас хозяев, затем гостей. */
@@ -235,8 +238,8 @@ export class MatchState {
     const { home, away } = request;
     this.rng = new Rng(request.seed);
     this.teams = [
-      new TeamState(home, 0, 1, home.defaultFormation),
-      new TeamState(away, 1, -1, away.defaultFormation),
+      new TeamState(home, 0, 1, request.homeFormation),
+      new TeamState(away, 1, -1, request.awayFormation),
     ];
     this.humanTeam = request.humanSide === 'home' ? 0 : request.humanSide === 'away' ? 1 : -1;
     this.rules = { ...request.rules };
@@ -259,8 +262,8 @@ export class MatchState {
     for (const p of this.players) this.squadStatus[p.squadIndex] = 1;
     this.applySettings();
     if (this.players.length !== 22) throw new Error('В стартовом составе должно быть по 11 игроков');
-    this.setFormation(0, home.defaultFormation);
-    this.setFormation(1, away.defaultFormation);
+    this.setFormation(0, request.homeFormation);
+    this.setFormation(1, request.awayFormation);
   }
 
   private addPlayer(team: TeamData, id: string, side: 0 | 1): void {

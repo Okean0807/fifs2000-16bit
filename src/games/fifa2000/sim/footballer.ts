@@ -183,6 +183,37 @@ export class Footballer {
     this.injured = false;
   }
 
+  /**
+   * Перестановка на поле: игроки меняются местами, тела остаются. Силы, усталость и травма уходят
+   * вместе с человеком.
+   */
+  swapPersona(other: Footballer): void {
+    const { data, squadIndex, stamina, fatigue, injured, exhausted } = this;
+    this.take(other.data, other.squadIndex, other.stamina, other.fatigue, other.injured, other.exhausted);
+    other.take(data, squadIndex, stamina, fatigue, injured, exhausted);
+  }
+
+  private take(
+    data: PlayerData, squadIndex: number, stamina: number, fatigue: number, injured: boolean, exhausted: boolean,
+  ): void {
+    this.assign(data, squadIndex);
+    this.stamina = stamina;
+    this.fatigue = fatigue;
+    this.injured = injured;
+    this.exhausted = exhausted;
+  }
+
+  /** Вышедший на замену начинает с чистого листа, а не с чужого подката. */
+  freshBody(): void {
+    this.action = 'run';
+    this.actionTimer = 0;
+    this.gesture = 'none';
+    this.gestureTimer = 0;
+    this.z = 0;
+    this.exhausted = false;
+    this.tackleCooldown = this.touchCooldown = this.carryTime = 0;
+  }
+
   sendOff(): void {
     this.action = 'off';
     this.actionTimer = 0;

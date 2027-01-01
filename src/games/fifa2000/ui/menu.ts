@@ -5,13 +5,12 @@ import { type ButtonHint, MenuNav, type UiKit } from '../../../console/uiKit';
 import { UI_BACK, UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
 import type { Camera } from '../render/camera';
 import type { MatchSim } from '../sim/match';
-import type { MatchState, TeamState } from '../sim/matchState';
-import type { TeamData } from '../types/contracts';
-import { displayName } from '../data/names';
+import type { MatchState } from '../sim/matchState';
 import type { MenuFrame } from './frame';
 import {
   changeOption, OPTIONS, renderAudio, renderOptions, renderRules, RULES, toggleRule,
 } from './settingsPanels';
+import { TACTICS_HINTS, TacticsScreen } from './tacticsScreen';
 
 /** Меню паузы: главное окно и подменю. Настройки действуют сразу и переходят в следующий матч. */
 
@@ -25,7 +24,6 @@ const M_NEW = 5;
 const M_MENU = 6;
 const M_EXIT = 7;
 
-const TACTICS = ['FORMATION', 'CAMERA', 'BACK'] as const;
 const HINTS_MAIN: readonly ButtonHint[] = [
   { button: 'D', key: 'WASD', label: 'SELECT' },
   { button: 'C', key: 'L', label: 'OK' },
@@ -53,9 +51,7 @@ export class PauseMenu {
   private mainCursor = 0;
   private readonly nav = new MenuNav();
   private readonly panel: AudioPanel;
-  /** Названия и номера стартового состава: считаются один раз на команду. */
-  private readonly names = new Map<TeamData, string>();
-  private readonly shirts: number[] = new Array<number>(11).fill(0);
+  private readonly tactics: TacticsScreen;
 
   constructor(
     private readonly ui: UiKit,
@@ -64,6 +60,7 @@ export class PauseMenu {
     private readonly showKeys: boolean,
   ) {
     this.panel = new AudioPanel(ui, audio);
+    this.tactics = new TacticsScreen(ui, frame, audio);
   }
 
   open(): void {
@@ -79,9 +76,13 @@ export class PauseMenu {
     }
     const { nav } = this;
     nav.update(input);
+    if (this.screen === 'tactics') {
+      const result = this.tactics.update(input, nav, sim, camera);
+      if (result === 'back') this.back();
+      return result === 'changed' ? 'changed' : 'none';
+    }
     const count = this.screen === 'main' ? MAIN.length
-      : this.screen === 'tactics' ? TACTICS.length
-        : this.screen === 'options' ? OPTIONS.length : RULES.length;
+      : this.screen === 'options' ? OPTIONS.length : RULES.length;
     if (nav.stepY !== 0) {
       this.cursor = (this.cursor + nav.stepY + count) % count;
       this.audio.ui(UI_MOVE);
@@ -92,7 +93,7 @@ export class PauseMenu {
         this.audio.ui(UI_BACK);
         return 'resume';
       }
-      return press ? this.choose(input) : 'none';
+      return press ? this.choose(input, sim) : 'none';
     }
     // Последняя строка каждого подменю — `BACK`.
     if (input.B.justPressed || (press && this.cursor === count - 1)) {
@@ -103,18 +104,21 @@ export class PauseMenu {
     const step = nav.stepX !== 0 ? nav.stepX : press ? 1 : 0;
     if (step === 0 || this.cursor === count - 1) return 'none';
     this.audio.ui(UI_SELECT);
-    this.change(sim, camera, step > 0 ? 1 : -1);
+    this.change(sim, step > 0 ? 1 : -1);
     return 'changed';
   }
 
-  private choose(input: InputManager): MenuAction {
+  private choose(input: InputManager, sim: MatchSim): MenuAction {
     this.audio.ui(UI_SELECT);
     switch (this.cursor) {
       case M_RESUME: return 'resume';
       case M_NEW: return 'newMatch';
       case M_MENU: return 'mainMenu';
       case M_EXIT: return 'exit';
-      case M_TACTICS: this.enter('tactics'); break;
+      case M_TACTICS:
+        this.enter('tactics');
+        this.tactics.open(sim.state);
+        break;
       case M_OPTIONS: this.enter('options'); break;
       case M_RULES: this.enter('rules'); break;
       case M_AUDIO:
@@ -136,13 +140,8 @@ export class PauseMenu {
     this.cursor = this.mainCursor;
   }
 
-  private change(sim: MatchSim, camera: Camera, step: 1 | -1): void {
+  private change(sim: MatchSim, step: 1 | -1): void {
     const m = sim.state;
-    if (this.screen === 'tactics') {
-      if (this.cursor === 0) sim.cycleFormation(step);
-      else camera.toggle();
-      return;
-    }
     if (this.screen === 'rules') toggleRule(m, this.cursor);
     else changeOption(m, this.cursor, step);
     m.applySettings();
@@ -153,12 +152,13 @@ export class PauseMenu {
     this.frame.draw(ctx, TITLES[this.screen]);
     switch (this.screen) {
       case 'main': this.renderMain(ctx, m); break;
-      case 'tactics': this.renderTactics(ctx, m, camera); break;
+      case 'tactics': this.tactics.render(ctx, sim, camera); break;
       case 'options': this.renderOptionsScreen(ctx, m); break;
       case 'rules': renderRules(ctx, this.ui, this.frame, m, this.cursor); break;
       case 'audio': renderAudio(ctx, this.ui, this.frame, this.panel); break;
     }
-    const hints = this.screen === 'main' ? HINTS_MAIN : this.screen === 'audio' ? AUDIO_HINTS : HINTS_SUB;
+    const hints = this.screen === 'main' ? HINTS_MAIN : this.screen === 'audio' ? AUDIO_HINTS
+      : this.screen === 'tactics' ? TACTICS_HINTS : HINTS_SUB;
     this.ui.drawButtonHints(ctx, hints, this.showKeys);
   }
 
@@ -191,54 +191,13 @@ export class PauseMenu {
     const { kits } = m.request;
     const kit = team.side === 0 ? kits.home : kits.away;
     const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
-    frame.drawPitch(ctx, x + 12, y + 44, w - 24, 170, team, kit, keeper, null);
+    frame.drawPitch(ctx, x + 12, y + 44, w - 24, 170, team.formation, kit, keeper, null);
     ui.dim.draw(ctx, 'FORMATION', x + 14, y + 224);
     ui.gold.draw(ctx, team.formation, x + 96, y + 223);
     const minute = Math.min(120, m.minute) | 0;
     const end = ui.gold.drawInt(ctx, minute, x + w - 40, y + 223);
     ui.gold.draw(ctx, "'", end, y + 223);
     ui.dim.drawRight(ctx, 'MINUTE', x + w - 48, y + 224);
-  }
-
-  private teamName(data: TeamData): string {
-    let name = this.names.get(data);
-    if (name === undefined) {
-      name = displayName(data.name);
-      this.names.set(data, name);
-    }
-    return name;
-  }
-
-  /** Номера игроков на поле — по их текущим местам. */
-  private numbers(m: MatchState, team: TeamState): readonly number[] {
-    const first = team === m.teams[0] ? 0 : 11;
-    for (let i = 0; i < 11; i++) this.shirts[i] = m.players[first + i].data.number;
-    return this.shirts;
-  }
-
-  private renderTactics(ctx: CanvasRenderingContext2D, m: MatchState, camera: Camera): void {
-    const { ui, frame } = this;
-    const team = m.teams[m.humanTeam === 1 ? 1 : 0];
-    for (let i = 0; i < TACTICS.length; i++) {
-      // Значение — под названием: колонка узкая.
-      const row = 76 + i * 54;
-      const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, 70, row, 200, TACTICS[i], selected);
-      if (i === 0) ui.drawSelector(ctx, 170, row + 23, 80, team.formation, selected);
-      else if (i === 1) ui.drawSelector(ctx, 170, row + 23, 80, camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', selected);
-    }
-    ui.drawInset(ctx, 70, 236, 200, 82);
-    const { kits } = m.request;
-    const kit = team.side === 0 ? kits.home : kits.away;
-    const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
-    frame.drawChip(ctx, kit, 80, 244);
-    ui.item.draw(ctx, this.teamName(team.data), 102, 252);
-    frame.drawCup(ctx, 80, 268);
-    ui.dim.draw(ctx, 'STARTING XI', 138, 282);
-    ui.gold.draw(ctx, team.formation, 138, 298);
-
-    ui.drawInset(ctx, 290, 72, 324, 246);
-    frame.drawPitch(ctx, 300, 82, 304, 226, team, kit, keeper, this.numbers(m, team));
   }
 
   private renderOptionsScreen(ctx: CanvasRenderingContext2D, m: MatchState): void {
@@ -251,7 +210,7 @@ export class PauseMenu {
     const { kits } = m.request;
     const kit = team.side === 0 ? kits.home : kits.away;
     const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
-    this.frame.drawPitch(ctx, 424, 160, 180, 120, team, kit, keeper, null);
+    this.frame.drawPitch(ctx, 424, 160, 180, 120, team.formation, kit, keeper, null);
     ui.gold.drawCentered(ctx, team.formation, 514, 292);
   }
 }

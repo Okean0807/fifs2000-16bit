@@ -1,6 +1,7 @@
 import type { MatchCardEvent, MatchResult, TeamSide } from '../types/contracts';
-import { EVENT_CARD, EVENT_GOAL, EVENT_INJURY } from './eventLog';
+import { EVENT_CARD, EVENT_GOAL, EVENT_INJURY, EVENT_SUB } from './eventLog';
 import { GOAL_KINDS, type MatchState } from './matchState';
+import { SUB_INJURY } from './substitutions';
 
 const CARDS: readonly MatchCardEvent['card'][] = ['yellow', 'secondYellow', 'red'];
 
@@ -18,6 +19,7 @@ export function buildResult(m: MatchState): MatchResult {
     goals: [],
     cards: [],
     injuries: [],
+    substitutions: [],
     fatigueDelta: {},
   };
   for (let i = 0; i < log.count; i++) {
@@ -34,6 +36,11 @@ export function buildResult(m: MatchState): MatchResult {
       result.cards.push({ minute, side, playerId, card: CARDS[detail] });
     } else if (log.kind[i] === EVENT_INJURY) {
       result.injuries.push({ minute, side, playerId, matchesOut: detail });
+    } else if (log.kind[i] === EVENT_SUB) {
+      result.substitutions.push({
+        minute, side, playerInId: playerId, playerOutId: squad[log.other[i]].id,
+        reason: detail === SUB_INJURY ? 'injury' : 'tactical',
+      });
     }
   }
   if (m.rules.fatigue) {

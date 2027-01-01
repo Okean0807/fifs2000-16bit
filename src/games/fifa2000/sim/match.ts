@@ -12,6 +12,8 @@ import type { Footballer } from './footballer';
 import type { GoalFrame } from './goal';
 import { FORMATION_CYCLE } from './formations';
 import { keeperContact, thinkKeeper } from './keeper';
+import { aiSubstitutions } from './aiSubs';
+import { type SubResult, substitute, swapPositions } from './substitutions';
 import { MatchState, SHOT_OPEN, SHOT_OWN_GOAL } from './matchState';
 import { thinkPlayer, thinkTeam } from './outfield';
 import { kickIsDead, nextKick, recordKick, shootoutDecided, startShootout } from './penalties';
@@ -95,6 +97,18 @@ export class MatchSim {
     if (m.phase === 'play' && !m.shootout) resolveSlides(m);
     if (m.phase !== 'setPiece') this.updateBall(dt, input);
     this.advance(dt, gameMinutes);
+    // Плановые замены ИИ — только пока мяч мёртв.
+    if (m.phase !== 'play' && !m.shootout) aiSubstitutions(m);
+  }
+
+  /** Замена по решению игрока; тратит одну из трёх. */
+  substitute(pitchIndex: number, squadIndex: number): SubResult {
+    return substitute(this.state, pitchIndex, squadIndex);
+  }
+
+  /** Два игрока на поле меняются местами, замена не тратится. */
+  swapPositions(a: number, b: number): SubResult {
+    return swapPositions(this.state, a, b);
   }
 
   private think(dt: number, input: InputManager): void {

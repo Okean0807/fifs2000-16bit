@@ -1,3 +1,4 @@
+import { subsLeft } from '../sim/substitutions';
 import type { Camera } from '../render/camera';
 import type { MatchState, SetPieceKind } from '../sim/matchState';
 import { VIEW_H, VIEW_W } from '../core/constants';
@@ -63,6 +64,7 @@ export class Hud {
     if (paused || m.phase === 'fullTime') return;
     this.notice(ctx, m);
     if (m.subTimer > 0) this.substitution(ctx, m);
+    this.injured(ctx, m);
 
     if (m.phase === 'setPiece') this.setPieceHint(ctx, m);
     else if (this.showKeyHint && m.period === 1 && m.clock < HINT_TIME) {
@@ -132,13 +134,29 @@ export class Hud {
   private substitution(ctx: CanvasRenderingContext2D, m: MatchState): void {
     ctx.fillStyle = PANEL;
     ctx.fillRect(VIEW_W - 138, 44, 128, 28);
-    this.yellow.draw(ctx, 'INJURED', VIEW_W - 134, 48);
+    this.yellow.draw(ctx, m.subInjury ? 'INJURED' : 'OUT', VIEW_W - 134, 48);
     this.white.draw(ctx, m.squad[m.subOut].shortName, VIEW_W - 84, 48);
     if (m.subIn >= 0) {
       this.yellow.draw(ctx, 'IN', VIEW_W - 134, 60);
       this.white.draw(ctx, m.squad[m.subIn].shortName, VIEW_W - 84, 60);
     } else {
-      this.white.draw(ctx, 'PLAYS ON', VIEW_W - 134, 60);
+      const canChange = m.sideOfSquad(m.subOut) === m.humanTeam && subsLeft(m, m.humanTeam) > 0;
+      this.white.draw(ctx, canChange ? 'PAUSE: SUB' : 'PLAYS ON', VIEW_W - 134, 60);
+    }
+  }
+
+  /** Травмированный своей команды на поле: напоминание, пока его не заменят. */
+  private injured(ctx: CanvasRenderingContext2D, m: MatchState): void {
+    const side = m.humanTeam;
+    if (side < 0 || m.shootout || m.subTimer > 0) return;
+    for (let i = side * 11; i < side * 11 + 11; i++) {
+      const p = m.players[i];
+      if (!p.injured || p.sentOff) continue;
+      ctx.fillStyle = PANEL;
+      ctx.fillRect(VIEW_W - 138, 44, 128, 28);
+      this.yellow.draw(ctx, '+ INJURED', VIEW_W - 134, 48);
+      this.white.draw(ctx, p.data.shortName, VIEW_W - 134, 60);
+      return;
     }
   }
 

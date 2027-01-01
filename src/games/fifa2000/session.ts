@@ -2,7 +2,7 @@ import { BufferPool } from '../../console/buffer';
 import type { ConsoleHost } from '../../console/cartridge';
 import { UiKit } from '../../console/uiKit';
 import { MatchAudio } from './audio/matchAudio';
-import { createExhibition } from './data/exhibition';
+import { createExhibition, type TeamSetup } from './data/exhibition';
 import { UI_BACK, UI_SELECT } from '../../console/uiSounds';
 import { Camera } from './render/camera';
 import { MatchRenderer } from './render/matchRenderer';
@@ -25,6 +25,8 @@ export interface Fixture {
   homeAlternate: boolean;
   awayAlternate: boolean;
   mode: MatchMode;
+  homeSetup?: TeamSetup;
+  awaySetup?: TeamSetup;
 }
 
 /** Чем закончился шаг: картридж разбирает сессию и открывает экран. */
@@ -53,7 +55,7 @@ export class Session {
   ) {
     this.settings = loadSettings(host.storage, defaultSettings());
     const settings = this.settings;
-    this.sim = createSim(fixture, settings, fixture.home.defaultFormation, fixture.away.defaultFormation);
+    this.sim = createSim(fixture, settings);
     this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
     const ui = new UiKit();
@@ -151,7 +153,8 @@ export class Session {
   }
 }
 
-function createSim(fixture: Fixture, settings: Settings, home: Formation, away: Formation): MatchSim {
+/** `home` / `away` — схемы, выбранные по ходу прошлого матча. */
+function createSim(fixture: Fixture, settings: Settings, home?: Formation, away?: Formation): MatchSim {
   const request: MatchRequest = createExhibition(randomSeed(), fixture.home, fixture.away, fixture);
   request.camera = settings.camera;
   request.style = settings.style;
@@ -159,8 +162,8 @@ function createSim(fixture: Fixture, settings: Settings, home: Formation, away: 
   request.weather = settings.weather;
   request.rules = { ...settings.rules };
   const sim = new MatchSim(request);
-  sim.state.setFormation(0, home);
-  sim.state.setFormation(1, away);
+  if (home) sim.state.setFormation(0, home);
+  if (away) sim.state.setFormation(1, away);
   return sim;
 }
 

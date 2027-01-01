@@ -8,8 +8,7 @@ import { fillRounded, metalFrame, paintBall, paintCup, vertical } from '../../..
 import type { UiKit } from '../../../console/uiKit';
 import { VIEW_H, VIEW_W } from '../core/constants';
 import { FORMATIONS } from '../sim/formations';
-import type { TeamState } from '../sim/matchState';
-import type { KitColors } from '../types/contracts';
+import type { Formation, KitColors } from '../types/contracts';
 
 /** Центральное окно. */
 export const WIN_X = 54;
@@ -61,13 +60,20 @@ export class MenuFrame {
    */
   drawPitch(
     ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number,
-    team: TeamState, kit: KitColors, keeperKit: KitColors, squadNumbers: readonly number[] | null,
+    formation: Formation, kit: KitColors, keeperKit: KitColors, squadNumbers: readonly number[] | null,
+    highlight = -1, empty = 0,
   ): void {
     ctx.drawImage(this.pitch(w, h), x, y);
-    const slots = FORMATIONS[team.formation];
+    const slots = FORMATIONS[formation];
     for (let i = 0; i < slots.length; i++) {
+      // Бит `empty` — место удалённого.
+      if ((empty & (1 << i)) !== 0) continue;
       const dx = (x + 14 + slots[i].u * (w - 36)) | 0;
       const dy = (y + 11 + slots[i].v * (h - 22)) | 0;
+      if (i === highlight) {
+        ctx.fillStyle = '#ffe14a';
+        ctx.fillRect(dx - 10, dy - 10, 20, 20);
+      }
       const dot = this.dot(i === 0 ? keeperKit : kit);
       ctx.drawImage(dot, dx - (NUMBER_DOT >> 1), dy - (NUMBER_DOT >> 1));
       if (squadNumbers) {

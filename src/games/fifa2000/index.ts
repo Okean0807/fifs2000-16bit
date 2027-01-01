@@ -180,7 +180,7 @@ export class Fifa2000 implements GameCartridge {
   }
 
   private load(run: Run): void {
-    const { home, away, homeAlternate, awayAlternate } = run.select!.selection;
+    const { home, away, ...choice } = run.select!.selection;
     const { mode } = this;
     this.screen = 'loading';
     this.loadingTime = 0;
@@ -189,7 +189,7 @@ export class Fifa2000 implements GameCartridge {
     Promise.all([run.repository.loadTeam(home.id), run.repository.loadTeam(away.id)])
       .then(([homeTeam, awayTeam]) => {
         if (run.abort.signal.aborted) return;
-        this.fixture = { home: homeTeam, away: awayTeam, homeAlternate, awayAlternate, mode };
+        this.fixture = { ...choice, home: homeTeam, away: awayTeam, mode };
       })
       .catch((error: unknown) => this.fail(run, error));
   }

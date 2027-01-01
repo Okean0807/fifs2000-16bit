@@ -4,7 +4,7 @@ import { type ButtonHint, MenuNav, type UiKit } from '../../../console/uiKit';
 import { UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
 import { VIEW_W } from '../core/constants';
 import { drawCard } from '../render/matchRenderer';
-import { EVENT_CARD, EVENT_GOAL } from '../sim/eventLog';
+import { EVENT_CARD, EVENT_GOAL, EVENT_SUB } from '../sim/eventLog';
 import { type MatchState, SHOT_OWN_GOAL, SHOT_PENALTY } from '../sim/matchState';
 import type { TeamData } from '../types/contracts';
 import { displayName } from '../data/names';
@@ -14,6 +14,8 @@ import type { MenuFrame } from './frame';
 
 /** Кнопки молчат, пока игрок не отпустил удар, с которым закончился матч, с. */
 const LOCK = 1;
+/** Место под название в табло. */
+const NAME_W = 162;
 const MAX_ROWS = 8;
 const ROW_H = 15;
 const COLUMN_W = 268;
@@ -96,8 +98,10 @@ export class FullTimeScreen {
       const chip = t === 0 ? 82 : 582;
       this.frame.drawChip(ctx, t === 0 ? m.request.kits.home : m.request.kits.away, chip, 80, true);
       const name = this.teamName(data);
-      if (t === 0) ui.item.draw(ctx, name, chip + 28, 96);
-      else ui.item.drawRight(ctx, name, chip - 12, 96);
+      // Длинное название мельче, иначе заезжает под счёт.
+      const font = ui.item.width(name) > NAME_W ? ui.small : ui.item;
+      if (t === 0) font.draw(ctx, name, chip + 28, 96);
+      else font.drawRight(ctx, name, chip - 12, 96);
     }
     ui.drawCapsule(ctx, cx - 70, 76, 140, 44, false);
     const shootout = m.request.mode === 'penalties';
@@ -160,6 +164,17 @@ export class FullTimeScreen {
       if (kind !== EVENT_GOAL) continue;
       if (log.detail[i] === SHOT_OWN_GOAL) ui.dim.draw(ctx, 'OG', end, y + 1);
       else if (log.detail[i] === SHOT_PENALTY) ui.dim.draw(ctx, 'PEN', end, y + 1);
+    }
+    // Замены — под голами и удалениями: вышедший зелёным, ушедший серым.
+    for (let i = 0; i < log.count; i++) {
+      if (log.kind[i] !== EVENT_SUB) continue;
+      const row = log.side[i] === 0 ? home++ : away++;
+      if (row >= MAX_ROWS) continue;
+      const x = log.side[i] === 0 ? 86 : 362;
+      const y = LIST_Y - 3 + row * ROW_H;
+      ui.dim.draw(ctx, "'", ui.dim.drawInt(ctx, log.minute[i], x, y), y);
+      const end = ui.smallLime.draw(ctx, m.squad[log.player[i]].shortName, x + 34, y) + 6;
+      ui.dim.draw(ctx, m.squad[log.other[i]].shortName, ui.dim.draw(ctx, 'FOR', end, y) + 5, y);
     }
     this.columnFooter(ctx, home, 70);
     this.columnFooter(ctx, away, 346);
