@@ -1,4 +1,5 @@
 import type { ConsoleHost } from '../../console/cartridge';
+import { UiKit } from '../../console/uiKit';
 import { MatchAudio } from './audio/matchAudio';
 import { createExhibition } from './data/exhibition';
 import { UI_BACK, UI_SELECT } from '../../console/uiSounds';
@@ -7,6 +8,7 @@ import { MatchRenderer } from './render/matchRenderer';
 import type { PlayerMaster } from './render/sprites';
 import { type Settings, loadSettings, saveSettings } from './settings';
 import { MatchSim } from './sim/match';
+import { FullTimeScreen } from './ui/fullTime';
 import { Hud } from './ui/hud';
 import { PauseMenu } from './ui/menu';
 
@@ -25,6 +27,7 @@ export class Session {
   private readonly renderer: MatchRenderer;
   private readonly hud: Hud;
   private readonly menu: PauseMenu;
+  private readonly fullTime: FullTimeScreen;
   private readonly sound: MatchAudio;
   private paused = false;
 
@@ -41,7 +44,9 @@ export class Session {
     this.sim = createSim(defaults.seed, settings);
     this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
-    this.menu = new PauseMenu(host.audio);
+    const ui = new UiKit();
+    this.menu = new PauseMenu(ui, host.audio, !host.touch);
+    this.fullTime = new FullTimeScreen(ui, host.audio, !host.touch);
     this.sound = new MatchAudio(host.audio);
     this.camera.mode = settings.camera;
     this.camera.snapTo(this.sim.state.ball.x, this.sim.state.ball.y);
@@ -56,8 +61,9 @@ export class Session {
       this.save();
     }
     if (m.phase === 'fullTime' && !this.paused) {
-      if (input.start.justPressed) this.newMatch();
-      else if (input.B.justPressed) this.host.returnToLauncher();
+      const choice = this.fullTime.update(dt, input);
+      if (choice === 'newMatch') this.newMatch();
+      else if (choice === 'exit') this.host.returnToLauncher();
       return;
     }
     if (input.start.justPressed) {
@@ -67,7 +73,7 @@ export class Session {
       this.host.audio.duck(this.paused);
     }
     if (this.paused) {
-      const action = this.menu.update(input, this.sim);
+      const action = this.menu.update(input, this.sim, this.camera);
       if (action === 'changed') this.save();
       else if (action === 'resume') {
         this.paused = false;
@@ -91,7 +97,8 @@ export class Session {
     const frozen = this.paused || m.phase === 'fullTime';
     this.renderer.render(ctx, this.camera, m, frozen ? 1 : this.host.alpha);
     this.hud.render(ctx, m, this.camera, this.host.fps, this.paused);
-    if (this.paused) this.menu.render(ctx, this.sim);
+    if (this.paused) this.menu.render(ctx, this.sim, this.camera);
+    else if (m.phase === 'fullTime') this.fullTime.render(ctx, m);
   }
 
   destroy(): void {
@@ -114,6 +121,7 @@ export class Session {
     this.renderer.reset();
     this.hud.reset();
     this.sound.reset();
+    this.fullTime.reset();
     this.host.audio.duck(false);
     this.paused = false;
     this.camera.snapTo(m.ball.x, m.ball.y);

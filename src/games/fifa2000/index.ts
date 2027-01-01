@@ -12,6 +12,7 @@ export class Fifa2000 implements GameCartridge {
   readonly id = 'fifa2000';
   readonly title = 'FIFA 2000';
   readonly subtitle = 'SEASON 1999/2000';
+  readonly emblem = 'ball';
 
   private session: Session | null = null;
   private host: ConsoleHost | null = null;

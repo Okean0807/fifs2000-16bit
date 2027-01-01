@@ -4,6 +4,8 @@ import type { CartridgeStorage } from './storage';
 
 /** Контракт между оболочкой и играми. Оболочка знает об игре только это. */
 
+export type Emblem = 'ball' | 'puck';
+
 export interface ConsoleHost {
   /** Внутреннее разрешение экрана в пикселях. */
   readonly width: number;
@@ -31,6 +33,8 @@ export interface GameCartridge {
   readonly id: string;
   readonly title: string;
   readonly subtitle: string;
+  /** Эмблема на карточке лаунчера. */
+  readonly emblem?: Emblem;
   init(host: ConsoleHost): void;
   /** Фиксированный шаг 1/60 с. */
   update(dt: number): void;
@@ -45,6 +49,7 @@ export interface ComingSoonSlot {
   readonly title: string;
   readonly subtitle: string;
   readonly comingSoon: true;
+  readonly emblem?: Emblem;
 }
 
 export type LauncherSlot = GameCartridge | ComingSoonSlot;

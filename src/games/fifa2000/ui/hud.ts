@@ -3,8 +3,6 @@ import type { MatchState, SetPieceKind } from '../sim/matchState';
 import { VIEW_H, VIEW_W } from '../core/constants';
 import { drawCard } from '../render/matchRenderer';
 import { PixelFont } from '../../../console/pixelFont';
-import { EVENT_CARD, EVENT_GOAL } from '../sim/eventLog';
-import { SHOT_OWN_GOAL, SHOT_PENALTY } from '../sim/matchState';
 
 const PANEL = 'rgba(16,20,44,0.85)';
 const ACCENT = '#e8b820';
@@ -33,7 +31,6 @@ const SET_HINTS_PAD: Readonly<Record<SetPieceKind, string>> = {
   penalty: 'HOLD C + D-PAD',
 };
 const PERIOD_END = [0, 45, 90, 105, 120, 120];
-const MAX_ROWS = 9;
 
 export class Hud {
   private readonly white = new PixelFont('#ffffff');
@@ -62,11 +59,8 @@ export class Hud {
     this.status(ctx, camera, fps);
     if (m.shootout) this.shootout(ctx, m);
     else this.playerPanel(ctx, m);
-    if (paused) return;
-    if (m.phase === 'fullTime') {
-      this.fullTime(ctx, m);
-      return;
-    }
+    // Паузу и финальный экран рисуют их собственные окна.
+    if (paused || m.phase === 'fullTime') return;
     this.notice(ctx, m);
     if (m.subTimer > 0) this.substitution(ctx, m);
 
@@ -167,43 +161,6 @@ export class Hud {
     this.yellow.drawInt(ctx, m.homeScore, cx - 48, y - 4, 1, 3);
     this.yellow.draw(ctx, '-', cx - 7, y - 4, 3);
     this.yellow.drawInt(ctx, m.awayScore, cx + 32, y - 4, 1, 3);
-  }
-
-  private fullTime(ctx: CanvasRenderingContext2D, m: MatchState): void {
-    ctx.fillStyle = 'rgba(8,10,24,0.72)';
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    const cx = VIEW_W / 2;
-    this.yellow.drawCentered(ctx, m.notice, cx, 60, 4);
-    this.bigScore(ctx, m, 108);
-    if (m.decidedBy === 'penalties') {
-      this.white.draw(ctx, 'PENS', cx - 70, 130);
-      this.white.drawInt(ctx, m.homePens, cx - 24, 130);
-      this.white.draw(ctx, '-', cx - 3, 130);
-      this.white.drawInt(ctx, m.awayPens, cx + 18, 130);
-    } else if (m.decidedBy === 'extraTime') {
-      this.white.drawCentered(ctx, 'AFTER EXTRA TIME', cx, 130);
-    }
-    let home = 0;
-    let away = 0;
-    const log = m.log;
-    for (let i = 0; i < log.count; i++) {
-      const kind = log.kind[i];
-      const red = kind === EVENT_CARD && log.detail[i] > 0;
-      if (kind !== EVENT_GOAL && !red) continue;
-      const row = log.side[i] === 0 ? home++ : away++;
-      if (row >= MAX_ROWS) continue;
-      const x = log.side[i] === 0 ? 150 : 360;
-      const y = 152 + row * 14;
-      this.yellow.drawInt(ctx, log.minute[i], x, y);
-      if (red) drawCard(ctx, x + 22, y - 2, 2);
-      const name = m.squad[log.player[i]].shortName;
-      this.white.draw(ctx, name, x + 34, y);
-      if (kind !== EVENT_GOAL) continue;
-      const end = x + 38 + name.length * 6;
-      if (log.detail[i] === SHOT_OWN_GOAL) this.yellow.draw(ctx, 'OG', end, y);
-      else if (log.detail[i] === SHOT_PENALTY) this.yellow.draw(ctx, 'PEN', end, y);
-    }
-    this.white.drawCentered(ctx, this.showKeyHint ? 'ENTER: NEW MATCH   K: EXIT' : 'START: NEW MATCH   B: EXIT', cx, 320);
   }
 
   private shootout(ctx: CanvasRenderingContext2D, m: MatchState): void {
