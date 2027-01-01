@@ -61,14 +61,14 @@ export class MenuFrame {
    */
   drawPitch(
     ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number,
-    team: TeamState, squadNumbers: readonly number[] | null,
+    team: TeamState, kit: KitColors, keeperKit: KitColors, squadNumbers: readonly number[] | null,
   ): void {
     ctx.drawImage(this.pitch(w, h), x, y);
     const slots = FORMATIONS[team.formation];
     for (let i = 0; i < slots.length; i++) {
       const dx = (x + 14 + slots[i].u * (w - 36)) | 0;
       const dy = (y + 11 + slots[i].v * (h - 22)) | 0;
-      const dot = this.dot(i === 0 ? team.data.kitKeeper : team.data.kitHome);
+      const dot = this.dot(i === 0 ? keeperKit : kit);
       ctx.drawImage(dot, dx - (NUMBER_DOT >> 1), dy - (NUMBER_DOT >> 1));
       if (squadNumbers) {
         const n = squadNumbers[i];

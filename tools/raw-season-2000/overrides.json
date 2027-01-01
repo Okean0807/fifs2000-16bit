@@ -1,0 +1,742 @@
+{
+ "es_real_madrid:Iker Casillas": {
+  "rating": 80
+ },
+ "es_real_madrid:Bodo Illgner": {
+  "rating": 77
+ },
+ "es_real_madrid:Michel Salgado": {
+  "rating": 79,
+  "traits": [
+   "engine"
+  ],
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "es_real_madrid:Roberto Carlos": {
+  "rating": 87,
+  "traits": [
+   "speedster",
+   "freeKick",
+   "power_shot",
+   "leftFooted"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved",
+  "stats": {
+   "spd": 94,
+   "acc": 93,
+   "pow": 97,
+   "cur": 90
+  }
+ },
+ "es_real_madrid:Fernando Hierro": {
+  "rating": 86,
+  "traits": [
+   "captain",
+   "penaltyTaker",
+   "power_shot"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown",
+  "stats": {
+   "pas": 85,
+   "pow": 89,
+   "hea": 87
+  }
+ },
+ "es_real_madrid:Fernando Redondo": {
+  "rating": 87,
+  "traits": [
+   "playmaker"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown",
+  "stats": {
+   "pas": 90,
+   "dri": 87
+  }
+ },
+ "es_real_madrid:Raúl": {
+  "rating": 90,
+  "traits": [
+   "poacher",
+   "curve_shot",
+   "leftFooted"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "sho": 92,
+   "awr": 95
+  }
+ },
+ "es_real_madrid:Steve McManaman": {
+  "rating": 82,
+  "traits": [
+   "dribbler"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "es_real_madrid:Fernando Morientes": {
+  "rating": 83,
+  "traits": [
+   "aerial",
+   "poacher"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "hea": 93
+  }
+ },
+ "es_real_madrid:Savio": {
+  "rating": 81,
+  "traits": [
+   "dribbler",
+   "crosser",
+   "leftFooted"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "es_real_madrid:Ivan Campo": {
+  "rating": 77,
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "es_real_madrid:Iván Helguera": {
+  "rating": 79,
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "es_real_madrid:Nicolas Anelka": {
+  "rating": 83,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved",
+  "stats": {
+   "spd": 93,
+   "acc": 92
+  }
+ },
+ "es_real_madrid:Guti": {
+  "rating": 80,
+  "traits": [
+   "playmaker",
+   "leftFooted"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "es_real_madrid:Manuel Sanchís": {
+  "rating": 76,
+  "traits": [
+   "captain"
+  ]
+ },
+ "es_real_madrid:Clarence Seedorf": {
+  "rating": 85,
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "it_juventus:Edwin van der Sar": {
+  "rating": 85,
+  "skinTone": "light",
+  "hairColor": "brown",
+  "stats": {
+   "ref": 86,
+   "hnd": 84
+  }
+ },
+ "it_juventus:Michelangelo Rampulla": {
+  "rating": 72
+ },
+ "it_juventus:Ciro Ferrera": {
+  "rating": 82,
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "it_juventus:Paolo Montero": {
+  "rating": 82,
+  "traits": [
+   "ballWinner",
+   "leftFooted"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black",
+  "stats": {
+   "agg": 97
+  }
+ },
+ "it_juventus:Mark Iuliano": {
+  "rating": 79,
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "it_juventus:Gianluca Pessotto": {
+  "rating": 79,
+  "traits": [
+   "crosser"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "it_juventus:Antonio Conte": {
+  "rating": 82,
+  "traits": [
+   "captain",
+   "engine"
+  ],
+  "skinTone": "light",
+  "hairColor": "shaved"
+ },
+ "it_juventus:Edgar Davids": {
+  "rating": 86,
+  "traits": [
+   "ballWinner",
+   "engine",
+   "leftFooted"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black",
+  "stats": {
+   "sta": 97,
+   "tac": 90
+  }
+ },
+ "it_juventus:Zinedine Zidane": {
+  "rating": 93,
+  "traits": [
+   "playmaker",
+   "dribbler",
+   "freeKick",
+   "curve_shot",
+   "penaltyTaker"
+  ],
+  "skinTone": "tan",
+  "hairColor": "shaved",
+  "stats": {
+   "dri": 97,
+   "pas": 96
+  }
+ },
+ "it_juventus:Filippo Inzaghi": {
+  "rating": 86,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "awr": 96,
+   "sho": 90
+  }
+ },
+ "it_juventus:Alessandro Del Piero": {
+  "rating": 89,
+  "traits": [
+   "freeKick",
+   "dribbler",
+   "curve_shot",
+   "penaltyTaker"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "cur": 95,
+   "dri": 92
+  }
+ },
+ "it_juventus:Gianluca Zambrotta": {
+  "rating": 81,
+  "traits": [
+   "engine"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "spd": 88
+  }
+ },
+ "it_juventus:Alessio Tacchinardi": {
+  "rating": 79,
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "it_juventus:Darko Kovacevic": {
+  "rating": 80,
+  "traits": [
+   "aerial"
+  ],
+  "skinTone": "light",
+  "hairColor": "black",
+  "stats": {
+   "hea": 89
+  }
+ },
+ "it_juventus:Sunday Oliseh": {
+  "rating": 79,
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_bayern:Oliver Kahn": {
+  "rating": 90,
+  "traits": [
+   "penaltyStopper",
+   "captain"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair",
+  "stats": {
+   "ref": 92,
+   "hnd": 88
+  }
+ },
+ "de_bayern:Bixente Lizarazu": {
+  "rating": 85,
+  "traits": [
+   "leftFooted"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_bayern:Markus Babbel": {
+  "rating": 80
+ },
+ "de_bayern:Samuel Osei Kuffour": {
+  "rating": 82,
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_bayern:Patrick Andersson": {
+  "rating": 81,
+  "traits": [
+   "aerial"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "de_bayern:Thomas Linke": {
+  "rating": 80,
+  "skinTone": "light",
+  "hairColor": "shaved"
+ },
+ "de_bayern:Stefan Effenberg": {
+  "rating": 86,
+  "traits": [
+   "captain",
+   "playmaker",
+   "power_shot"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "de_bayern:Mehmet Scholl": {
+  "rating": 86,
+  "traits": [
+   "playmaker",
+   "dribbler",
+   "curve_shot"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_bayern:Jens Jeremies": {
+  "rating": 81,
+  "traits": [
+   "ballWinner"
+  ]
+ },
+ "de_bayern:Thorsten Fink": {
+  "rating": 78
+ },
+ "de_bayern:Michael Tarnat": {
+  "rating": 78,
+  "traits": [
+   "power_shot",
+   "leftFooted"
+  ]
+ },
+ "de_bayern:Paulo Sérgio": {
+  "rating": 84,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black",
+  "shortName": "Paulo_Sérgio"
+ },
+ "de_bayern:Giovane Élber": {
+  "rating": 86,
+  "traits": [
+   "poacher",
+   "aerial"
+  ],
+  "skinTone": "dark",
+  "hairColor": "shaved"
+ },
+ "de_bayern:Roque Santa Cruz": {
+  "rating": 79,
+  "skinTone": "light",
+  "hairColor": "black",
+  "shortName": "Santa_Cruz"
+ },
+ "de_bayern:Carsten Jancker": {
+  "rating": 80,
+  "traits": [
+   "aerial"
+  ],
+  "skinTone": "light",
+  "hairColor": "shaved"
+ },
+ "de_bayern:Hasan Salihamidzic": {
+  "rating": 81,
+  "traits": [
+   "engine",
+   "speedster"
+  ],
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "de_bayern:Lothar Matthäus": {
+  "rating": 82,
+  "traits": [
+   "playmaker"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_leverkusen:Zé Roberto": {
+  "rating": 83,
+  "traits": [
+   "dribbler",
+   "leftFooted"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_leverkusen:Emerson": {
+  "rating": 85,
+  "traits": [
+   "ballWinner"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "de_leverkusen:Ulf Kirsten": {
+  "rating": 84,
+  "traits": [
+   "poacher"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_leverkusen:Oliver Neuville": {
+  "rating": 81,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_leverkusen:Stefan Beinlich": {
+  "rating": 80,
+  "traits": [
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "de_leverkusen:Michael Ballack": {
+  "rating": 82,
+  "traits": [
+   "aerial",
+   "power_shot"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_leverkusen:Jens Nowotny": {
+  "rating": 83,
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_leverkusen:Robert Kovac": {
+  "rating": 80
+ },
+ "de_leverkusen:Paulo Roberto Rink": {
+  "rating": 78,
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "de_hertha:Gabor Király": {
+  "rating": 79,
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_hertha:Sebastian Deisler": {
+  "rating": 82,
+  "traits": [
+   "dribbler",
+   "curve_shot"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_hertha:Dariusz Wosz": {
+  "rating": 81,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "de_hertha:Michael Preetz": {
+  "rating": 80,
+  "traits": [
+   "aerial",
+   "poacher"
+  ]
+ },
+ "de_hertha:Ali Daei": {
+  "rating": 78,
+  "traits": [
+   "aerial"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "de_dortmund:Jens Lehmann": {
+  "rating": 82
+ },
+ "de_dortmund:Jürgen Kohler": {
+  "rating": 81,
+  "traits": [
+   "ballWinner"
+  ]
+ },
+ "de_dortmund:Andreas Möller": {
+  "rating": 82,
+  "traits": [
+   "playmaker",
+   "crosser"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_dortmund:Fredi Bobic": {
+  "rating": 80,
+  "traits": [
+   "aerial"
+  ]
+ },
+ "de_dortmund:Heiko Herrlich": {
+  "rating": 79
+ },
+ "de_dortmund:Lars Ricken": {
+  "rating": 79
+ },
+ "de_dortmund:Evanílson": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_dortmund:Dedê": {
+  "rating": 80,
+  "traits": [
+   "speedster",
+   "leftFooted"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_dortmund:Victor Ikpeba": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_1860:Martin Max": {
+  "rating": 81,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "de_1860:Thomas Häßler": {
+  "rating": 80,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ],
+  "skinTone": "light",
+  "hairColor": "brown"
+ },
+ "de_kaiserslautern:Youri Djorkaeff": {
+  "rating": 85,
+  "traits": [
+   "playmaker",
+   "curve_shot"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "de_kaiserslautern:Ciriaco Sforza": {
+  "rating": 81,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "de_kaiserslautern:Olaf Marschall": {
+  "rating": 79,
+  "traits": [
+   "aerial"
+  ]
+ },
+ "de_hamburg:Hans-Jörg Butt": {
+  "rating": 80,
+  "traits": [
+   "penaltyTaker"
+  ]
+ },
+ "de_hamburg:Anthony Yeboah": {
+  "rating": 79,
+  "traits": [
+   "power_shot"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_hamburg:Mehdi Mahdavikia": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "de_werder:Marco Bode": {
+  "rating": 80,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "de_werder:Claudio Pizarro": {
+  "rating": 81,
+  "traits": [
+   "poacher",
+   "aerial"
+  ],
+  "skinTone": "tan",
+  "hairColor": "black"
+ },
+ "de_werder:Ailton": {
+  "rating": 81,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_werder:Andreas Herzog": {
+  "rating": 81,
+  "traits": [
+   "playmaker",
+   "freeKick",
+   "leftFooted"
+  ]
+ },
+ "de_werder:Torsten Frings": {
+  "rating": 79
+ },
+ "de_stuttgart:Krassimir Balakov": {
+  "rating": 83,
+  "traits": [
+   "playmaker",
+   "freeKick",
+   "leftFooted"
+  ],
+  "skinTone": "light",
+  "hairColor": "black"
+ },
+ "de_schalke:Marc Wilmots": {
+  "rating": 80,
+  "traits": [
+   "aerial"
+  ]
+ },
+ "de_schalke:Ebbe Sand": {
+  "rating": 80,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "light",
+  "hairColor": "fair"
+ },
+ "de_schalke:Emile Mpenza": {
+  "rating": 79,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_wolfsburg:Jonathan Akpoborie": {
+  "rating": 78,
+  "traits": [
+   "speedster"
+  ],
+  "skinTone": "dark",
+  "hairColor": "black"
+ },
+ "de_wolfsburg:Andrzej Juskowiak": {
+  "rating": 78
+ },
+ "de_rostock:Martin Pieckenhagen": {
+  "rating": 76
+ },
+ "de_frankfurt:Oka Nikolov": {
+  "rating": 74
+ },
+ "de_duisburg:Markus Beierle": {
+  "rating": 75
+ },
+ "de_bayern:Andrew Sinkala": {
+  "skinTone": "dark"
+ },
+ "de_bayern:Emanuel Bentil": {
+  "skinTone": "dark"
+ },
+ "de_dortmund:Otto Addo": {
+  "skinTone": "dark"
+ },
+ "de_dortmund:Ibrahim Tanko": {
+  "skinTone": "dark"
+ },
+ "de_dortmund:Francis Bugri": {
+  "skinTone": "dark"
+ },
+ "de_dortmund:Bashiru Gambo": {
+  "skinTone": "dark"
+ },
+ "de_wolfsburg:Charles Akonnor": {
+  "skinTone": "dark"
+ },
+ "de_wolfsburg:Jean-Kasongo Banza": {
+  "skinTone": "dark"
+ },
+ "de_schalke:Gerald Asamoah": {
+  "skinTone": "dark"
+ },
+ "de_frankfurt:Bacihorou Salou": {
+  "skinTone": "dark"
+ },
+ "de_ulm:Evans Wise": {
+  "skinTone": "dark"
+ }
+}

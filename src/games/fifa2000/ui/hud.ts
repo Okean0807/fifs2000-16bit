@@ -112,7 +112,7 @@ export class Hud {
     ctx.fillRect(x, 84, VIEW_W, 3);
     ctx.fillRect(x, 157, VIEW_W, 3);
     const team = m.lastScorer < 0 ? 0 : m.ownGoal ? 1 - m.players[m.lastScorer].team : m.players[m.lastScorer].team;
-    const kit = m.teams[team].data.kitHome;
+    const kit = team === 0 ? m.request.kits.home : m.request.kits.away;
     ctx.fillStyle = kit.shirt;
     ctx.fillRect(x + 60, 94, 14, 56);
     ctx.fillStyle = kit.pattern === 'plain' ? kit.shorts : kit.shirtAlt;
@@ -215,7 +215,7 @@ export class Hud {
 
   private team(ctx: CanvasRenderingContext2D, m: MatchState, side: 0 | 1, x: number, y: number): void {
     const data = m.teams[side].data;
-    const kit = data.kitHome;
+    const kit = side === 0 ? m.request.kits.home : m.request.kits.away;
     ctx.fillStyle = kit.shirt;
     ctx.fillRect(x, y + 4, 6, 14);
     ctx.fillStyle = kit.pattern === 'plain' ? kit.shorts : kit.shirtAlt;
@@ -251,7 +251,7 @@ export class Hud {
     ctx.fillRect(x, y, 160, 38);
     ctx.fillStyle = ACCENT;
     ctx.fillRect(x, y, 26, 38);
-    this.badge.drawInt(ctx, p.data.shirtNumber, x + (p.data.shirtNumber > 9 ? 2 : 8), y + 12, 1, 2);
+    this.badge.drawInt(ctx, p.data.number, x + (p.data.number > 9 ? 2 : 8), y + 12, 1, 2);
     this.white.draw(ctx, p.data.shortName, x + 32, y + 5);
     if (m.squadYellow[p.squadIndex] > 0) drawCard(ctx, x + 148, y + 3, 1);
     if (p.injured) this.yellow.draw(ctx, '+', x + 138, y + 5);

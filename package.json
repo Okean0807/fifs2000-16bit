@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "bake-sprites": "node tools/bake-sprites.mjs"
+    "bake-sprites": "node tools/bake-sprites.mjs",
+    "import-season": "node tools/import-season.mjs",
+    "validate-data": "node tools/validate-data.mjs"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

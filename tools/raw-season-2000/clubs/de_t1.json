@@ -1,0 +1,398 @@
+[
+ {
+  "id": "de_bayern",
+  "name": "Bayern München",
+  "shortName": "FCB",
+  "prestige": 5,
+  "budget": 40000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_leverkusen",
+  "name": "Bayer Leverkusen",
+  "shortName": "B04",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_hamburg",
+  "name": "Hamburger SV",
+  "shortName": "HSV",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "de_1860",
+  "name": "1860 München",
+  "shortName": "M60",
+  "prestige": 3,
+  "budget": 4000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ]
+ },
+ {
+  "id": "de_kaiserslautern",
+  "name": "1. FC Kaiserslautern",
+  "shortName": "FCK",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_hertha",
+  "name": "Hertha BSC",
+  "shortName": "BSC",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_wolfsburg",
+  "name": "VfL Wolfsburg",
+  "shortName": "WOB",
+  "prestige": 3,
+  "budget": 4000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_stuttgart",
+  "name": "VfB Stuttgart",
+  "shortName": "VFB",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "de_werder",
+  "name": "Werder Bremen",
+  "shortName": "SVW",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_unterhaching",
+  "name": "SpVgg Unterhaching",
+  "shortName": "UNT",
+  "prestige": 2,
+  "budget": 800000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_dortmund",
+  "name": "Borussia Dortmund",
+  "shortName": "BVB",
+  "prestige": 5,
+  "budget": 40000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_freiburg",
+  "name": "SC Freiburg",
+  "shortName": "SCF",
+  "prestige": 3,
+  "budget": 4000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_schalke",
+  "name": "Schalke 04",
+  "shortName": "S04",
+  "prestige": 4,
+  "budget": 15000000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_frankfurt",
+  "name": "Eintracht Frankfurt",
+  "shortName": "SGE",
+  "prestige": 3,
+  "budget": 4000000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_rostock",
+  "name": "Hansa Rostock",
+  "shortName": "FCH",
+  "prestige": 2,
+  "budget": 800000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_ulm",
+  "name": "SSV Ulm 1846",
+  "shortName": "ULM",
+  "prestige": 2,
+  "budget": 800000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_bielefeld",
+  "name": "Arminia Bielefeld",
+  "shortName": "DSC",
+  "prestige": 2,
+  "budget": 800000,
+  "formation": "3-5-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#1c50b8",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_duisburg",
+  "name": "MSV Duisburg",
+  "shortName": "MSV",
+  "prestige": 2,
+  "budget": 800000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ }
+]

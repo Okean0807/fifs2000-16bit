@@ -1,0 +1,398 @@
+[
+ {
+  "id": "de_union",
+  "name": "1. FC Union Berlin",
+  "shortName": "UNB",
+  "prestige": 4,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_dresdner_sc",
+  "name": "Dresdner SC",
+  "shortName": "DSC",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#d01828",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "de_aue",
+  "name": "Erzgebirge Aue",
+  "shortName": "AUE",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_jena",
+  "name": "Carl Zeiss Jena",
+  "shortName": "JEN",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_babelsberg",
+  "name": "SV Babelsberg 03",
+  "shortName": "BAB",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_sachsen_leipzig",
+  "name": "FC Sachsen Leipzig",
+  "shortName": "SAC",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_erfurt",
+  "name": "Rot-Weiß Erfurt",
+  "shortName": "RWE",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_dynamo_dresden",
+  "name": "Dynamo Dresden",
+  "shortName": "DYN",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_vfb_leipzig",
+  "name": "VfB Leipzig",
+  "shortName": "VBL",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f8d000",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "de_magdeburg",
+  "name": "1. FC Magdeburg",
+  "shortName": "FCM",
+  "prestige": 3,
+  "budget": 266666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_hertha_2",
+  "name": "Hertha BSC Amateure",
+  "shortName": "BSA",
+  "prestige": 2,
+  "budget": 53333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_stahl",
+  "name": "Eisenhüttenstädter FC Stahl",
+  "shortName": "EFC",
+  "prestige": 1,
+  "budget": 13333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_plauen",
+  "name": "VFC Plauen",
+  "shortName": "PLA",
+  "prestige": 2,
+  "budget": 53333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_halle",
+  "name": "VfL Halle 96",
+  "shortName": "HAL",
+  "prestige": 1,
+  "budget": 13333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#d01828",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "de_tebe_2",
+  "name": "Tennis Borussia Amateure",
+  "shortName": "TBA",
+  "prestige": 2,
+  "budget": 53333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_stendal",
+  "name": "Lok Altmark Stendal",
+  "shortName": "STE",
+  "prestige": 1,
+  "budget": 13333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_bfc_dynamo",
+  "name": "BFC Dynamo",
+  "shortName": "BFC",
+  "prestige": 2,
+  "budget": 53333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#8c1024",
+   "#8c1024",
+   "#f4f4f4",
+   "#8c1024"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_zwickau",
+  "name": "FSV Zwickau",
+  "shortName": "ZWI",
+  "prestige": 2,
+  "budget": 53333,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

@@ -1,4 +1,4 @@
-import type { KitColors, TeamData } from '../types/contracts';
+import type { HairColor, KitColors, SkinTone } from '../types/contracts';
 import { VIEW_H, VIEW_W } from '../core/constants';
 import { BALL_R } from '../sim/ball';
 import type { Footballer } from '../sim/footballer';
@@ -19,7 +19,6 @@ const BALL_FRAMES = 4;
 /** Путь игрока на один кадр бега, u. */
 const STRIDE_LENGTH = 6;
 /** Формы ближе этого расстояния в RGB считаются похожими. */
-const KIT_CLASH = 130;
 
 const MARKER_W = 15;
 const MARKER_H = 9;
@@ -87,24 +86,10 @@ function buildMarker(pool: BufferPool, color: string): HTMLCanvasElement {
   return canvas;
 }
 
-/** Средний цвет футболки с учётом узора. */
-function shirtDistance(a: KitColors, b: KitColors): number {
-  let sum = 0;
-  for (let shift = 0; shift <= 16; shift += 8) {
-    const mean = (k: KitColors): number => {
-      const main = (parseInt(k.shirt.slice(1), 16) >> shift) & 255;
-      const alt = (parseInt(k.shirtAlt.slice(1), 16) >> shift) & 255;
-      return k.pattern === 'plain' ? main : (main + alt) / 2;
-    };
-    sum += (mean(a) - mean(b)) ** 2;
-  }
-  return Math.sqrt(sum);
-}
-
-/** Гости надевают запасную форму, если основная сливается с формой хозяев. */
-function pickAwayKit(home: TeamData, away: TeamData): KitColors {
-  return shirtDistance(home.kitHome, away.kitHome) < KIT_CLASH ? away.kitAway : away.kitHome;
-}
+const SKIN: Readonly<Record<SkinTone, string>> = { light: '#ecbc94', tan: '#d49c6c', dark: '#8a5634' };
+const HAIR: Readonly<Record<HairColor, string>> = {
+  black: '#2c1c14', brown: '#5c3a20', fair: '#c89848', ginger: '#a8501c', shaved: '#c08c60',
+};
 
 export class MatchRenderer {
   private readonly pool = new BufferPool();
@@ -123,28 +108,27 @@ export class MatchRenderer {
   private readonly pressRing = buildRing(this.pool, '#58c8ff');
   private readonly pressMarker = buildMarker(this.pool, '#58c8ff');
   private readonly queue = new SpriteQueue(this.ballSheet);
-  private readonly awayKit: KitColors;
 
   constructor(m: MatchState, private readonly master: PlayerMaster) {
-    const { home, away } = m.request;
-    this.awayKit = pickAwayKit(home, away);
     for (let i = 0; i < m.squad.length; i++) {
       const data = m.squad[i];
       const keeper = data.position === 'GK';
       this.fieldSheets.push(this.sheetOf(m, i, false));
       this.keeperSheets.push(keeper ? this.sheetOf(m, i, true) : null);
-      this.numbers.push(buildNumber(this.pool, data.shirtNumber, this.kitOf(m, i, keeper)));
+      this.numbers.push(buildNumber(this.pool, data.number, this.kitOf(m, i, keeper)));
     }
   }
 
   private kitOf(m: MatchState, index: number, keeper: boolean): KitColors {
     const side = m.sideOfSquad(index);
-    const team = side === 0 ? m.request.home : m.request.away;
-    return keeper ? team.kitKeeper : side === 0 ? team.kitHome : this.awayKit;
+    const { kits } = m.request;
+    if (keeper) return side === 0 ? kits.homeKeeper : kits.awayKeeper;
+    return side === 0 ? kits.home : kits.away;
   }
 
   private sheetOf(m: MatchState, index: number, keeper: boolean): HTMLCanvasElement {
-    const { skinColor: skin, hairColor: hair } = m.squad[index];
+    const skin = SKIN[m.squad[index].skinTone];
+    const hair = HAIR[m.squad[index].hairColor];
     const key = `${m.sideOfSquad(index)}|${keeper}|${skin}|${hair}`;
     let sheet = this.looks.get(key);
     if (!sheet) {

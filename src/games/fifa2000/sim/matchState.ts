@@ -235,8 +235,8 @@ export class MatchState {
     const { home, away } = request;
     this.rng = new Rng(request.seed);
     this.teams = [
-      new TeamState(home, 0, 1, home.formation),
-      new TeamState(away, 1, -1, away.formation),
+      new TeamState(home, 0, 1, home.defaultFormation),
+      new TeamState(away, 1, -1, away.defaultFormation),
     ];
     this.humanTeam = request.humanSide === 'home' ? 0 : request.humanSide === 'away' ? 1 : -1;
     this.rules = { ...request.rules };
@@ -259,8 +259,8 @@ export class MatchState {
     for (const p of this.players) this.squadStatus[p.squadIndex] = 1;
     this.applySettings();
     if (this.players.length !== 22) throw new Error('В стартовом составе должно быть по 11 игроков');
-    this.setFormation(0, home.formation);
-    this.setFormation(1, away.formation);
+    this.setFormation(0, home.defaultFormation);
+    this.setFormation(1, away.defaultFormation);
   }
 
   private addPlayer(team: TeamData, id: string, side: 0 | 1): void {

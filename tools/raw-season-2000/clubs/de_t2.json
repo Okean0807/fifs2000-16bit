@@ -1,0 +1,398 @@
+[
+ {
+  "id": "de_koln",
+  "name": "1. FC Köln",
+  "shortName": "KOE",
+  "prestige": 4,
+  "budget": 3750000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "de_bochum",
+  "name": "VfL Bochum",
+  "shortName": "BOC",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_cottbus",
+  "name": "Energie Cottbus",
+  "shortName": "FCE",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_nurnberg",
+  "name": "1. FC Nürnberg",
+  "shortName": "FCN",
+  "prestige": 4,
+  "budget": 3750000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#8c1024",
+   "#8c1024",
+   "#16181e",
+   "#8c1024"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_gladbach",
+  "name": "Borussia Mönchengladbach",
+  "shortName": "BMG",
+  "prestige": 4,
+  "budget": 3750000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#148038",
+   "#148038"
+  ]
+ },
+ {
+  "id": "de_oberhausen",
+  "name": "Rot-Weiß Oberhausen",
+  "shortName": "RWO",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_furth",
+  "name": "SpVgg Greuther Fürth",
+  "shortName": "SGF",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "de_aachen",
+  "name": "Alemannia Aachen",
+  "shortName": "AAC",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#16181e",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_mainz",
+  "name": "1. FSV Mainz 05",
+  "shortName": "M05",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_hannover",
+  "name": "Hannover 96",
+  "shortName": "H96",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_chemnitz",
+  "name": "Chemnitzer FC",
+  "shortName": "CFC",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "de_waldhof",
+  "name": "Waldhof Mannheim",
+  "shortName": "SVW",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#16181e",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_stpauli",
+  "name": "FC St. Pauli",
+  "shortName": "STP",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#8c1024",
+   "#8c1024",
+   "#f4f4f4",
+   "#8c1024"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_kickers_stuttgart",
+  "name": "Stuttgarter Kickers",
+  "shortName": "SKI",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_fortuna_koln",
+  "name": "Fortuna Köln",
+  "shortName": "FKO",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "de_offenbach",
+  "name": "Kickers Offenbach",
+  "shortName": "OFC",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_karlsruhe",
+  "name": "Karlsruher SC",
+  "shortName": "KSC",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "de_tebe",
+  "name": "Tennis Borussia Berlin",
+  "shortName": "TBB",
+  "prestige": 3,
+  "budget": 1000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

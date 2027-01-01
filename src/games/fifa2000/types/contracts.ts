@@ -59,24 +59,91 @@ export interface PlayerStats {
   hnd: number;
 }
 
+/** Оттенки кожи и волос спрайта: игровая условность, в исторических источниках их нет. */
+export type SkinTone = 'light' | 'tan' | 'dark';
+export type HairColor = 'black' | 'brown' | 'fair' | 'ginger' | 'shaved';
+
 export interface PlayerData {
   id: string;
   name: string;
   /** Имя для HUD: латиница в верхнем регистре, до 12 символов. */
   shortName: string;
-  shirtNumber: number;
-  age: number;
-  /** Трёхбуквенный код страны. */
-  nationality: string;
+  number: number;
   position: Position;
+  /** `null` — в источнике года рождения нет. */
+  birthYear: number | null;
+  /** Трёхбуквенный код страны; пустая строка — неизвестно. */
+  nationality: string;
+  /** Оценка конвейера импорта, а не исторические данные. */
   stats: PlayerStats;
   traits: PlayerTrait[];
-  /** Трансферная стоимость, евро. */
-  value: number;
-  /** Зарплата в неделю, евро. */
-  wage: number;
-  skinColor: string;
-  hairColor: string;
+  skinTone: SkinTone;
+  hairColor: HairColor;
+}
+
+// ───────────────────────── Мир: конфедерации, страны, лиги ─────────────────────────
+
+export type ConfederationId = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'AFC' | 'CAF' | 'OFC';
+
+/**
+ * `verified` — полный состав из страницы клуба за сезон; `partial` — собран по биографиям игроков
+ * (может быть неполным, номера условные); `pending_import` — состава нет, ждёт импорта.
+ */
+export type RosterStatus = 'verified' | 'partial' | 'pending_import';
+
+export type Tier = 1 | 2 | 3;
+
+export type ContinentalCompetition =
+  | 'championsLeague' | 'uefaCup' | 'intertoto'
+  | 'libertadores' | 'mercosur' | 'merconorte' | 'concacafChampions'
+  | 'asianClub' | 'cafChampions' | 'cafCup' | 'oceaniaClub';
+
+export interface ContinentalSlot {
+  competition: ContinentalCompetition;
+  places: number;
+}
+
+/** Переходы между дивизионами по итогам сезона. */
+export interface PromotionRule {
+  /** Мест без стыков. */
+  direct: number;
+  /** Мест в стыковых матчах. */
+  playoff: number;
+  /** `null` — лига выше (ниже) не описана или их несколько. */
+  targetLeagueId: string | null;
+  /** Если принимающая лига зависит от региона клуба. */
+  regionalTargets?: string[];
+}
+
+export interface LeagueData {
+  id: string;
+  countryId: string;
+  name: string;
+  tier: Tier;
+  regionalGroup?: string;
+  teamCount: number;
+  promotion: PromotionRule;
+  relegation: PromotionRule;
+  continentalSlots: ContinentalSlot[];
+  rosterStatus: RosterStatus;
+}
+
+export interface CountryData {
+  /** ISO 3166-1 alpha-3; у британских сборных — `ENG`, `SCO`, `WAL`, `NIR`. */
+  id: string;
+  name: string;
+  confederation: ConfederationId;
+  leagueIds: string[];
+  cupId: string | null;
+  nationalTeamId: string | null;
+}
+
+export interface NationalTeamData {
+  id: string;
+  countryId: string;
+  name: string;
+  confederation: ConfederationId;
+  rosterStatus: RosterStatus;
 }
 
 // ───────────────────────── Команды ─────────────────────────
@@ -95,22 +162,63 @@ export interface KitColors {
 
 export type Formation = '4-4-2' | '4-3-3' | '3-5-2' | '4-5-1' | '5-3-2';
 
-export interface TeamData {
+export interface TeamRatings {
+  att: number;
+  mid: number;
+  def: number;
+  ovr: number;
+}
+
+/** Строка `world_index.json`: всё о команде, кроме игроков. */
+export interface TeamSummary {
   id: string;
   name: string;
   /** Три буквы для табло. */
   shortName: string;
-  kind: 'club' | 'national';
-  country: string;
+  countryId: string;
   /** Id лиги; `null` у сборных. */
   leagueId: string | null;
-  formation: Formation;
-  kitHome: KitColors;
-  kitAway: KitColors;
-  kitKeeper: KitColors;
-  /** Трансферный бюджет, евро. */
+  /** `null` у сборных. */
+  tier: Tier | null;
+  /** 1..5. */
+  prestige: number;
+  /** Трансферный бюджет, евро; игровая оценка. */
   budget: number;
+  defaultFormation: Formation;
+  /** `null`, пока состава нет. */
+  ratings: TeamRatings | null;
+  homeKit: KitColors;
+  awayKit: KitColors;
+  rosterStatus: RosterStatus;
+}
+
+/** Полная команда из файла лиги. Первые 11 игроков — стартовый состав, первый — вратарь. */
+export interface TeamData extends TeamSummary {
+  kind: 'club' | 'national';
+  /** Номера в источнике не указаны и расставлены конвейером. */
+  numbersAssigned: boolean;
+  /** Откуда взят состав. */
+  source: string;
   players: PlayerData[];
+}
+
+export interface WorldIndex {
+  season: string;
+  /** Указание авторства источников: выводить вместе с данными. */
+  credits: string[];
+  confederations: { id: ConfederationId; name: string }[];
+  countries: CountryData[];
+  leagues: LeagueData[];
+  teams: TeamSummary[];
+  nationalTeams: NationalTeamData[];
+}
+
+/** Формы на конкретный матч: уже разведены по цветам. */
+export interface MatchKits {
+  home: KitColors;
+  away: KitColors;
+  homeKeeper: KitColors;
+  awayKeeper: KitColors;
 }
 
 // ───────────────────────── Настройки матча ─────────────────────────
@@ -144,6 +252,7 @@ export interface MatchRequest {
   seed: number;
   home: TeamData;
   away: TeamData;
+  kits: MatchKits;
   /** Id 11 игроков старта, первый — вратарь. */
   homeLineup: string[];
   awayLineup: string[];

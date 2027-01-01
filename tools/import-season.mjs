@@ -1,0 +1,311 @@
+/**
+ * Конвейер импорта сезона 1999/2000: `tools/raw-season-2000/` → `public/assets/fifa2000/data/`.
+ * Формат входных файлов — в `raw-season-2000/README.md`. Один и тот же вход даёт один и тот же выход.
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { FORMATIONS, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, STAT_KEYS } from './lib-season.mjs';
+
+const RAW = new URL('./raw-season-2000/', import.meta.url);
+const OUT = new URL('../public/assets/fifa2000/data/', import.meta.url);
+/** Год, относительно которого считается возраст в сезоне. */
+const SEASON_YEAR = 1999;
+
+const json = (url) => JSON.parse(readFileSync(url, 'utf8'));
+
+// ───────────────────────── Чтение сырых файлов ─────────────────────────
+
+/** CSV с кавычками; разделитель — запятая или точка с запятой (по строке заголовка). */
+function parseCsv(text) {
+  const clean = text.replace(/^\uFEFF/, '');
+  const head = clean.slice(0, clean.indexOf('\n'));
+  const sep = head.split(';').length > head.split(',').length ? ';' : ',';
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < clean.length; i++) {
+    const c = clean[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (clean[i + 1] === '"') cell += clean[++i];
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === sep) {
+      row.push(cell);
+      cell = '';
+    } else if (c === '\n') {
+      row.push(cell.replace(/\r$/, ''));
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else cell += c;
+  }
+  if (cell || row.length) rows.push([...row, cell]);
+  return rows.filter((r) => r.some((v) => v.trim()));
+}
+
+/** Названия колонок в разных выгрузках. */
+const ALIASES = {
+  team: ['team_id', 'club_id', 'team', 'club'],
+  number: ['number', 'shirt_number', 'squad_number', 'no', '#'],
+  name: ['name', 'player', 'player_name'],
+  position: ['position', 'pos', 'positions'],
+  born: ['birth_date', 'date_of_birth', 'dob', 'born', 'birth_year'],
+  age: ['age'],
+  nationality: ['nationality', 'nat', 'nation'],
+  apps: ['apps', 'appearances', 'caps', 'league_apps'],
+  goals: ['goals', 'gls', 'league_goals'],
+  source: ['source'],
+};
+
+function records(url) {
+  const [header, ...rows] = parseCsv(readFileSync(url, 'utf8'));
+  const names = header.map((h) => h.trim().toLowerCase().replace(/\s+/g, '_'));
+  const column = Object.fromEntries(
+    Object.entries(ALIASES).map(([key, list]) => [key, names.findIndex((n) => list.includes(n))]),
+  );
+  if (column.team < 0 || column.name < 0 || column.position < 0) {
+    throw new Error(`${url.pathname}: нужны колонки team_id, name, position`);
+  }
+  return rows.map((r) => Object.fromEntries(
+    Object.entries(column).map(([key, at]) => [key, at < 0 ? '' : (r[at] ?? '').trim()]),
+  ));
+}
+
+/** `GK`, `Goalkeeper`, `Centre-Back`, `D RC`, `M/F`, `S C` … → GK / DF / MF / FW. */
+export function parsePosition(raw) {
+  const p = raw.toUpperCase();
+  if (/^(G|GK)\b|KEEPER/.test(p)) return 'GK';
+  if (/BACK|DEFENDER|^(DF|D)\b|^SW\b/.test(p)) return 'DF';
+  if (/MIDFIELD|WINGER|^(MF|M|DM|AM)\b/.test(p)) return 'MF';
+  if (/FORWARD|STRIKER|ATTACK|^(FW|F|ST|S)\b/.test(p)) return 'FW';
+  return null;
+}
+
+/** Год из `1975-03-01`, `01-03-75`, `01.03.1975`, `1975` или из возраста. */
+function birthYear(born, age) {
+  const year = /(?:^|\D)(19\d\d)(?:\D|$)/.exec(born);
+  if (year) return Number(year[1]);
+  const short = /^\d{1,2}[-./]\d{1,2}[-./](\d\d)$/.exec(born);
+  if (short) return 1900 + Number(short[1]);
+  return Number(age) > 0 ? SEASON_YEAR - Number(age) : null;
+}
+
+const SPECIAL = { ß: 'SS', ø: 'O', Ø: 'O', ł: 'L', Ł: 'L', đ: 'D', Đ: 'D', æ: 'AE', ı: 'I', ð: 'D', '’': "'" };
+const ascii = (s) => s.replace(/[ßøØłŁđĐæıð’]/g, (c) => SPECIAL[c]).normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
+const PARTICLES = new Set(['van', 'von', 'de', 'der', 'den', 'del', 'di', 'da', 'le', 'el', 'al', 'ten', 'ter']);
+
+/** Фамилия для HUD: с приставкой (`VAN DER SAR`), не длиннее 12 знаков. */
+function shortName(name) {
+  const words = ascii(name.replace(/\s*\(.*\)$/, '')).split(/\s+/);
+  let from = words.length - 1;
+  while (from > 1 && PARTICLES.has(words[from - 1].toLowerCase())) from--;
+  const full = words.slice(from).join(' ').toUpperCase();
+  return (full.length > 12 ? words.at(-1).toUpperCase() : full).slice(0, 12);
+}
+
+// ───────────────────────── Калибровка ─────────────────────────
+
+/** FNV-1a: одинаковый разброс для одного игрока при каждом прогоне. */
+function hash(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+const TIER_BASE = { 1: 70, 2: 61, 3: 53 };
+/** Поправки к базовому уровню по амплуа, в порядке `STAT_KEYS`; у полевых `ref` и `hnd` — константы. */
+const ROLE = {
+  GK: [-16, -10, -6, 2, -28, -10, -48, -4, -28, -36, -48, 6, -24, 6, 4],
+  DF: [-1, -2, 2, 7, -8, -3, -20, 1, -14, 6, 8, 3, 6, 0, 0],
+  MF: [1, 2, 7, -1, 4, 6, -3, 1, 2, -6, -2, 3, 0, 0, 0],
+  FW: [6, 7, -1, 2, 4, -4, 8, 6, 0, 3, -28, 5, -6, 0, 0],
+};
+
+function calibrate(id, position, age, tier, prestige, apps, goals, override) {
+  let base = override?.rating ?? TIER_BASE[tier] + (prestige - 3) * 3.5;
+  if (override?.rating === undefined) {
+    if (age !== null) base += age < 20 ? -6 : age < 22 ? -3 : age < 24 ? -1 : age > 34 ? -4 : age > 32 ? -2 : 0;
+    // Игровая практика за сезон: известна не во всех источниках.
+    if (apps !== null) base += (Math.min(apps, 30) / 30 - 0.5) * 8;
+    if (goals !== null && apps > 0 && position !== 'GK') base += Math.min(4, (goals / apps) * 8);
+  }
+  const stats = {};
+  STAT_KEYS.forEach((key, i) => {
+    const noise = (hash(`${id}:${key}`) % 9) - 4;
+    let value = base + ROLE[position][i] + noise;
+    if (age !== null && age > 29) {
+      if (key === 'spd' || key === 'acc') value -= (age - 29) * 1.6;
+      if (key === 'sta' && age > 31) value -= (age - 31) * 2;
+      if (key === 'awr') value += Math.min(3, age - 29);
+    }
+    if (position !== 'GK' && key === 'ref') value = 15 + (noise >> 1);
+    if (position !== 'GK' && key === 'hnd') value = 12 + (noise >> 1);
+    stats[key] = Math.max(1, Math.min(99, Math.round(override?.stats?.[key] ?? value)));
+  });
+  return stats;
+}
+
+function overall(position, s) {
+  const value = position === 'GK' ? (s.ref * 2 + s.hnd * 2 + s.awr) / 5
+    : position === 'DF' ? (s.tac * 2 + s.awr + s.hea + s.str + s.spd) / 6
+      : position === 'MF' ? (s.pas * 2 + s.dri + s.awr + s.sta + (s.tac + s.sho) / 2) / 6
+        : (s.sho * 2 + s.spd + s.dri + s.awr + (s.hea + s.acc) / 2) / 6;
+  return Math.round(value);
+}
+
+const mean = (list) => Math.round(list.reduce((a, b) => a + b, 0) / list.length);
+
+// ───────────────────────── Состав ─────────────────────────
+
+/** Первые 11 — старт по схеме (вратарь, защита, полузащита, атака), дальше запас. */
+function select(players, formation) {
+  const rest = [...players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  const take = (test) => {
+    const at = rest.findIndex(test);
+    return at < 0 ? null : rest.splice(at, 1)[0];
+  };
+  const [df, mf, fw] = FORMATIONS[formation];
+  const lines = [['GK', 1], ['DF', df], ['MF', mf], ['FW', fw]];
+  const starters = lines.flatMap(([position, count]) => Array.from(
+    { length: count },
+    () => take((p) => p.position === position) ?? take((p) => p.position !== 'GK'),
+  ));
+  // Запас: вратарь и по игроку каждой линии, потом лучшие из оставшихся.
+  const bench = ['GK', 'DF', 'MF', 'FW'].map((position) => take((p) => p.position === position)).filter(Boolean);
+  const third = players.filter((p) => p.position === 'GK').length > 2 ? 3 : 2;
+  while (starters.length + bench.length < MAX_SQUAD && rest.length) {
+    const keepers = [...starters, ...bench].filter((p) => p?.position === 'GK').length;
+    const next = take((p) => p.position !== 'GK' || keepers < third);
+    if (!next) break;
+    bench.push(next);
+  }
+  return [...starters, ...bench];
+}
+
+function assignNumbers(squad) {
+  const used = new Set();
+  let assigned = false;
+  for (const p of squad) {
+    if (p.number > 0 && p.number < 100 && !used.has(p.number)) used.add(p.number);
+    else p.number = 0;
+  }
+  for (const p of squad) {
+    if (p.number) continue;
+    assigned = true;
+    let n = p.position === 'GK' ? 1 : 2;
+    while (used.has(n)) n++;
+    p.number = n;
+    used.add(n);
+  }
+  return assigned;
+}
+
+const kit = ([pattern, shirt, shirtAlt, shorts, socks]) => ({ pattern, shirt, shirtAlt, shorts, socks });
+const SOURCES = {
+  footballsquads: 'FootballSquads.com',
+  'wikipedia-season': 'Wikipedia, страница сезона клуба (CC BY-SA)',
+  wikipedia: 'Wikipedia (биографии игроков, CC BY-SA), кандидаты из Wikidata',
+};
+
+function buildTeam(club, league, rows, overrides) {
+  const byName = new Map();
+  for (const row of rows) {
+    const position = parsePosition(row.position);
+    if (!position || byName.has(row.name)) continue;
+    const override = overrides[`${club.id}:${row.name}`];
+    const year = birthYear(row.born, row.age);
+    const apps = row.apps === '' ? null : Number(row.apps);
+    const goals = row.goals === '' ? null : Number(row.goals);
+    const stats = calibrate(
+      `${club.id}:${row.name}`, position, year === null ? null : SEASON_YEAR - year,
+      league.tier, club.prestige, apps, goals, override,
+    );
+    // Низкий номер — слабый признак основы, когда статистики игр нет.
+    const number = Number(row.number) || 0;
+    byName.set(row.name, {
+      name: row.name, position, birthYear: year, nationality: row.nationality.toUpperCase().slice(0, 3),
+      number, stats, override, score: overall(position, stats) + (number > 0 && number <= 11 ? 3 : 0),
+    });
+  }
+  const all = [...byName.values()];
+  const keepers = all.filter((p) => p.position === 'GK').length;
+  const filled = all.length >= MIN_SQUAD && keepers >= MIN_KEEPERS;
+  const summary = {
+    id: club.id, name: club.name, shortName: club.shortName, countryId: league.countryId,
+    leagueId: league.id, tier: league.tier, prestige: club.prestige, budget: club.budget,
+    defaultFormation: club.formation, ratings: null, homeKit: kit(club.home), awayKit: kit(club.away),
+    rosterStatus: 'pending_import',
+  };
+  if (!filled) return { summary, team: null, found: all.length };
+
+  const squad = select(all, club.formation);
+  const numbersAssigned = assignNumbers(squad);
+  const source = rows[0].source || 'import';
+  const xi = squad.slice(0, 11);
+  const line = (...positions) => mean(xi.filter((p) => positions.includes(p.position)).map((p) => overall(p.position, p.stats)));
+  summary.ratings = { att: line('FW'), mid: line('MF'), def: line('DF', 'GK'), ovr: line('GK', 'DF', 'MF', 'FW') };
+  summary.rosterStatus = rows.every((r) => r.source !== 'wikipedia') ? 'verified' : 'partial';
+  const players = squad.map((p) => ({
+    id: `${club.id}-${p.number}`, name: p.name, shortName: p.override?.shortName ? ascii(p.override.shortName.replace('_', ' ')).toUpperCase().slice(0, 12) : shortName(p.name),
+    number: p.number, position: p.position, birthYear: p.birthYear, nationality: p.nationality,
+    stats: p.stats, traits: p.override?.traits ?? [],
+    skinTone: p.override?.skinTone ?? 'light', hairColor: p.override?.hairColor ?? ['brown', 'black', 'brown', 'fair'][hash(p.name) % 4],
+  }));
+  return {
+    summary,
+    team: { ...summary, kind: 'club', numbersAssigned, source: SOURCES[source] ?? source, players },
+    found: all.length,
+  };
+}
+
+// ───────────────────────── Сборка ─────────────────────────
+
+export function importSeason() {
+  const world = json(new URL('world.json', RAW));
+  const overrides = json(new URL('overrides.json', RAW));
+  rmSync(OUT, { recursive: true, force: true });
+  mkdirSync(new URL('leagues/', OUT), { recursive: true });
+  mkdirSync(new URL('national/', OUT), { recursive: true });
+
+  const summaries = [];
+  const pending = [];
+  const files = new Set(readdirSync(new URL('clubs/', RAW)).map((f) => f.replace(/\.json$/, '')));
+  for (const league of world.leagues) {
+    if (!files.delete(league.id)) {
+      league.rosterStatus = 'pending_import';
+      continue;
+    }
+    const clubs = json(new URL(`clubs/${league.id}.json`, RAW));
+    const csv = new URL(`squads/${league.id}.csv`, RAW);
+    const rows = existsSync(csv) ? records(csv) : [];
+    const unknown = rows.find((r) => !clubs.some((c) => c.id === r.team));
+    if (unknown) throw new Error(`${league.id}.csv: неизвестный клуб ${unknown.team}`);
+    const teams = [];
+    for (const club of clubs) {
+      const built = buildTeam(club, league, rows.filter((r) => r.team === club.id), overrides);
+      summaries.push(built.summary);
+      if (built.team) teams.push(built.team);
+      else pending.push(`${league.id}: ${club.name} (найдено ${built.found})`);
+    }
+    const count = (status) => clubs.length && teams.filter((t) => t.rosterStatus === status).length;
+    // Лига verified, только если все её клубы заведены и у всех полный состав.
+    league.rosterStatus = count('verified') >= league.teamCount ? 'verified'
+      : teams.length ? 'partial' : 'pending_import';
+    writeFileSync(new URL(`leagues/${league.id}.json`, OUT), JSON.stringify({ leagueId: league.id, teams }));
+  }
+  if (files.size) throw new Error(`Нет лиги в world.json: ${[...files].join(', ')}`);
+
+  for (const { id } of world.confederations) {
+    writeFileSync(new URL(`national/${id.toLowerCase()}.json`, OUT), JSON.stringify({ confederation: id, teams: [] }));
+  }
+  writeFileSync(new URL('world_index.json', OUT), JSON.stringify({ ...world, teams: summaries }));
+
+  const by = (status) => summaries.filter((t) => t.rosterStatus === status).length;
+  console.log(`стран ${world.countries.length}, лиг ${world.leagues.length}, клубов ${summaries.length}: `
+    + `verified ${by('verified')}, partial ${by('partial')}, pending_import ${by('pending_import')}`);
+  for (const line of pending) console.log(`  pending ${line}`);
+}
+
+importSeason();

@@ -8,6 +8,7 @@ import { DIFFICULTY_ORDER, HALF_MINUTES, TOGGLES, WEATHER_ORDER } from '../setti
 import type { MatchSim } from '../sim/match';
 import type { MatchState, TeamState } from '../sim/matchState';
 import type { Difficulty, HalfMinutes, TeamData, WeatherType } from '../types/contracts';
+import { displayName } from '../data/names';
 import type { MenuFrame } from './frame';
 
 /** Меню паузы: главное окно и подменю. Настройки действуют сразу и переходят в следующий матч. */
@@ -207,7 +208,7 @@ export class PauseMenu {
     for (let t = 0; t < 2; t++) {
       const data = m.teams[t].data;
       const left = t === 0 ? x + 10 : x + w - 24;
-      frame.drawChip(ctx, data.kitHome, left, y + 9);
+      frame.drawChip(ctx, t === 0 ? m.request.kits.home : m.request.kits.away, left, y + 9);
       if (t === 0) ui.item.draw(ctx, data.shortName, left + 18, y + 17);
       else ui.item.drawRight(ctx, data.shortName, left - 8, y + 17);
     }
@@ -217,7 +218,10 @@ export class PauseMenu {
     ui.score.drawInt(ctx, m.awayScore, cx + 16, y + 10);
 
     const team = m.teams[m.humanTeam === 1 ? 1 : 0];
-    frame.drawPitch(ctx, x + 12, y + 44, w - 24, 170, team, null);
+    const { kits } = m.request;
+    const kit = team.side === 0 ? kits.home : kits.away;
+    const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
+    frame.drawPitch(ctx, x + 12, y + 44, w - 24, 170, team, kit, keeper, null);
     ui.dim.draw(ctx, 'FORMATION', x + 14, y + 224);
     ui.gold.draw(ctx, team.formation, x + 96, y + 223);
     const minute = Math.min(120, m.minute) | 0;
@@ -229,7 +233,7 @@ export class PauseMenu {
   private teamName(data: TeamData): string {
     let name = this.names.get(data);
     if (name === undefined) {
-      name = data.name.toUpperCase();
+      name = displayName(data.name);
       this.names.set(data, name);
     }
     return name;
@@ -238,7 +242,7 @@ export class PauseMenu {
   /** Номера игроков на поле — по их текущим местам. */
   private numbers(m: MatchState, team: TeamState): readonly number[] {
     const first = team === m.teams[0] ? 0 : 11;
-    for (let i = 0; i < 11; i++) this.shirts[i] = m.players[first + i].data.shirtNumber;
+    for (let i = 0; i < 11; i++) this.shirts[i] = m.players[first + i].data.number;
     return this.shirts;
   }
 
@@ -254,14 +258,17 @@ export class PauseMenu {
       else if (i === 1) ui.drawSelector(ctx, 170, row + 23, 80, camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', selected);
     }
     ui.drawInset(ctx, 70, 236, 200, 82);
-    frame.drawChip(ctx, team.data.kitHome, 80, 244);
+    const { kits } = m.request;
+    const kit = team.side === 0 ? kits.home : kits.away;
+    const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
+    frame.drawChip(ctx, kit, 80, 244);
     ui.item.draw(ctx, this.teamName(team.data), 102, 252);
     frame.drawCup(ctx, 80, 268);
     ui.dim.draw(ctx, 'STARTING XI', 138, 282);
     ui.gold.draw(ctx, team.formation, 138, 298);
 
     ui.drawInset(ctx, 290, 72, 324, 246);
-    frame.drawPitch(ctx, 300, 82, 304, 226, team, this.numbers(m, team));
+    frame.drawPitch(ctx, 300, 82, 304, 226, team, kit, keeper, this.numbers(m, team));
   }
 
   private renderOptions(ctx: CanvasRenderingContext2D, m: MatchState): void {
@@ -281,7 +288,10 @@ export class PauseMenu {
     ui.drawInset(ctx, 414, 72, 200, 244);
     this.frame.drawCup(ctx, 490, 84);
     ui.item.drawCentered(ctx, 'EXHIBITION', 514, 140);
-    this.frame.drawPitch(ctx, 424, 160, 180, 120, team, null);
+    const { kits } = m.request;
+    const kit = team.side === 0 ? kits.home : kits.away;
+    const keeper = team.side === 0 ? kits.homeKeeper : kits.awayKeeper;
+    this.frame.drawPitch(ctx, 424, 160, 180, 120, team, kit, keeper, null);
     ui.gold.drawCentered(ctx, team.formation, 514, 292);
   }
 

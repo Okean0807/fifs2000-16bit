@@ -1,11 +1,24 @@
 import type { ConsoleHost, GameCartridge } from '../../console/cartridge';
 import { PixelFont } from '../../console/pixelFont';
 import { FIFA_SOUNDS } from './audio/bank';
+import { DEFAULT_AWAY, DEFAULT_HOME } from './data/exhibition';
+import { TeamRepository } from './data/teamRepository';
 import { loadPlayerMaster } from './render/sprites';
 import { Session } from './session';
 
 /** Замены синтеза живыми записями: см. `public/assets/fifa2000/audio/manifest.json`. */
 const SOUND_MANIFEST = `${import.meta.env.BASE_URL}assets/fifa2000/audio/manifest.json`;
+
+const DATABASE = `${import.meta.env.BASE_URL}assets/fifa2000/data/`;
+
+/** Пара матча; в dev-сборке её меняет `?match=de_koln,de_bochum`. */
+function matchTeams(): [string, string] {
+  if (import.meta.env.DEV) {
+    const [home, away] = new URLSearchParams(location.search).get('match')?.split(',') ?? [];
+    if (home && away) return [home, away];
+  }
+  return [DEFAULT_HOME, DEFAULT_AWAY];
+}
 
 /** Картридж №1. */
 export class Fifa2000 implements GameCartridge {
@@ -27,14 +40,18 @@ export class Fifa2000 implements GameCartridge {
     this.font = new PixelFont('#ffffff');
     const loading = new AbortController();
     this.loading = loading;
+    const repository = new TeamRepository(DATABASE, loading.signal);
+    const [homeId, awayId] = matchTeams();
     Promise.all([
       loadPlayerMaster(loading.signal),
       host.audio.loadBank(FIFA_SOUNDS, SOUND_MANIFEST, loading.signal),
+      repository.loadTeam(homeId),
+      repository.loadTeam(awayId),
     ])
-      .then(([master, bank]) => {
+      .then(([master, bank, home, away]) => {
         if (loading.signal.aborted) return;
         host.audio.use(bank);
-        this.start(new Session(host, master));
+        this.start(new Session(host, master, home, away));
       })
       .catch((error: unknown) => {
         if (loading.signal.aborted) return;

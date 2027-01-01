@@ -1,0 +1,24 @@
+[
+ {
+  "id": "es_real_madrid",
+  "name": "Real Madrid",
+  "shortName": "RMA",
+  "prestige": 5,
+  "budget": 60000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ }
+]

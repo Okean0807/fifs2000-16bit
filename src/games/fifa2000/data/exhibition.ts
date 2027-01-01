@@ -1,24 +1,29 @@
 import type { MatchRequest, TeamData, TeamSide } from '../types/contracts';
-import { JUVENTUS, REAL_MADRID } from './teams';
+import { resolveMatchKits } from './kits';
 
-/** Товарищеский матч: первые 11 игроков состава — старт, остальные — запас. */
+/** Пара быстрого матча, пока нет экрана выбора команд. */
+export const DEFAULT_HOME = 'es_real_madrid';
+export const DEFAULT_AWAY = 'it_juventus';
+
+/** Запасных в заявке. */
+const BENCH = 7;
+
+/** Товарищеский матч: первые 11 игроков состава — старт, следующие семь — запас. */
 export function createExhibition(
-  seed: number,
-  humanSide: TeamSide | null = 'home',
-  home: TeamData = REAL_MADRID,
-  away: TeamData = JUVENTUS,
+  seed: number, home: TeamData, away: TeamData, humanSide: TeamSide | null = 'home',
 ): MatchRequest {
-  const ids = (team: TeamData, from: number, to?: number): string[] =>
+  const ids = (team: TeamData, from: number, to: number): string[] =>
     team.players.slice(from, to).map((p) => p.id);
   return {
     matchId: `exhibition-${seed}`,
     seed,
     home,
     away,
+    kits: resolveMatchKits(home, away),
     homeLineup: ids(home, 0, 11),
     awayLineup: ids(away, 0, 11),
-    homeBench: ids(home, 11),
-    awayBench: ids(away, 11),
+    homeBench: ids(home, 11, 11 + BENCH),
+    awayBench: ids(away, 11, 11 + BENCH),
     humanSide,
     rules: {
       halfMinutes: 4, offsides: true, fouls: true, cards: true, injuries: true,

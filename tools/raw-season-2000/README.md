@@ -1,0 +1,57 @@
+# Сырые данные сезона 1999/2000
+
+Отсюда `npm run import-season` собирает `public/assets/fifa2000/data/` (папка пересоздаётся целиком),
+`npm run validate-data` проверяет результат. Файлы — UTF-8.
+
+| Файл | Что в нём |
+|---|---|
+| `world.json` | конфедерации, страны, лиги (без команд), сборные |
+| `clubs/<leagueId>.json` | клубы лиги: id, названия, престиж 1..5, бюджет, схема, формы |
+| `squads/<leagueId>.csv` | игроки клубов этой лиги |
+| `overrides.json` | ручные поправки для отдельных игроков |
+
+Лига без файла в `clubs/` попадает в индекс как `pending_import` без команд. Клуб, у которого меньше
+16 игроков или двух вратарей, — `pending_import` без состава.
+
+## squads/<leagueId>.csv
+
+Разделитель `,` или `;`, первая строка — заголовок, значения с разделителем берутся в кавычки.
+Обязательны `team_id`, `name`, `position`; остальное — по возможности.
+
+| Колонка | Другие принимаемые названия | Значения |
+|---|---|---|
+| `team_id` | `club_id`, `team`, `club` | id из `clubs/<leagueId>.json` |
+| `number` | `shirt_number`, `squad_number`, `no` | 1..99; пусто — назначит конвейер |
+| `name` | `player`, `player_name` | как в источнике |
+| `position` | `pos`, `positions` | `GK`, `Goalkeeper`, `D`, `Centre-Back`, `D RC`, `DM`, `M/F`, `FW`, `S C` … |
+| `birth_date` | `date_of_birth`, `dob`, `born`, `birth_year` | `1975-03-01`, `01-03-75`, `01.03.1975`, `1975` |
+| `age` | | возраст в 1999 году, если даты нет (выгрузки CM) |
+| `nationality` | `nat`, `nation` | трёхбуквенный код |
+| `apps`, `goals` | `appearances`, `caps`, `league_apps`, `gls` | за сезон |
+| `source` | | `footballsquads`, `wikipedia-season`, `wikipedia` или своё |
+
+Статус команды: `partial`, если хоть одна строка из `wikipedia`, иначе `verified`.
+
+**CM 99/00, Transfermarkt, WorldFootball/Wikipedia:** выгрузите таблицу в CSV и переименуйте колонки
+по таблице выше; `team_id` добавьте сами. Атрибуты CM (1..20) не читаются — характеристики всегда
+считает конвейер. Убедитесь, что условия источника разрешают использование данных.
+
+## overrides.json
+
+Ключ — `"<team_id>:<name>"` точно как в CSV. Все поля необязательны: `rating` (базовый уровень),
+`stats` (`{"spd": 94}`), `traits`, `skinTone` (`light|tan|dark`), `hairColor`
+(`black|brown|fair|ginger|shaved`), `shortName`.
+
+## Что в этих файлах — факты, а что оценка
+
+- **Из источников:** имена, номера, позиции, даты рождения, гражданство, состав клуба.
+- **Оценка проекта:** характеристики, престиж, бюджет, схема, цвета форм, кожа и волосы.
+
+## Источники и условия
+
+- `footballsquads`: Source of Material is <http://www.footballsquads.com>. Material: © FootballSquads.com,
+  1999 -, All Rights Reserved. **Только некоммерческое использование**, с этой пометкой
+  (<http://www.footballsquads.co.uk/tou.htm>).
+- `wikipedia-season`: составы со страниц сезона «Бохума» и «Теннис-Боруссии», CC BY-SA 4.0.
+- `wikipedia`: биографии игроков из английской и немецкой Википедии, CC BY-SA 4.0; список кандидатов —
+  Wikidata, CC0.

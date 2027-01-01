@@ -7,6 +7,7 @@ import { drawCard } from '../render/matchRenderer';
 import { EVENT_CARD, EVENT_GOAL } from '../sim/eventLog';
 import { type MatchState, SHOT_OWN_GOAL, SHOT_PENALTY } from '../sim/matchState';
 import type { TeamData } from '../types/contracts';
+import { displayName } from '../data/names';
 import type { MenuFrame } from './frame';
 
 /** Экран после финального свистка: табло, авторы голов и удаления, выбор дальше. */
@@ -78,7 +79,7 @@ export class FullTimeScreen {
   private teamName(data: TeamData): string {
     let name = this.names.get(data);
     if (name === undefined) {
-      name = data.name.toUpperCase();
+      name = displayName(data.name);
       this.names.set(data, name);
     }
     return name;
@@ -91,7 +92,7 @@ export class FullTimeScreen {
     for (let t = 0; t < 2; t++) {
       const data = m.teams[t].data;
       const chip = t === 0 ? 82 : 582;
-      this.frame.drawChip(ctx, data.kitHome, chip, 80, true);
+      this.frame.drawChip(ctx, t === 0 ? m.request.kits.home : m.request.kits.away, chip, 80, true);
       const name = this.teamName(data);
       if (t === 0) ui.item.draw(ctx, name, chip + 28, 96);
       else ui.item.drawRight(ctx, name, chip - 12, 96);

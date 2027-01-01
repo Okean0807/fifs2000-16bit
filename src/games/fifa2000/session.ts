@@ -13,6 +13,7 @@ import { MenuFrame } from './ui/frame';
 import { FullTimeScreen } from './ui/fullTime';
 import { Hud } from './ui/hud';
 import { PauseMenu } from './ui/menu';
+import type { MatchRequest, TeamData } from './types/contracts';
 
 /** На стандарте камера заглядывает вперёд по прицелу, u: на угловом — до штрафной. */
 const AIM_LOOK = 60;
@@ -34,17 +35,20 @@ export class Session {
   private readonly menuCanvases = new BufferPool();
   private paused = false;
 
-  constructor(private readonly host: ConsoleHost, master: PlayerMaster) {
-    const defaults = createExhibition(randomSeed());
+  constructor(
+    private readonly host: ConsoleHost, master: PlayerMaster,
+    private readonly home: TeamData, private readonly away: TeamData,
+  ) {
+    const defaults = createExhibition(randomSeed(), home, away);
     const settings = loadSettings(host.storage, {
       camera: defaults.camera,
       style: defaults.style,
       difficulty: defaults.difficulty,
       weather: defaults.weather,
-      formation: defaults.home.formation,
+      formation: defaults.home.defaultFormation,
       rules: defaults.rules,
     });
-    this.sim = createSim(defaults.seed, settings);
+    this.sim = createSim(createExhibition(defaults.seed, home, away), settings);
     this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
     const ui = new UiKit();
@@ -114,7 +118,7 @@ export class Session {
   private newMatch(): void {
     const old = this.sim.state;
     const team = old.teams[old.humanTeam === 1 ? 1 : 0];
-    this.sim = createSim(randomSeed(), {
+    this.sim = createSim(createExhibition(randomSeed(), this.home, this.away), {
       camera: this.camera.mode,
       style: old.style,
       difficulty: old.difficulty,
@@ -137,8 +141,7 @@ export class Session {
   }
 }
 
-function createSim(seed: number, settings: Settings): MatchSim {
-  const request = createExhibition(seed);
+function createSim(request: MatchRequest, settings: Settings): MatchSim {
   request.camera = settings.camera;
   request.style = settings.style;
   request.difficulty = settings.difficulty;
