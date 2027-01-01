@@ -74,18 +74,18 @@
 ### Спринт 2.2 — Claude
 
 - Новое: `console/{audio,audioMixer,synth,uiSounds}.ts`, `games/fifa2000/audio/`, `sim/cues.ts`,
-  `public/assets/fifa2000/audio/manifest.json`. Подробности — `docs/reports/sprint-2.2.md`.
+  `public/assets/fifa2000/audio/manifest.json`. Подробности — `docs/reports/03_sprint-2.2.md`.
 - `ConsoleHost.audio`; панель громкости в лаунчере, пункт `AUDIO` в паузе.
 
 ### Спринт 2.1c — Claude
 
 - Спрайты перепечены в cel-shaded стиле: 2 тона, 1px контур, плотнее в профиль, новые позы.
-  Подробности — `docs/reports/sprint-2.1c.md`.
+  Подробности — `docs/reports/02_sprint-2.1c.md`.
 
 ### Спринт 2.1b — Claude
 
 - Спрайты футболистов заменены на пререндер: `tools/bake-sprites.mjs`, `public/assets/fifa2000/`,
-  `render/playerSprites.ts` → `render/sprites.ts`. Подробности — `docs/reports/sprint-2.1b.md`.
+  `render/playerSprites.ts` → `render/sprites.ts`. Подробности — `docs/reports/01_sprint-2.1b.md`.
 - Картридж получил асинхронную загрузку с экраном `LOADING`.
 
 ### Спринт 2.1 — Claude
