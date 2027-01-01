@@ -229,6 +229,8 @@ export type Difficulty = 'rookie' | 'amateur' | 'pro' | 'world_class';
 export type WeatherType = 'clear' | 'overcast' | 'rain' | 'snow' | 'night';
 export type HalfMinutes = 2 | 4 | 6 | 8 | 10 | 20 | 45;
 export type TeamSide = 'home' | 'away';
+/** `penalties` — только серия пенальти, без игрового времени. */
+export type MatchMode = 'match' | 'penalties';
 
 export interface MatchRules {
   /** Реальная длительность одного тайма, минуты. */
@@ -248,6 +250,7 @@ export interface MatchRules {
 
 export interface MatchRequest {
   matchId: string;
+  mode: MatchMode;
   /** Зерно ГПСЧ: одинаковые запрос и ввод дают одинаковый матч. */
   seed: number;
   home: TeamData;

@@ -1,4 +1,6 @@
-import type { KitColors, MatchKits, TeamData } from '../types/contracts';
+import type { KitColors, MatchKits, TeamSummary } from '../types/contracts';
+
+type KitPair = Pick<TeamSummary, 'homeKit' | 'awayKit'>;
 
 /** Разведение форм по цветам перед матчем. */
 
@@ -44,14 +46,18 @@ function keeperKit(worn: readonly KitColors[]): KitColors {
 }
 
 /**
- * Хозяева играют в основной форме. Гости надевают запасную, если основная сливается; если сливаются
- * обе — ту, что дальше, а при полном совпадении — однотонную контрастную.
+ * Каждая сторона выбирает основную или запасную (`*Alternate`). Если выбранная форма гостей сливается
+ * с формой хозяев, гости берут другую; если сливаются обе — ту, что дальше, а при полном совпадении —
+ * однотонную контрастную.
  */
-export function resolveMatchKits(home: TeamData, away: TeamData): MatchKits {
-  const first = home.homeKit;
-  let second = away.homeKit;
+export function resolveMatchKits(
+  home: KitPair, away: KitPair, homeAlternate = false, awayAlternate = false,
+): MatchKits {
+  const first = homeAlternate ? home.awayKit : home.homeKit;
+  let second = awayAlternate ? away.awayKit : away.homeKit;
+  const other = awayAlternate ? away.homeKit : away.awayKit;
   if (kitDistance(first, second) < KIT_CLASH) {
-    if (kitDistance(first, away.awayKit) > kitDistance(first, second)) second = away.awayKit;
+    if (kitDistance(first, other) > kitDistance(first, second)) second = other;
     if (kitDistance(first, second) < KIT_CLASH) {
       const light = kitDistance(first, solid('#ffffff', '#ffffff')) > kitDistance(first, solid('#1c2430', '#1c2430'));
       second = light ? solid('#f4f4f4', '#f4f4f4') : solid('#1c2430', '#1c2430');

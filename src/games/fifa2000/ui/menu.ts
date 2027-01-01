@@ -4,49 +4,28 @@ import type { InputManager } from '../../../console/input';
 import { type ButtonHint, MenuNav, type UiKit } from '../../../console/uiKit';
 import { UI_BACK, UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
 import type { Camera } from '../render/camera';
-import { DIFFICULTY_ORDER, HALF_MINUTES, TOGGLES, WEATHER_ORDER } from '../settings';
 import type { MatchSim } from '../sim/match';
 import type { MatchState, TeamState } from '../sim/matchState';
-import type { Difficulty, HalfMinutes, TeamData, WeatherType } from '../types/contracts';
+import type { TeamData } from '../types/contracts';
 import { displayName } from '../data/names';
 import type { MenuFrame } from './frame';
+import {
+  changeOption, OPTIONS, renderAudio, renderOptions, renderRules, RULES, toggleRule,
+} from './settingsPanels';
 
 /** Меню паузы: главное окно и подменю. Настройки действуют сразу и переходят в следующий матч. */
 
-const DIFFICULTY_LABEL: Readonly<Record<Difficulty, string>> = {
-  rookie: 'ROOKIE', amateur: 'AMATEUR', pro: 'PRO', world_class: 'WORLD CLASS',
-};
-const WEATHER_LABEL: Readonly<Record<WeatherType, string>> = {
-  clear: 'CLEAR', overcast: 'OVERCAST', night: 'NIGHT', rain: 'RAIN', snow: 'SNOW',
-};
-const HALF_LABEL: Readonly<Record<HalfMinutes, string>> = {
-  2: '2 MIN', 4: '4 MIN', 6: '6 MIN', 8: '8 MIN', 10: '10 MIN', 20: '20 MIN', 45: '45 MIN',
-};
-
-const MAIN = ['RESUME MATCH', 'TEAM & TACTICS', 'MATCH OPTIONS', 'RULES', 'AUDIO', 'NEW MATCH', 'EXIT TO CONSOLE'] as const;
+const MAIN = ['RESUME MATCH', 'TEAM & TACTICS', 'MATCH OPTIONS', 'RULES', 'AUDIO', 'REMATCH', 'MAIN MENU', 'EXIT TO CONSOLE'] as const;
 const M_RESUME = 0;
 const M_TACTICS = 1;
 const M_OPTIONS = 2;
 const M_RULES = 3;
 const M_AUDIO = 4;
 const M_NEW = 5;
-const M_EXIT = 6;
+const M_MENU = 6;
+const M_EXIT = 7;
 
 const TACTICS = ['FORMATION', 'CAMERA', 'BACK'] as const;
-const OPTIONS = ['STYLE', 'DIFFICULTY', 'WEATHER', 'HALF LENGTH', 'BACK'] as const;
-const RULES = ['OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'BACK'] as const;
-/** Пояснение к выбранному правилу, по две строки. */
-const RULE_HELP: readonly (readonly [string, string])[] = [
-  ['THE REFEREE FLAGS', 'OFFSIDE PLAYERS'],
-  ['ILLEGAL TACKLES', 'ARE PUNISHED'],
-  ['YELLOW AND RED', 'CARDS ARE SHOWN'],
-  ['PLAYERS CAN BE', 'HURT AND REPLACED'],
-  ['STAMINA DRAINS', 'OVER THE MATCH'],
-  ['A DRAW GOES TO', 'EXTRA TIME'],
-  ['FIRST GOAL IN EXTRA', 'TIME WINS'],
-  ['RETURN TO THE', 'PAUSE MENU'],
-];
-
 const HINTS_MAIN: readonly ButtonHint[] = [
   { button: 'D', key: 'WASD', label: 'SELECT' },
   { button: 'C', key: 'L', label: 'OK' },
@@ -65,7 +44,7 @@ const TITLES = {
 type Screen = keyof typeof TITLES;
 
 /** `changed` — настройки изменены, пора сохранить. */
-export type MenuAction = 'none' | 'changed' | 'resume' | 'newMatch' | 'exit';
+export type MenuAction = 'none' | 'changed' | 'resume' | 'newMatch' | 'mainMenu' | 'exit';
 
 export class PauseMenu {
   private screen: Screen = 'main';
@@ -133,6 +112,7 @@ export class PauseMenu {
     switch (this.cursor) {
       case M_RESUME: return 'resume';
       case M_NEW: return 'newMatch';
+      case M_MENU: return 'mainMenu';
       case M_EXIT: return 'exit';
       case M_TACTICS: this.enter('tactics'); break;
       case M_OPTIONS: this.enter('options'); break;
@@ -163,18 +143,8 @@ export class PauseMenu {
       else camera.toggle();
       return;
     }
-    if (this.screen === 'rules') {
-      const key = TOGGLES[this.cursor];
-      m.rules[key] = !m.rules[key];
-    } else if (this.cursor === 0) {
-      m.style = m.style === 'arcade' ? 'simulation' : 'arcade';
-    } else if (this.cursor === 1) {
-      m.difficulty = cycle(DIFFICULTY_ORDER, m.difficulty, step);
-    } else if (this.cursor === 2) {
-      m.weather = cycle(WEATHER_ORDER, m.weather, step);
-    } else {
-      m.rules.halfMinutes = cycle(HALF_MINUTES, m.rules.halfMinutes, step);
-    }
+    if (this.screen === 'rules') toggleRule(m, this.cursor);
+    else changeOption(m, this.cursor, step);
     m.applySettings();
   }
 
@@ -184,9 +154,9 @@ export class PauseMenu {
     switch (this.screen) {
       case 'main': this.renderMain(ctx, m); break;
       case 'tactics': this.renderTactics(ctx, m, camera); break;
-      case 'options': this.renderOptions(ctx, m); break;
-      case 'rules': this.renderRules(ctx, m); break;
-      case 'audio': this.renderAudio(ctx); break;
+      case 'options': this.renderOptionsScreen(ctx, m); break;
+      case 'rules': renderRules(ctx, this.ui, this.frame, m, this.cursor); break;
+      case 'audio': renderAudio(ctx, this.ui, this.frame, this.panel); break;
     }
     const hints = this.screen === 'main' ? HINTS_MAIN : this.screen === 'audio' ? AUDIO_HINTS : HINTS_SUB;
     this.ui.drawButtonHints(ctx, hints, this.showKeys);
@@ -194,7 +164,7 @@ export class PauseMenu {
 
   private renderMain(ctx: CanvasRenderingContext2D, m: MatchState): void {
     for (let i = 0; i < MAIN.length; i++) {
-      this.ui.drawMenuItem(ctx, 70, 78 + i * 34, 220, MAIN[i], i === this.cursor);
+      this.ui.drawMenuItem(ctx, 70, 72 + i * 31, 220, MAIN[i], i === this.cursor);
     }
     this.matchCard(ctx, m, 310, 72);
   }
@@ -271,19 +241,9 @@ export class PauseMenu {
     frame.drawPitch(ctx, 300, 82, 304, 226, team, kit, keeper, this.numbers(m, team));
   }
 
-  private renderOptions(ctx: CanvasRenderingContext2D, m: MatchState): void {
+  private renderOptionsScreen(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
-    ui.drawInset(ctx, 68, 72, 332, 244);
-    for (let i = 0; i < OPTIONS.length; i++) {
-      const row = 88 + i * 46;
-      const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, 76, row, 316, OPTIONS[i], selected);
-      if (i === OPTIONS.length - 1) continue;
-      const value = i === 0 ? (m.style === 'arcade' ? 'ARCADE' : 'SIMULATION')
-        : i === 1 ? DIFFICULTY_LABEL[m.difficulty]
-          : i === 2 ? WEATHER_LABEL[m.weather] : HALF_LABEL[m.rules.halfMinutes];
-      ui.drawSelector(ctx, 310, row, 74, value, selected);
-    }
+    renderOptions(ctx, ui, m, this.cursor);
     const team = m.teams[m.humanTeam === 1 ? 1 : 0];
     ui.drawInset(ctx, 414, 72, 200, 244);
     this.frame.drawCup(ctx, 490, 84);
@@ -294,34 +254,4 @@ export class PauseMenu {
     this.frame.drawPitch(ctx, 424, 160, 180, 120, team, kit, keeper, null);
     ui.gold.drawCentered(ctx, team.formation, 514, 292);
   }
-
-  private renderRules(ctx: CanvasRenderingContext2D, m: MatchState): void {
-    const { ui } = this;
-    ui.drawInset(ctx, 68, 68, 332, 254);
-    for (let i = 0; i < RULES.length; i++) {
-      const row = 74 + i * 30;
-      ui.drawMenuItem(ctx, 76, row, 316, RULES[i], i === this.cursor);
-      if (i < TOGGLES.length) ui.drawBadge(ctx, 336, row, m.rules[TOGGLES[i]]);
-    }
-    ui.drawInset(ctx, 414, 68, 200, 254);
-    this.frame.drawCup(ctx, 490, 100);
-    ui.gold.drawCentered(ctx, RULES[this.cursor], 514, 180);
-    ui.small.drawCentered(ctx, RULE_HELP[this.cursor][0], 514, 210);
-    ui.small.drawCentered(ctx, RULE_HELP[this.cursor][1], 514, 228);
-  }
-
-  private renderAudio(ctx: CanvasRenderingContext2D): void {
-    const { ui } = this;
-    ui.drawInset(ctx, 68, 72, 332, 244);
-    this.panel.render(ctx, 76, 88, 316, 46);
-    ui.drawInset(ctx, 414, 72, 200, 244);
-    this.frame.drawCup(ctx, 490, 116);
-    ui.gold.drawCentered(ctx, 'STADIUM SOUND', 514, 196);
-    ui.small.drawCentered(ctx, 'CROWD, BALL AND', 514, 226);
-    ui.small.drawCentered(ctx, 'REFEREE WHISTLE', 514, 244);
-  }
-}
-
-function cycle<T>(list: readonly T[], value: T, step: 1 | -1): T {
-  return list[(list.indexOf(value) + step + list.length) % list.length];
 }

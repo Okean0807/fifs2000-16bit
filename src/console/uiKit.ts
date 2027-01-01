@@ -16,7 +16,7 @@ const SHADOW = 10;
 const METER_SEGMENT = 10;
 
 /** Кнопка Sega; `D` — крестовина, `S` — Start. */
-export type HintButton = 'A' | 'B' | 'C' | 'D' | 'S';
+export type HintButton = 'A' | 'B' | 'C' | 'D' | 'S' | 'X' | 'Y' | 'Z';
 export interface ButtonHint {
   readonly button: HintButton;
   /** Клавиша, показывается вне тач-режима. */
@@ -31,6 +31,9 @@ const BUTTON_STYLE: Readonly<Record<HintButton, readonly [number, string, string
   C: [18, '#6fb2ff', '#12459e', 'C'],
   D: [26, '#4a64a8', '#101d48', ''],
   S: [26, '#aab6c4', '#46545f', 'S'],
+  X: [18, '#c9d6e0', '#5a6b78', 'X'],
+  Y: [18, '#c9d6e0', '#5a6b78', 'Y'],
+  Z: [18, '#c9d6e0', '#5a6b78', 'Z'],
 };
 
 // Кэши общие на страницу; ключи — числа и буквы, чтобы кадр не создавал строк.
@@ -116,6 +119,24 @@ export function ballImage(size: number): HTMLCanvasElement {
   return canvas;
 }
 
+function starImage(top: string, bottom: string): HTMLCanvasElement {
+  const { canvas, ctx } = createBuffer(13, 13);
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? 6 : 2.8;
+    ctx.lineTo(6.5 + Math.cos(a) * r, 7 + Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#08100f';
+  ctx.stroke();
+  ctx.fillStyle = vertical(ctx, 0, 13, top, bottom);
+  ctx.fill();
+  return canvas;
+}
+
 function arrowImage(dir: 1 | -1): HTMLCanvasElement {
   const { canvas, ctx } = createBuffer(11, 13);
   ctx.translate(5.5, 6.5);
@@ -164,11 +185,16 @@ export class UiKit {
   readonly gold = new SportFont(13, '#ffe58a', '#eaae24');
   readonly small = new SportFont(11, '#ffffff', '#d3dde2');
   readonly dim = new SportFont(11, '#b0c4cc', '#8aa2ac');
+  /** Мелкие активные и акцентные подписи. */
+  readonly smallLime = new SportFont(11, '#a4ff70', '#5cee1e');
+  readonly smallGold = new SportFont(11, '#ffe58a', '#eaae24');
   /** Заголовки экранов: крупный наклонный с серебристым градиентом. */
   readonly title = new SportFont(26, '#ffffff', '#9fb2c2', true);
   readonly score = new SportFont(34, '#fff0a8', '#e8a81c', true);
 
   private readonly cursorBall = ballImage(15);
+  private readonly starOn = starImage('#fff09a', '#d99a14');
+  private readonly starOff = starImage('#0a1416', '#2a4044');
   private readonly left = arrowImage(-1);
   private readonly right = arrowImage(1);
   private readonly segmentOff = segmentImage('#0a1416', '#1b2d30');
@@ -206,10 +232,11 @@ export class UiKit {
   /** `◄ VALUE ►` по центру `cx`; `half` — расстояние от центра до стрелок. */
   drawSelector(
     ctx: CanvasRenderingContext2D, cx: number, y: number, half: number, value: string, selected: boolean,
+    font: SportFont = selected ? this.lime : this.gold,
   ): void {
     ctx.drawImage(this.left, cx - half, y + 4);
     ctx.drawImage(this.right, cx + half - 11, y + 4);
-    (selected ? this.lime : this.gold).drawCentered(ctx, value, cx, y + 6);
+    font.drawCentered(ctx, value, cx, y + 6);
   }
 
   /** Цветная капсула `ON` / `OFF`. */
@@ -224,6 +251,11 @@ export class UiKit {
       const segment = i >= value ? this.segmentOff : i >= max - 2 ? this.segmentHot : this.segmentOn;
       ctx.drawImage(segment, x + i * METER_SEGMENT, y + 5);
     }
+  }
+
+  /** Пять звёзд престижа, из них `count` золотых. */
+  drawStars(ctx: CanvasRenderingContext2D, x: number, y: number, count: number): void {
+    for (let i = 0; i < 5; i++) ctx.drawImage(i < count ? this.starOn : this.starOff, x + i * 14, y);
   }
 
   /** Нижняя полоса: объёмные круглые кнопки Sega с подписями. */

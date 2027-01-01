@@ -54,6 +54,7 @@ export class MatchSim {
   constructor(request: MatchRequest) {
     this.state = new MatchState(request);
     this.kickOff(0);
+    if (request.mode === 'penalties') startShootout(this.state);
   }
 
   /** Итог матча; `null`, пока он не окончен. Собирается один раз. */

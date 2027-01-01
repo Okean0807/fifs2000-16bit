@@ -18,16 +18,17 @@ const MAX_ROWS = 8;
 const ROW_H = 15;
 const COLUMN_W = 268;
 const LIST_Y = 156;
-const BUTTON_W = 220;
+const BUTTON_W = 180;
 const BUTTON_H = 28;
 const BUTTON_Y = 296;
-const BUTTONS = ['NEW MATCH', 'EXIT TO CONSOLE'] as const;
+const BUTTONS = ['REMATCH', 'TEAM SELECT', 'MAIN MENU'] as const;
+const ACTIONS = ['newMatch', 'teamSelect', 'mainMenu'] as const;
 const HINTS: readonly ButtonHint[] = [
   { button: 'D', key: 'AD', label: 'SELECT' },
   { button: 'C', key: 'L', label: 'OK' },
 ];
 
-export type FullTimeAction = 'none' | 'newMatch' | 'exit';
+export type FullTimeAction = 'none' | (typeof ACTIONS)[number];
 
 export class FullTimeScreen {
   private cursor = 0;
@@ -53,22 +54,23 @@ export class FullTimeScreen {
     nav.update(input);
     const step = nav.stepX !== 0 ? nav.stepX : nav.stepY;
     if (step !== 0) {
-      this.cursor = step > 0 ? 1 : 0;
+      this.cursor = (this.cursor + step + BUTTONS.length) % BUTTONS.length;
       this.audio.ui(UI_MOVE);
     }
     if (this.time < LOCK) return 'none';
     if (!(input.A.justPressed || input.C.justPressed || input.start.justPressed)) return 'none';
     this.audio.ui(UI_SELECT);
-    return this.cursor === 0 ? 'newMatch' : 'exit';
+    return ACTIONS[this.cursor];
   }
 
   render(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
     this.frame.draw(ctx, m.notice);
     this.scoreboard(ctx, m);
-    this.events(ctx, m);
+    if (m.request.mode === 'penalties') this.kicks(ctx, m);
+    else this.events(ctx, m);
     for (let i = 0; i < BUTTONS.length; i++) {
-      const x = 116 + i * (BUTTON_W + 12);
+      const x = 60 + i * (BUTTON_W + 12);
       const selected = i === this.cursor;
       ui.drawCapsule(ctx, x, BUTTON_Y, BUTTON_W, BUTTON_H, selected);
       (selected ? ui.lime : ui.item).drawCentered(ctx, BUTTONS[i], x + BUTTON_W / 2, BUTTON_Y + 9);
@@ -98,18 +100,41 @@ export class FullTimeScreen {
       else ui.item.drawRight(ctx, name, chip - 12, 96);
     }
     ui.drawCapsule(ctx, cx - 70, 76, 140, 44, false);
-    const home = ui.score.intWidth(m.homeScore);
-    ui.score.drawInt(ctx, m.homeScore, cx - 18 - home, 86);
+    const shootout = m.request.mode === 'penalties';
+    const homeScore = shootout ? m.homePens : m.homeScore;
+    const awayScore = shootout ? m.awayPens : m.awayScore;
+    const home = ui.score.intWidth(homeScore);
+    ui.score.drawInt(ctx, homeScore, cx - 18 - home, 86);
     ui.score.drawCentered(ctx, '-', cx, 86);
-    ui.score.drawInt(ctx, m.awayScore, cx + 16, 86);
+    ui.score.drawInt(ctx, awayScore, cx + 16, 86);
     const note = 123;
-    if (m.decidedBy === 'penalties') {
+    if (shootout) {
+      ui.small.drawCentered(ctx, 'PENALTY SHOOTOUT', cx, note);
+    } else if (m.decidedBy === 'penalties') {
       ui.small.draw(ctx, 'PENALTIES', cx - 52, note);
       const end = ui.gold.drawInt(ctx, m.homePens, cx + 20, note - 1);
       ui.gold.drawInt(ctx, m.awayPens, ui.gold.draw(ctx, '-', end + 2, note - 1) + 2, note - 1);
     } else if (m.decidedBy !== 'regular') {
       ui.small.drawCentered(ctx, m.decidedBy === 'goldenGoal' ? 'GOLDEN GOAL' : 'AFTER EXTRA TIME', cx, note);
     }
+  }
+
+  /** Серия: все удары каждой стороны по порядку. */
+  private kicks(ctx: CanvasRenderingContext2D, m: MatchState): void {
+    const { ui } = this;
+    ui.drawInset(ctx, 70, LIST_Y - 12, 544, 144);
+    for (let t = 0; t < 2; t++) {
+      const y = LIST_Y + 14 + t * 40;
+      ui.item.draw(ctx, m.teams[t].data.shortName, 100, y);
+      const offset = t === m.shootoutFirst ? 0 : 1;
+      let shown = 0;
+      for (let i = offset; i < m.shootoutCount && i < m.shootoutKicks.length; i += 2, shown++) {
+        // Длинная серия уплотняется в два ряда по шестнадцать.
+        ctx.fillStyle = m.shootoutKicks[i] === 1 ? '#58d858' : '#f04030';
+        ctx.fillRect(160 + (shown % 16) * 27, y - 2 + ((shown / 16) | 0) * 14, 18, 12);
+      }
+    }
+    this.frame.drawCup(ctx, cxCup, LIST_Y + 86);
   }
 
   /** Голы с минутами и удаления в двух колонках по командам. */
@@ -155,3 +180,4 @@ export class FullTimeScreen {
 }
 
 const WIN_CENTER = (VIEW_W >> 1) + 22;
+const cxCup = WIN_CENTER - 24;

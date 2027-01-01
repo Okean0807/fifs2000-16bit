@@ -1,7 +1,6 @@
 import type { CartridgeStorage } from '../../console/storage';
-import type { MatchSim } from './sim/match';
 import type {
-  CameraMode, Difficulty, Formation, GameplayStyle, HalfMinutes, MatchRules, WeatherType,
+  CameraMode, Difficulty, GameplayStyle, HalfMinutes, MatchRules, WeatherType,
 } from './types/contracts';
 
 /** Настройки, переживающие выход в лаунчер и перезагрузку страницы. */
@@ -10,7 +9,6 @@ export interface Settings {
   style: GameplayStyle;
   difficulty: Difficulty;
   weather: WeatherType;
-  formation: Formation;
   rules: MatchRules;
 }
 
@@ -20,7 +18,6 @@ const STYLE_LIST: readonly GameplayStyle[] = ['arcade', 'simulation'];
 export const DIFFICULTY_ORDER: readonly Difficulty[] = ['rookie', 'amateur', 'pro', 'world_class'];
 export const WEATHER_ORDER: readonly WeatherType[] = ['clear', 'rain', 'snow'];
 export const HALF_MINUTES: readonly HalfMinutes[] = [2, 4, 6, 8, 10, 20, 45];
-const FORMATION_LIST: readonly Formation[] = ['4-4-2', '4-3-3', '3-5-2', '4-5-1', '5-3-2'];
 export const TOGGLES = [
   'offsides', 'fouls', 'cards', 'injuries', 'fatigue', 'knockout', 'goldenGoal',
 ] as const;
@@ -44,21 +41,23 @@ export function loadSettings(storage: CartridgeStorage, defaults: Settings): Set
     style: pick(STYLE_LIST, raw.style, defaults.style),
     difficulty: pick(DIFFICULTY_ORDER, raw.difficulty, defaults.difficulty),
     weather: pick(WEATHER_ORDER, raw.weather, defaults.weather),
-    formation: pick(FORMATION_LIST, raw.formation, defaults.formation),
     rules,
   };
 }
 
-export function saveSettings(storage: CartridgeStorage, sim: MatchSim, camera: CameraMode): void {
-  const m = sim.state;
-  const team = m.teams[m.humanTeam === 1 ? 1 : 0];
-  const settings: Settings = {
-    camera,
-    style: m.style,
-    difficulty: m.difficulty,
-    weather: m.weather,
-    formation: team.formation,
-    rules: m.rules,
-  };
+export function saveSettings(storage: CartridgeStorage, settings: Settings): void {
   storage.save(KEY, settings);
+}
+
+export function defaultSettings(): Settings {
+  return {
+    camera: 'iso',
+    style: 'arcade',
+    difficulty: 'pro',
+    weather: 'clear',
+    rules: {
+      halfMinutes: 4, offsides: true, fouls: true, cards: true, injuries: true,
+      fatigue: true, knockout: false, goldenGoal: false,
+    },
+  };
 }
