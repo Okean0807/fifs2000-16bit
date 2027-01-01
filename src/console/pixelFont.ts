@@ -24,10 +24,19 @@ const CELL_H = 9;
 export const CHAR_ADVANCE = 6;
 const ZERO = 48;
 
+/** Атлас на пару цветов строится один раз за жизнь страницы и общий для всех владельцев. */
+const ATLASES = new Map<string, HTMLCanvasElement>();
+
 export class PixelFont {
   private readonly atlas: HTMLCanvasElement;
 
   constructor(color: string, shadow = '#10121a') {
+    const key = color + shadow;
+    const cached = ATLASES.get(key);
+    if (cached) {
+      this.atlas = cached;
+      return;
+    }
     const { canvas, ctx } = createBuffer(COUNT * CELL_W, CELL_H);
     for (let g = 0; g < COUNT; g++) {
       for (let pass = 0; pass < 2; pass++) {
@@ -41,6 +50,7 @@ export class PixelFont {
         }
       }
     }
+    ATLASES.set(key, canvas);
     this.atlas = canvas;
   }
 
@@ -55,7 +65,9 @@ export class PixelFont {
   }
 
   /** Неотрицательное целое без создания строк. Возвращает x после последней цифры. */
-  drawInt(ctx: CanvasRenderingContext2D, value: number, x: number, y: number, minDigits = 1): number {
+  drawInt(
+    ctx: CanvasRenderingContext2D, value: number, x: number, y: number, minDigits = 1, scale = 1,
+  ): number {
     let digits = 1;
     let divisor = 1;
     while (value >= divisor * 10 || digits < minDigits) {
@@ -63,8 +75,8 @@ export class PixelFont {
       digits++;
     }
     for (let i = 0; i < digits; i++) {
-      this.glyph(ctx, ZERO + (((value / divisor) | 0) % 10), x, y, 1);
-      x += CHAR_ADVANCE;
+      this.glyph(ctx, ZERO + (((value / divisor) | 0) % 10), x, y, scale);
+      x += CHAR_ADVANCE * scale;
       divisor /= 10;
     }
     return x;

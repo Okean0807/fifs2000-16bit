@@ -3,6 +3,7 @@ import { SCREEN_H, SCREEN_W } from './config';
 import type { InputManager } from './input';
 import { Launcher } from './launcher';
 import { GameLoop } from './loop';
+import { type CartridgeStorage, ConsoleStorage } from './storage';
 
 /**
  * Оболочка консоли: владеет циклом, вводом и экраном, запускает и закрывает картриджи.
@@ -17,6 +18,8 @@ export class ConsoleShell implements ConsoleHost {
   private readonly launcher: Launcher;
   private active: GameCartridge | null = null;
   private closing = false;
+  private readonly saves = new ConsoleStorage();
+  storage: CartridgeStorage = this.saves.scope('console');
 
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
@@ -66,6 +69,7 @@ export class ConsoleShell implements ConsoleHost {
   private launch(cartridge: GameCartridge): void {
     this.input.reset();
     this.closing = false;
+    this.storage = this.saves.scope(cartridge.id);
     cartridge.init(this);
     this.active = cartridge;
   }
@@ -74,6 +78,7 @@ export class ConsoleShell implements ConsoleHost {
     this.active?.destroy();
     this.active = null;
     this.closing = false;
+    this.storage = this.saves.scope('console');
     this.input.reset();
   }
 }

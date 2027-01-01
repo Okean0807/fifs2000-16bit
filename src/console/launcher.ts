@@ -6,11 +6,11 @@ import { PixelFont } from './pixelFont';
 
 /** Экран выбора картриджа. */
 
-const CARD_W = 196;
-const CARD_H = 132;
-const CARD_GAP = 24;
-const CARD_Y = 70;
-const LABEL_H = 74;
+const CARD_W = 260;
+const CARD_H = 176;
+const CARD_GAP = 32;
+const CARD_Y = 92;
+const LABEL_H = 100;
 /** Сколько секунд держится сообщение о пустом слоте. */
 const NOTICE_TIME = 1.6;
 /** Цвет наклейки по номеру слота. */
@@ -65,11 +65,11 @@ export class Launcher {
     ctx.fillRect(x + CARD_W + 2, CARD_Y - 2, 2, CARD_H + 4);
 
     if (this.notice > 0) {
-      this.yellow.drawCentered(ctx, 'NO CARTRIDGE IN THIS SLOT YET', SCREEN_W / 2, 220);
+      this.yellow.drawCentered(ctx, 'NO CARTRIDGE IN THIS SLOT YET', SCREEN_W / 2, 292);
     }
     this.white.drawCentered(
       ctx, this.touch ? 'D-PAD: SELECT   C: START' : 'A / D: SELECT   L OR ENTER: START',
-      SCREEN_W / 2, 242,
+      SCREEN_W / 2, 322,
     );
   }
 
@@ -80,7 +80,7 @@ export class Launcher {
     ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
     ctx.fillStyle = '#181c3a';
     for (let y = 0; y < SCREEN_H; y += 6) ctx.fillRect(0, y, SCREEN_W, 2);
-    this.white.drawCentered(ctx, 'SELECT GAME', SCREEN_W / 2, 26, 3);
+    this.white.drawCentered(ctx, 'SELECT GAME', SCREEN_W / 2, 34, 4);
 
     for (let i = 0; i < this.slots.length; i++) {
       const slot = this.slots[i];
@@ -95,15 +95,15 @@ export class Launcher {
         ctx.fillRect(x + CARD_W - 12, y, 8, 3);
       }
       ctx.fillStyle = soon ? '#33364c' : '#c8a848';
-      for (let k = 0; k < 16; k++) ctx.fillRect(x + 36 + k * 8, CARD_Y + CARD_H - 8, 5, 8);
+      for (let k = 0; k < 20; k++) ctx.fillRect(x + 50 + k * 8, CARD_Y + CARD_H - 8, 5, 8);
       // Наклейка.
       ctx.fillStyle = soon ? '#30344a' : LABEL_COLORS[i % LABEL_COLORS.length];
       ctx.fillRect(x + 16, CARD_Y + 10, CARD_W - 32, LABEL_H);
       ctx.fillStyle = 'rgba(255,255,255,0.14)';
       for (let k = 0; k < LABEL_H; k += 2) ctx.fillRect(x + 16 + k, CARD_Y + 10 + k, 26, 2);
       const center = x + CARD_W / 2;
-      (soon ? this.grey : this.white).drawCentered(ctx, slot.title, center, CARD_Y + 39, 2);
-      (soon ? this.grey : this.yellow).drawCentered(ctx, slot.subtitle, center, CARD_Y + 96);
+      (soon ? this.grey : this.white).drawCentered(ctx, slot.title, center, CARD_Y + 52, 3);
+      (soon ? this.grey : this.yellow).drawCentered(ctx, slot.subtitle, center, CARD_Y + 128);
     }
     return canvas;
   }

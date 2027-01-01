@@ -2,6 +2,7 @@ import type { ConsoleHost } from '../../console/cartridge';
 import { createExhibition } from './data/exhibition';
 import { Camera } from './render/camera';
 import { MatchRenderer } from './render/matchRenderer';
+import { type Settings, loadSettings, saveSettings } from './settings';
 import { MatchSim } from './sim/match';
 import { Hud } from './ui/hud';
 import { PauseMenu } from './ui/menu';
@@ -15,17 +16,28 @@ const AIM_LOOK_CORNER = 130;
  * друг о друге. Всё состояние — в полях, поэтому после `destroy()` его целиком забирает GC.
  */
 export class Session {
-  sim = new MatchSim(createExhibition(randomSeed()));
+  sim: MatchSim;
   readonly camera = new Camera();
   // Команды в выставочном матче не меняются, поэтому рендерер переживает новый матч.
-  private readonly renderer = new MatchRenderer(this.sim.state);
+  private readonly renderer: MatchRenderer;
   private readonly hud: Hud;
   private readonly menu = new PauseMenu();
   private paused = false;
 
   constructor(private readonly host: ConsoleHost) {
+    const defaults = createExhibition(randomSeed());
+    const settings = loadSettings(host.storage, {
+      camera: defaults.camera,
+      style: defaults.style,
+      difficulty: defaults.difficulty,
+      weather: defaults.weather,
+      formation: defaults.home.formation,
+      rules: defaults.rules,
+    });
+    this.sim = createSim(defaults.seed, settings);
+    this.renderer = new MatchRenderer(this.sim.state);
     this.hud = new Hud(!host.touch);
-    this.camera.mode = this.sim.state.request.camera;
+    this.camera.mode = settings.camera;
     this.camera.snapTo(this.sim.state.ball.x, this.sim.state.ball.y);
     host.input.view = this.camera;
   }
@@ -33,7 +45,10 @@ export class Session {
   update(dt: number): void {
     const { input } = this.host;
     const m = this.sim.state;
-    if (input.toggleCamera.justPressed) this.camera.toggle();
+    if (input.toggleCamera.justPressed) {
+      this.camera.toggle();
+      this.save();
+    }
     if (m.phase === 'fullTime' && !this.paused) {
       if (input.start.justPressed) this.newMatch();
       else if (input.B.justPressed) this.host.returnToLauncher();
@@ -45,12 +60,14 @@ export class Session {
     }
     if (this.paused) {
       const action = this.menu.update(input, this.sim);
-      if (action === 'resume') this.paused = false;
+      if (action === 'changed') this.save();
+      else if (action === 'resume') this.paused = false;
       else if (action === 'newMatch') this.newMatch();
       else if (action === 'exit') this.host.returnToLauncher();
       return;
     }
     this.sim.update(dt, input);
+    this.renderer.update(dt, m);
     const b = m.ball;
     const look = m.phase !== 'setPiece' ? 0 : m.setKind === 'corner' ? AIM_LOOK_CORNER : AIM_LOOK;
     this.camera.follow(b.x + m.aimX * look, b.y + m.aimY * look, b.vx, b.vy);
@@ -72,16 +89,38 @@ export class Session {
   /** Новый матч с настройками и схемой, выбранными в меню. */
   private newMatch(): void {
     const old = this.sim.state;
-    const request = createExhibition(randomSeed());
-    request.rules = { ...old.rules };
-    request.style = old.style;
-    request.difficulty = old.difficulty;
-    this.sim = new MatchSim(request);
+    const team = old.teams[old.humanTeam === 1 ? 1 : 0];
+    this.sim = createSim(randomSeed(), {
+      camera: this.camera.mode,
+      style: old.style,
+      difficulty: old.difficulty,
+      weather: old.weather,
+      formation: team.formation,
+      rules: old.rules,
+    });
     const m = this.sim.state;
-    if (old.humanTeam !== -1) m.setFormation(old.humanTeam, old.teams[old.humanTeam].formation);
+    this.renderer.reset();
+    this.hud.reset();
     this.paused = false;
     this.camera.snapTo(m.ball.x, m.ball.y);
   }
+
+  private save(): void {
+    saveSettings(this.host.storage, this.sim, this.camera.mode);
+  }
+}
+
+function createSim(seed: number, settings: Settings): MatchSim {
+  const request = createExhibition(seed);
+  request.camera = settings.camera;
+  request.style = settings.style;
+  request.difficulty = settings.difficulty;
+  request.weather = settings.weather;
+  request.rules = { ...settings.rules };
+  const sim = new MatchSim(request);
+  const m = sim.state;
+  if (m.humanTeam !== -1) m.setFormation(m.humanTeam, settings.formation);
+  return sim;
 }
 
 function randomSeed(): number {

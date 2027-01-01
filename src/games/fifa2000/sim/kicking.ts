@@ -248,6 +248,7 @@ function markShot(m: MatchState, p: Footballer, kind: number, sting: number): vo
   m.shotTimer = SHOT_CREDIT_TIME;
   m.shotKind = kind;
   m.shotSting = sting;
+  if (kind !== SHOT_HEADER) p.gesture = 'shot';
 }
 
 /** Насколько удар неудобен вратарю: дальний, сильный и закрученный хуже читается. */
@@ -394,6 +395,7 @@ export function headerShot(m: MatchState, p: Footballer): void {
   const speed = 200 + 130 * p.n.hea;
   m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, -10 + m.rng.spread() * 40, 0, -1);
   markShot(m, p, SHOT_HEADER, 0);
+  p.show('header');
 }
 
 export function clampX(x: number): number {

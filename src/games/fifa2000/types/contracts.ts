@@ -81,7 +81,8 @@ export interface PlayerData {
 
 // ───────────────────────── Команды ─────────────────────────
 
-export type KitPattern = 'plain' | 'stripes' | 'hoops' | 'halves';
+/** `plain` — однотонная, `sash` — диагональная лента. */
+export type KitPattern = 'plain' | 'stripes' | 'hoops' | 'sash' | 'halves';
 
 /** Цвета — строго `#rrggbb`. */
 export interface KitColors {

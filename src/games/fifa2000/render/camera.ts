@@ -12,6 +12,12 @@ import { FIXED_DT, PITCH_CX, PITCH_CY, PITCH_H, PITCH_W, VIEW_H, VIEW_W } from '
  * В iso правые ворота уходят вправо-вверх, левые — влево-вниз, как в FIFA 98 на Sega.
  */
 
+/** Пикселей на единицу поля: тот же участок, что был в 480×270, но крупнее. */
+export const PX_PER_UNIT = 4 / 3;
+/** Половина кадра в единицах поля. */
+const HALF_W = VIEW_W / 2 / PX_PER_UNIT;
+const HALF_H = VIEW_H / 2 / PX_PER_UNIT;
+
 export const ISO_THETA = (28 * Math.PI) / 180;
 export const ISO_SCALE_Y = 0.62;
 const COS = Math.cos(ISO_THETA);
@@ -20,20 +26,20 @@ const SIN = Math.sin(ISO_THETA);
 // ── Чистая математика проекций (без смещения камеры) ──
 
 export function projectX(mode: CameraMode, x: number, y: number): number {
-  return mode === 'iso' ? x * COS + y * SIN : x;
+  return (mode === 'iso' ? x * COS + y * SIN : x) * PX_PER_UNIT;
 }
 
 export function projectY(mode: CameraMode, x: number, y: number, z: number): number {
-  return mode === 'iso' ? (y * COS - x * SIN) * ISO_SCALE_Y - z : y - z;
+  return (mode === 'iso' ? (y * COS - x * SIN) * ISO_SCALE_Y - z : y - z) * PX_PER_UNIT;
 }
 
 /** Обратная проекция точки газона (z = 0). */
 export function unprojectX(mode: CameraMode, sx: number, sy: number): number {
-  return mode === 'iso' ? sx * COS - (sy / ISO_SCALE_Y) * SIN : sx;
+  return (mode === 'iso' ? sx * COS - (sy / ISO_SCALE_Y) * SIN : sx) / PX_PER_UNIT;
 }
 
 export function unprojectY(mode: CameraMode, sx: number, sy: number): number {
-  return mode === 'iso' ? sx * SIN + (sy / ISO_SCALE_Y) * COS : sy;
+  return (mode === 'iso' ? sx * SIN + (sy / ISO_SCALE_Y) * COS : sy) / PX_PER_UNIT;
 }
 
 /** Глубина для сортировки спрайтов: больше — ближе к зрителю. */
@@ -49,15 +55,15 @@ export interface FocusBounds {
   readonly maxY: number;
 }
 
-/** На сколько пикселей экран в виде side может выйти за линии поля. */
-const SIDE_MARGIN = 74;
+/** На сколько единиц поля экран в виде side может выйти за линии: чтобы были видны трибуны. */
+const SIDE_MARGIN = 120;
 
 export const FOCUS_BOUNDS: Readonly<Record<CameraMode, FocusBounds>> = {
   side: {
-    minX: VIEW_W / 2 - SIDE_MARGIN,
-    maxX: PITCH_W - VIEW_W / 2 + SIDE_MARGIN,
-    minY: VIEW_H / 2 - SIDE_MARGIN,
-    maxY: PITCH_H - VIEW_H / 2 + SIDE_MARGIN,
+    minX: HALF_W - SIDE_MARGIN,
+    maxX: PITCH_W - HALF_W + SIDE_MARGIN,
+    minY: HALF_H - SIDE_MARGIN,
+    maxY: PITCH_H - HALF_H + SIDE_MARGIN,
   },
   // Отступы меньше половины экрана: иначе угловые флаги уходили бы за кадр.
   iso: { minX: 120, maxX: PITCH_W - 120, minY: 80, maxY: PITCH_H - 80 },

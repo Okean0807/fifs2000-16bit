@@ -2,36 +2,35 @@ import { VIEW_H, VIEW_W } from '../core/constants';
 import type { InputManager } from '../../../console/input';
 import { PixelFont } from '../../../console/pixelFont';
 import type { MatchSim } from '../sim/match';
-import type { Difficulty, MatchRules } from '../types/contracts';
+import { DIFFICULTY_ORDER, HALF_MINUTES, TOGGLES, WEATHER_ORDER } from '../settings';
+import type { Difficulty, WeatherType } from '../types/contracts';
 
 /** Меню паузы: настройки действуют сразу и переходят в следующий матч. */
 
-const HALF_MINUTES: readonly MatchRules['halfMinutes'][] = [2, 4, 6, 8, 10, 20, 45];
-const DIFFICULTY_ORDER: readonly Difficulty[] = ['rookie', 'amateur', 'pro', 'world_class'];
 const DIFFICULTY_LABEL: Readonly<Record<Difficulty, string>> = {
   rookie: 'ROOKIE', amateur: 'AMATEUR', pro: 'PRO', world_class: 'WORLD CLASS',
 };
-type Toggle = 'offsides' | 'fouls' | 'cards' | 'injuries' | 'fatigue' | 'knockout' | 'goldenGoal';
-const TOGGLES: readonly Toggle[] = [
-  'offsides', 'fouls', 'cards', 'injuries', 'fatigue', 'knockout', 'goldenGoal',
-];
+const WEATHER_LABEL: Readonly<Record<WeatherType, string>> = {
+  clear: 'CLEAR', overcast: 'OVERCAST', night: 'NIGHT', rain: 'RAIN', snow: 'SNOW',
+};
 const LABELS = [
-  'RESUME', 'FORMATION', 'STYLE', 'DIFFICULTY', 'HALF LENGTH',
+  'RESUME', 'FORMATION', 'STYLE', 'DIFFICULTY', 'WEATHER', 'HALF LENGTH',
   'OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'NEW MATCH',
   'EXIT TO CONSOLE',
 ] as const;
 const RESUME = 0;
-const FIRST_TOGGLE = 5;
+const FIRST_TOGGLE = 6;
 const EXIT = LABELS.length - 1;
 const NEW_MATCH = EXIT - 1;
 
-const ROW_H = 13;
-const TOP = 60;
-const LEFT = 128;
-const VALUE_X = 262;
+const ROW_H = 16;
+const TOP = 80;
+const LEFT = 208;
+const VALUE_X = 342;
 const WIDTH = 224;
 
-export type MenuAction = 'none' | 'resume' | 'newMatch' | 'exit';
+/** `changed` — настройки изменены, пора сохранить. */
+export type MenuAction = 'none' | 'changed' | 'resume' | 'newMatch' | 'exit';
 
 export class PauseMenu {
   private cursor = 0;
@@ -58,8 +57,9 @@ export class PauseMenu {
     if (press && this.cursor === NEW_MATCH) return 'newMatch';
     if (press && this.cursor === EXIT) return 'exit';
     const step = stepX !== 0 ? stepX : press ? 1 : 0;
-    if (step !== 0) this.change(sim, step > 0 ? 1 : -1);
-    return 'none';
+    if (step === 0 || this.cursor === RESUME || this.cursor >= NEW_MATCH) return 'none';
+    this.change(sim, step > 0 ? 1 : -1);
+    return 'changed';
   }
 
   private change(sim: MatchSim, step: 1 | -1): void {
@@ -75,6 +75,9 @@ export class PauseMenu {
         m.difficulty = cycle(DIFFICULTY_ORDER, m.difficulty, step);
         break;
       case 4:
+        m.weather = cycle(WEATHER_ORDER, m.weather, step);
+        break;
+      case 5:
         m.rules.halfMinutes = cycle(HALF_MINUTES, m.rules.halfMinutes, step);
         break;
       default: {
@@ -89,7 +92,7 @@ export class PauseMenu {
     const m = sim.state;
     ctx.fillStyle = 'rgba(8,10,24,0.72)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    this.white.drawCentered(ctx, 'PAUSE', VIEW_W / 2, 30, 3);
+    this.white.drawCentered(ctx, 'PAUSE', VIEW_W / 2, 40, 4);
     ctx.fillStyle = 'rgba(232,184,32,0.28)';
     ctx.fillRect(LEFT - 6, TOP + this.cursor * ROW_H - 3, WIDTH + 12, ROW_H);
     for (let i = 0; i < LABELS.length; i++) {
@@ -107,6 +110,9 @@ export class PauseMenu {
           font.draw(ctx, DIFFICULTY_LABEL[m.difficulty], VALUE_X, y);
           break;
         case 4:
+          font.draw(ctx, WEATHER_LABEL[m.weather], VALUE_X, y);
+          break;
+        case 5:
           font.draw(ctx, 'MIN', font.drawInt(ctx, m.rules.halfMinutes, VALUE_X, y) + 4, y);
           break;
         default:

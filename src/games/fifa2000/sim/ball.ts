@@ -1,4 +1,5 @@
 import { PITCH_CX, PITCH_CY } from '../core/constants';
+import { PUDDLE_BOUNCE, PUDDLE_DRAG, type Surface, SURFACES, inPuddle } from './weather';
 
 /** 2.5D-физика мяча: плоские координаты поля (x, y) + высота z ≥ 0. Единицы — u и u/с. */
 
@@ -45,6 +46,10 @@ export class Ball {
   /** Остаток окна подкрутки, с. */
   aftertouch = 0;
   private curlScale = 1;
+
+  /** Покрытие: меняется погодой через `MatchState.applySettings()`. */
+  surface: Surface = SURFACES.clear;
+  puddles: Float32Array | null = null;
 
   /** Пройденный путь — фаза анимации вращения. */
   rolled = 0;
@@ -95,6 +100,10 @@ export class Ball {
     if (along < -0.3 && this.z > 0) this.vz -= along * AFTERTOUCH_LIFT * dt;
   }
 
+  private wet(): boolean {
+    return this.surface.puddles && this.puddles !== null && inPuddle(this.puddles, this.x, this.y);
+  }
+
   substeps(dt: number): number {
     const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy + this.vz * this.vz);
     return Math.max(1, Math.ceil((speed * dt) / MAX_SUBSTEP_MOVE));
@@ -124,7 +133,8 @@ export class Ball {
       if (this.z <= 0) {
         this.z = 0;
         if (this.vz < -MIN_BOUNCE_VZ) {
-          this.vz = -this.vz * BOUNCE;
+          const soft = this.wet() ? PUDDLE_BOUNCE : 1;
+          this.vz = -this.vz * BOUNCE * this.surface.bounce * soft;
           this.vx *= BOUNCE_GRIP;
           this.vy *= BOUNCE_GRIP;
         } else {
@@ -132,7 +142,8 @@ export class Ball {
         }
       }
     } else if (speed > 0) {
-      const loss = (ROLL_FRICTION + ROLL_DRAG * speed) * dt;
+      const drag = this.surface.roll * (this.wet() ? PUDDLE_DRAG : 1);
+      const loss = (ROLL_FRICTION + ROLL_DRAG * speed) * drag * dt;
       const keep = loss >= speed ? 0 : 1 - loss / speed;
       this.vx *= keep;
       this.vy *= keep;

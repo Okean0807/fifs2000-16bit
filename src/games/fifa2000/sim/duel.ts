@@ -12,6 +12,8 @@ const TACKLE_REACH = 19;
 const SLIDE_REACH = 12;
 const HEADER_MAX_Z = 31;
 const HEADER_RADIUS = 11;
+/** Выше этого мяч принимают корпусом, а не ногой (только анимация). */
+const CHEST_Z = 7;
 const CHEST_SPACE = 20;
 /** До этой высоты корпус (и стенка) перекрывает сильный удар. */
 const BLOCK_HEIGHT = 20;
@@ -231,10 +233,12 @@ function controlBall(m: MatchState, p: Footballer, speed: number): void {
     m.spill(ball.vx * 0.3 + p.vx * 0.5, ball.vy * 0.3 + p.vy * 0.5, 0, p);
     return;
   }
+  if (m.ball.z > CHEST_Z) p.show('chest');
   m.gain(p);
 }
 
 function headBall(m: MatchState, p: Footballer): void {
+  p.show('header');
   const team = m.teams[p.team];
   const toGoal = Math.abs(team.targetGoalX - p.x);
   const toOwn = Math.abs(team.ownGoalX - p.x);
@@ -245,6 +249,7 @@ function headBall(m: MatchState, p: Footballer): void {
   }
   // Адресат без опеки принимает навес на грудь.
   if (m.receiver === p.index && m.nearestOpponent(p.team, p.x, p.y, false) > CHEST_SPACE) {
+    p.show('chest');
     m.gain(p);
     return;
   }
@@ -261,6 +266,7 @@ function headBall(m: MatchState, p: Footballer): void {
     return;
   }
   // Сбросить себе под ноги.
+  p.show('chest');
   m.spill(p.vx * 0.7 + team.dir * 25, p.vy * 0.7, -30, p);
   p.touchCooldown = 0.12;
 }

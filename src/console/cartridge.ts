@@ -1,4 +1,5 @@
 import type { InputManager } from './input';
+import type { CartridgeStorage } from './storage';
 
 /** Контракт между оболочкой и играми. Оболочка знает об игре только это. */
 
@@ -13,6 +14,8 @@ export interface ConsoleHost {
   readonly fps: number;
   /** Сенсорный экран: клавиатурные подсказки не нужны. */
   readonly touch: boolean;
+  /** Сохранения запущенного картриджа, в его пространстве имён. */
+  readonly storage: CartridgeStorage;
   /** Закрыть картридж. Оболочка вызовет `destroy()` после текущего `update()`. */
   returnToLauncher(): void;
 }

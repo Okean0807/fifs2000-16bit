@@ -20,6 +20,9 @@ export type Action =
   | 'throw' //   вбрасывание
   | 'off'; //    удалён: уходит с поля и больше не участвует
 
+/** Чем был последний приём или удар. Только для анимации: на физику не влияет. */
+export type Gesture = 'none' | 'pass' | 'shot' | 'chest' | 'header';
+
 /** Состояние конечного автомата ИИ. */
 export type Task =
   | 'anchor' | 'support' | 'runForward' | 'overlap' | 'cover'
@@ -70,6 +73,7 @@ const INJURED_SPEED = 0.78;
 const WALK_OFF_SPEED = 130;
 
 const KICK_TIME = 0.22;
+const GESTURE_TIME = 0.3;
 const THROW_TIME = 0.3;
 const TACKLE_TIME = 0.2;
 const TACKLE_SPEED = 175;
@@ -101,6 +105,9 @@ export class Footballer {
 
   action: Action = 'run';
   actionTimer = 0;
+  gesture: Gesture = 'none';
+  /** Остаток показа приёма грудью или прыжка за головой, с. */
+  gestureTimer = 0;
   private actionTime = 1;
   /** Подкат уже задел мяч или игрока — второй раз не срабатывает. */
   slideSpent = false;
@@ -202,6 +209,8 @@ export class Footballer {
     this.wantsSprint = false;
     this.action = 'run';
     this.actionTimer = 0;
+    this.gesture = 'none';
+    this.gestureTimer = 0;
     this.touchCooldown = this.tackleCooldown = 0;
     this.thinkTimer = this.runTimer = this.reactTimer = this.carryTime = 0;
     this.targetX = x;
@@ -231,6 +240,18 @@ export class Footballer {
 
   startKick(): void {
     this.begin('kick', KICK_TIME);
+    this.gesture = 'pass';
+    this.gestureTimer = 0;
+  }
+
+  show(gesture: 'chest' | 'header'): void {
+    this.gesture = gesture;
+    this.gestureTimer = GESTURE_TIME;
+  }
+
+  /** Доля текущего действия 0..1. */
+  get progress(): number {
+    return 1 - this.actionTimer / this.actionTime;
   }
 
   startThrow(): void {
@@ -301,6 +322,7 @@ export class Footballer {
     if (this.tackleCooldown > 0) this.tackleCooldown -= dt;
     if (this.touchCooldown > 0) this.touchCooldown -= dt;
     this.carryTime = hasBall ? this.carryTime + dt : 0;
+    if (this.gestureTimer > 0) this.gestureTimer -= dt;
 
     const moving = this.moveX * this.moveX + this.moveY * this.moveY > 0.01;
     if (this.stamina <= 0) this.exhausted = true;

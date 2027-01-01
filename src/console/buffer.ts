@@ -19,6 +19,22 @@ export function releaseBuffer(canvas: HTMLCanvasElement): void {
   canvas.width = canvas.height = 0;
 }
 
+/** Все холсты одного владельца: `release()` не даст забыть ни одного. */
+export class BufferPool {
+  private readonly canvases: HTMLCanvasElement[] = [];
+
+  create(width: number, height: number): PixelBuffer {
+    const buffer = createBuffer(width, height);
+    this.canvases.push(buffer.canvas);
+    return buffer;
+  }
+
+  release(): void {
+    for (const canvas of this.canvases) releaseBuffer(canvas);
+    this.canvases.length = 0;
+  }
+}
+
 /** Линия Брезенхэма без сглаживания — `ctx.stroke()` размыл бы пиксель-арт. */
 export function pixelLine(
   ctx: CanvasRenderingContext2D,

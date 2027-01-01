@@ -3,47 +3,50 @@ import { VIEW_H, VIEW_W } from '../core/constants';
 import { BALL_R } from '../sim/ball';
 import type { Footballer } from '../sim/footballer';
 import type { MatchState } from '../sim/matchState';
-import { type Camera, depthOf, projectX, projectY } from './camera';
-import { createBuffer, releaseBuffer } from '../../../console/buffer';
+import { type Camera, PX_PER_UNIT, depthOf, projectX, projectY } from './camera';
+import { BufferPool } from '../../../console/buffer';
+import { Effects } from './effects';
 import {
   LAYER_BEHIND_GOAL, LAYER_FRONT, LAYER_IN_GOAL, PitchRenderer, goalLayer,
 } from './pitchRenderer';
 import {
-  FRAME_KICK, FRAME_LYING, FRAME_SLIDE, FRAME_THROW, SPRITE_ANCHOR_X, SPRITE_ANCHOR_Y, SPRITE_H, SPRITE_W,
-  buildPlayerSheet, directionRow,
+  FRAME_CHEER, FRAME_CHEST, FRAME_DIVE, FRAME_DOWN, FRAME_HEADER, FRAME_HOLD, FRAME_IDLE, FRAME_PASS,
+  FRAME_READY, FRAME_RUN, FRAME_SHOT, FRAME_SLIDE, FRAME_TACKLE, FRAME_THROW, FRAME_WINDUP, NUMBER_H,
+  NUMBER_W, RUN_FRAMES, SPRITE_ANCHOR_X, SPRITE_ANCHOR_Y, SPRITE_H, SPRITE_W, anchorIndex,
+  buildNumber, buildTemplate, directionRow, numberAnchors, paintSheet,
 } from './playerSprites';
 import { SpriteQueue } from './spriteQueue';
 
-const BALL_CELL = 8;
+const BALL_CELL = 11;
 const BALL_FRAMES = 4;
 /** Путь игрока на один кадр бега, u. */
-const STRIDE_LENGTH = 11;
-const SHADOW = 'rgba(0,0,0,0.32)';
+const STRIDE_LENGTH = 8;
 /** Формы ближе этого расстояния в RGB считаются похожими. */
 const KIT_CLASH = 130;
 
-const MARKER_W = 11;
-const MARKER_H = 7;
-const EDGE = 6;
+const MARKER_W = 15;
+const MARKER_H = 9;
+const EDGE = 8;
 /** Верхняя граница маркера: ниже плашек HUD. */
-const EDGE_TOP = 48;
+const EDGE_TOP = 58;
 
-function buildBallSheet(): HTMLCanvasElement {
-  const { canvas, ctx } = createBuffer(BALL_CELL * BALL_FRAMES, BALL_CELL);
-  const rows = ['..####..', '.######.', '########', '########', '########', '########', '.######.', '..####..'];
-  const spots = [[3, 3], [4, 2], [2, 4], [4, 4]];
+function buildBallSheet(pool: BufferPool): HTMLCanvasElement {
+  const { canvas, ctx } = pool.create(BALL_CELL * BALL_FRAMES, BALL_CELL);
+  const c = (BALL_CELL - 1) / 2;
+  const spots = [[4, 4], [6, 3], [3, 6], [6, 6]];
   for (let f = 0; f < BALL_FRAMES; f++) {
     for (let y = 0; y < BALL_CELL; y++) {
       for (let x = 0; x < BALL_CELL; x++) {
-        if (rows[y][x] !== '#') continue;
-        const edge =
-          x === 0 || y === 0 || x === 7 || y === 7 || rows[y][x - 1] !== '#' || rows[y][x + 1] !== '#';
-        ctx.fillStyle = edge ? '#20222c' : y >= 5 ? '#b8c0cc' : '#ffffff';
+        const d = Math.hypot(x - c, y - c);
+        if (d > c + 0.3) continue;
+        const light = x - c + (y - c);
+        ctx.fillStyle = d > c - 0.8 ? '#20222c' : light > 2 ? '#aab4c4' : light < -3 ? '#ffffff' : '#e6eaf2';
         ctx.fillRect(f * BALL_CELL + x, y, 1, 1);
       }
     }
     ctx.fillStyle = '#30343f';
-    ctx.fillRect(f * BALL_CELL + spots[f][0], spots[f][1], 2, 2);
+    ctx.fillRect(f * BALL_CELL + spots[f][0] - 1, spots[f][1] - 1, 3, 3);
+    ctx.fillRect(f * BALL_CELL + ((spots[f][0] + 4) % 7) + 2, ((spots[f][1] + 3) % 6) + 2, 2, 2);
   }
   return canvas;
 }
@@ -59,28 +62,31 @@ function fillEllipse(ctx: CanvasRenderingContext2D, width: number, height: numbe
   }
 }
 
-function buildShadow(width: number, height: number): HTMLCanvasElement {
-  const { canvas, ctx } = createBuffer(width, height);
-  ctx.fillStyle = SHADOW;
+/** Мягкая тень: плотное ядро и прозрачный ореол. */
+function buildShadow(pool: BufferPool, width: number, height: number): HTMLCanvasElement {
+  const { canvas, ctx } = pool.create(width, height);
+  ctx.fillStyle = 'rgba(0,0,0,0.16)';
   fillEllipse(ctx, width, height, 0);
+  fillEllipse(ctx, width, height, 1);
+  fillEllipse(ctx, width, height, 2);
   return canvas;
 }
 
-function buildRing(color: string): HTMLCanvasElement {
-  const { canvas, ctx } = createBuffer(22, 10);
+function buildRing(pool: BufferPool, color: string): HTMLCanvasElement {
+  const { canvas, ctx } = pool.create(30, 14);
   ctx.fillStyle = color;
-  fillEllipse(ctx, 22, 10, 0);
+  fillEllipse(ctx, 30, 14, 0);
   ctx.globalCompositeOperation = 'destination-out';
-  fillEllipse(ctx, 22, 10, 1);
+  fillEllipse(ctx, 30, 14, 2);
   return canvas;
 }
 
-function buildMarker(color: string): HTMLCanvasElement {
-  const { canvas, ctx } = createBuffer(MARKER_W, MARKER_H);
+function buildMarker(pool: BufferPool, color: string): HTMLCanvasElement {
+  const { canvas, ctx } = pool.create(MARKER_W, MARKER_H);
   ctx.fillStyle = '#14161e';
-  for (let y = 0; y < 6; y++) ctx.fillRect(y, y, MARKER_W - y * 2, 2);
+  for (let y = 0; y < 8; y++) ctx.fillRect(y, y, MARKER_W - y * 2, 2);
   ctx.fillStyle = color;
-  for (let y = 0; y < 4; y++) ctx.fillRect(y + 2, y + 1, MARKER_W - 4 - y * 2, 1);
+  for (let y = 0; y < 6; y++) ctx.fillRect(y + 2, y + 1, MARKER_W - 4 - y * 2, 1);
   return canvas;
 }
 
@@ -104,53 +110,81 @@ function pickAwayKit(home: TeamData, away: TeamData): KitColors {
 }
 
 export class MatchRenderer {
-  private readonly pitch = new PitchRenderer();
+  private readonly pool = new BufferPool();
+  private readonly pitch = new PitchRenderer(this.pool);
+  private readonly effects = new Effects(this.pool);
+  private readonly template = buildTemplate();
+  private readonly anchors = numberAnchors(this.template);
+  private readonly looks = new Map<string, HTMLCanvasElement>();
   /** Листы по индексу заявки: в полевой и во вратарской форме. */
-  private readonly fieldSheets: HTMLCanvasElement[];
-  private readonly keeperSheets: HTMLCanvasElement[];
-  private readonly ballSheet = buildBallSheet();
-  private readonly playerShadow = buildShadow(14, 6);
-  private readonly ballShadow = buildShadow(8, 4);
-  private readonly activeRing = buildRing('#ffe14a');
-  private readonly activeMarker = buildMarker('#ffe14a');
-  private readonly pressRing = buildRing('#58c8ff');
-  private readonly pressMarker = buildMarker('#58c8ff');
+  private readonly fieldSheets: HTMLCanvasElement[] = [];
+  private readonly keeperSheets: (HTMLCanvasElement | null)[] = [];
+  private readonly numbers: HTMLCanvasElement[] = [];
+  private readonly ballSheet = buildBallSheet(this.pool);
+  private readonly playerShadow = buildShadow(this.pool, 22, 10);
+  private readonly ballShadow = buildShadow(this.pool, 12, 6);
+  private readonly activeRing = buildRing(this.pool, '#ffe14a');
+  private readonly activeMarker = buildMarker(this.pool, '#ffe14a');
+  private readonly pressRing = buildRing(this.pool, '#58c8ff');
+  private readonly pressMarker = buildMarker(this.pool, '#58c8ff');
   private readonly queue = new SpriteQueue(this.ballSheet);
+  private readonly awayKit: KitColors;
 
   constructor(m: MatchState) {
     const { home, away } = m.request;
-    const awayKit = pickAwayKit(home, away);
-    const cache = new Map<string, HTMLCanvasElement>();
-    const sheetOf = (index: number, keeper: boolean): HTMLCanvasElement => {
-      const side = m.sideOfSquad(index);
-      const kit = keeper ? (side === 0 ? home : away).kitKeeper : side === 0 ? home.kitHome : awayKit;
-      const { skinColor: skin, hairColor: hair } = m.squad[index];
-      const key = `${side}|${keeper}|${skin}|${hair}`;
-      let sheet = cache.get(key);
-      if (!sheet) cache.set(key, (sheet = buildPlayerSheet({ kit, skin, hair })));
-      return sheet;
-    };
-    this.fieldSheets = m.squad.map((_, i) => sheetOf(i, false));
-    this.keeperSheets = m.squad.map((_, i) => sheetOf(i, true));
+    this.awayKit = pickAwayKit(home, away);
+    for (let i = 0; i < m.squad.length; i++) {
+      const data = m.squad[i];
+      const keeper = data.position === 'GK';
+      this.fieldSheets.push(this.sheetOf(m, i, false));
+      this.keeperSheets.push(keeper ? this.sheetOf(m, i, true) : null);
+      const kit = this.kitOf(m, i, keeper);
+      this.numbers.push(buildNumber(this.pool, data.shirtNumber, kit.shirt));
+    }
+  }
+
+  private kitOf(m: MatchState, index: number, keeper: boolean): KitColors {
+    const side = m.sideOfSquad(index);
+    const team = side === 0 ? m.request.home : m.request.away;
+    return keeper ? team.kitKeeper : side === 0 ? team.kitHome : this.awayKit;
+  }
+
+  private sheetOf(m: MatchState, index: number, keeper: boolean): HTMLCanvasElement {
+    const { skinColor: skin, hairColor: hair } = m.squad[index];
+    const key = `${m.sideOfSquad(index)}|${keeper}|${skin}|${hair}`;
+    let sheet = this.looks.get(key);
+    if (!sheet) {
+      sheet = paintSheet(this.pool, this.template, { kit: this.kitOf(m, index, keeper), skin, hair, keeper });
+      this.looks.set(key, sheet);
+    }
+    return sheet;
+  }
+
+  /** Новый матч теми же командами. */
+  reset(): void {
+    this.effects.reset();
+  }
+
+  /** Один раз на шаг симуляции. */
+  update(dt: number, m: MatchState): void {
+    this.effects.update(dt, m);
+    // Вратаря удалили, запасного нет: в ворота встал полевой — лист красится один раз.
+    for (let side = 0; side < 2; side++) {
+      const index = m.players[side * 11].squadIndex;
+      if (this.keeperSheets[index] === null) this.keeperSheets[index] = this.sheetOf(m, index, true);
+    }
   }
 
   destroy(): void {
-    this.pitch.destroy();
-    this.fieldSheets.forEach(releaseBuffer);
-    this.keeperSheets.forEach(releaseBuffer);
-    releaseBuffer(this.ballSheet);
-    releaseBuffer(this.playerShadow);
-    releaseBuffer(this.ballShadow);
-    releaseBuffer(this.activeRing);
-    releaseBuffer(this.activeMarker);
-    releaseBuffer(this.pressRing);
-    releaseBuffer(this.pressMarker);
+    this.pool.release();
+    this.looks.clear();
   }
 
   render(ctx: CanvasRenderingContext2D, camera: Camera, m: MatchState, alpha: number): void {
     // Раньше любых toScreen*: фиксирует смещение кадра.
     camera.beginFrame(alpha);
-    this.pitch.drawGround(ctx, camera);
+    this.pitch.drawGround(ctx, camera, this.effects.crowdFrame);
+    this.effects.drawPuddles(ctx, camera, m);
 
     const mode = camera.mode;
     const b = m.ball;
@@ -166,6 +200,7 @@ export class MatchRenderer {
     if (m.phase === 'setPiece' && m.setReady && m.setKind !== 'penalty' && m.humanTeam === m.setSide) {
       drawAim(ctx, camera, m, bx, by);
     }
+    const cheering = cheeringSide(m);
     for (let i = 0; i < 22; i++) {
       const p = m.players[i];
       if (p.hidden) continue;
@@ -173,37 +208,55 @@ export class MatchRenderer {
       const y = p.prevY + (p.y - p.prevY) * alpha;
       const sx = camera.toScreenX(x, y);
       const sy = camera.toScreenY(x, y, 0);
-      if (sx < -20 || sx > VIEW_W + 20 || sy < -5 || sy > VIEW_H + 30) continue;
+      if (sx < -SPRITE_W || sx > VIEW_W + SPRITE_W || sy < -8 || sy > VIEW_H + SPRITE_H) continue;
 
-      if (i === m.controlled) ctx.drawImage(this.activeRing, sx - 11, sy - 5);
-      else if (i === second) ctx.drawImage(this.pressRing, sx - 11, sy - 5);
-      ctx.drawImage(this.playerShadow, sx - 7, sy - 3);
+      if (i === m.controlled) ctx.drawImage(this.activeRing, sx - 15, sy - 7);
+      else if (i === second) ctx.drawImage(this.pressRing, sx - 15, sy - 7);
+      ctx.drawImage(this.playerShadow, sx - 11, sy - 5);
       const row = directionRow(projectX(mode, p.faceX, p.faceY), projectY(mode, p.faceX, p.faceY, 0));
-      this.queue.add(
-        (i % 11 === 0 ? this.keeperSheets : this.fieldSheets)[p.squadIndex],
-        (i === thrower ? FRAME_THROW : frameOf(p)) * SPRITE_W, row * SPRITE_H, SPRITE_W, SPRITE_H,
-        sx - SPRITE_ANCHOR_X, sy - SPRITE_ANCHOR_Y - (p.z | 0),
-        depthOf(mode, x, y), goalLayer(mode, x, y, 0),
-      );
+      const keeper = i % 11 === 0;
+      let frame = i === thrower ? FRAME_THROW : frameOf(p, keeper, m);
+      if (p.team === cheering && frame <= FRAME_RUN && p.speed < 30) {
+        frame = FRAME_CHEER + (((m.tick / 12 + i) | 0) & 1);
+      }
+      const left = sx - SPRITE_ANCHOR_X;
+      const top = sy - SPRITE_ANCHOR_Y - ((p.z * PX_PER_UNIT) | 0);
+      const depth = depthOf(mode, x, y);
+      const layer = goalLayer(mode, x, y, 0);
+      const sheet = (keeper ? this.keeperSheets[p.squadIndex] : null) ?? this.fieldSheets[p.squadIndex];
+      this.queue.add(sheet, frame * SPRITE_W, row * SPRITE_H, SPRITE_W, SPRITE_H, left, top, depth, layer);
+      const anchor = anchorIndex(row, frame);
+      const nx = this.anchors.x[anchor];
+      if (nx >= 0) {
+        this.queue.add(
+          this.numbers[p.squadIndex], 0, 0, NUMBER_W, NUMBER_H,
+          left + nx - (NUMBER_W >> 1), top + this.anchors.y[anchor], depth, layer,
+        );
+      }
     }
 
-    ctx.drawImage(this.ballShadow, ballX - 4, ballY - 2);
+    const half = BALL_CELL >> 1;
+    ctx.drawImage(this.ballShadow, ballX - 6, ballY - 3);
     this.queue.add(
       this.ballSheet, (((b.rolled / 9) | 0) & (BALL_FRAMES - 1)) * BALL_CELL, 0, BALL_CELL, BALL_CELL,
-      ballX - 4, camera.toScreenY(bx, by, bz + BALL_R) - 4,
+      ballX - half, camera.toScreenY(bx, by, bz + BALL_R) - half,
       depthOf(mode, bx, by), goalLayer(mode, bx, by, bz),
     );
 
+    const leftNet = this.effects.netFrameOf(0);
+    const rightNet = this.effects.netFrameOf(1);
     this.queue.drawLayer(ctx, LAYER_BEHIND_GOAL);
-    this.pitch.drawGoalsBack(ctx, camera);
+    this.pitch.drawGoalsBack(ctx, camera, leftNet, rightNet);
     this.queue.drawLayer(ctx, LAYER_IN_GOAL);
-    this.pitch.drawGoalsFront(ctx, camera);
+    this.pitch.drawGoalsFront(ctx, camera, leftNet, rightNet);
     this.queue.drawLayer(ctx, LAYER_FRONT);
+    this.effects.drawSpray(ctx, camera, m);
+    this.effects.drawSky(ctx, m);
 
     if (m.cardIndex >= 0) {
       const p = m.players[m.cardIndex];
-      const cx = camera.toScreenX(p.x, p.y) + 6;
-      const cy = camera.toScreenY(p.x, p.y, 0) - 40;
+      const cx = camera.toScreenX(p.x, p.y) + 9;
+      const cy = camera.toScreenY(p.x, p.y, 0) - 54;
       drawCard(ctx, cx, cy, m.noticeCard);
     }
     if (second >= 0) this.drawMarker(ctx, camera, m.players[second], alpha, this.pressMarker);
@@ -211,7 +264,7 @@ export class MatchRenderer {
       const p = m.players[m.controlled];
       this.drawMarker(ctx, camera, p, alpha, this.activeMarker);
       if (m.charge !== 'none') {
-        this.drawPowerBar(ctx, camera.toScreenX(p.x, p.y), camera.toScreenY(p.x, p.y, 0) + 7, m.power);
+        this.drawPowerBar(ctx, camera.toScreenX(p.x, p.y), camera.toScreenY(p.x, p.y, 0) + 9, m.power);
       }
     }
   }
@@ -228,19 +281,19 @@ export class MatchRenderer {
     const x = p.prevX + (p.x - p.prevX) * alpha;
     const y = p.prevY + (p.y - p.prevY) * alpha;
     let sx = camera.toScreenX(x, y) - (MARKER_W >> 1);
-    let sy = camera.toScreenY(x, y, 0) - 34;
+    let sy = camera.toScreenY(x, y, 0) - 47;
     if (sx < EDGE) sx = EDGE;
     else if (sx > VIEW_W - EDGE - MARKER_W) sx = VIEW_W - EDGE - MARKER_W;
-    if (sy < EDGE) sy = sx < 140 || sx > VIEW_W - 100 ? EDGE_TOP : EDGE;
+    if (sy < EDGE) sy = sx < 210 || sx > VIEW_W - 110 ? EDGE_TOP : EDGE;
     else if (sy > VIEW_H - EDGE - MARKER_H) sy = VIEW_H - EDGE - MARKER_H;
     ctx.drawImage(image, sx, sy);
   }
 
   private drawPowerBar(ctx: CanvasRenderingContext2D, x: number, y: number, power: number): void {
     ctx.fillStyle = '#14161e';
-    ctx.fillRect(x - 13, y, 26, 5);
+    ctx.fillRect(x - 18, y, 36, 7);
     ctx.fillStyle = power < 0.5 ? '#58d858' : power < 0.85 ? '#ffd23c' : '#f04030';
-    ctx.fillRect(x - 12, y + 1, (power * 24) | 0, 3);
+    ctx.fillRect(x - 17, y + 1, (power * 34) | 0, 5);
   }
 }
 
@@ -272,20 +325,39 @@ export function drawCard(ctx: CanvasRenderingContext2D, x: number, y: number, ca
   ctx.fillRect(x + 1, y + 1, 6, 9);
 }
 
-function frameOf(p: Footballer): number {
+/** Кто празднует гол: забившая команда или −1. */
+function cheeringSide(m: MatchState): number {
+  if (m.phase !== 'goal' || m.shootout || m.lastScorer < 0) return -1;
+  const team = m.players[m.lastScorer].team;
+  return m.ownGoal ? 1 - team : team;
+}
+
+function frameOf(p: Footballer, keeper: boolean, m: MatchState): number {
   switch (p.action) {
     case 'kick':
+      if (p.gesture === 'header') return FRAME_HEADER;
+      if (p.gesture === 'shot') return p.progress < 0.3 ? FRAME_WINDUP : FRAME_SHOT;
+      return FRAME_PASS;
     case 'tackle':
-      return FRAME_KICK;
+      return FRAME_TACKLE;
     case 'slide':
       return FRAME_SLIDE;
     case 'throw':
       return FRAME_THROW;
     case 'dive':
+      return FRAME_DIVE;
     case 'down':
     case 'recover':
-      return FRAME_LYING;
+      return FRAME_DOWN;
+    case 'stumble':
+      return FRAME_CHEST;
+    case 'hold':
+      return FRAME_HOLD;
     default:
-      return p.speed > 12 ? 1 + (((p.runDistance / STRIDE_LENGTH) | 0) & 3) : 0;
+      if (p.gestureTimer > 0) return p.gesture === 'header' ? FRAME_HEADER : FRAME_CHEST;
+      if (p.speed > 12) return FRAME_RUN + (((p.runDistance / STRIDE_LENGTH) | 0) % RUN_FRAMES);
+      // Вратарь собирается, когда мяч близко.
+      if (keeper && Math.abs(m.ball.x - p.x) + Math.abs(m.ball.y - p.y) < 320) return FRAME_READY;
+      return FRAME_IDLE + (((m.tick / 32 + p.index) | 0) & 1);
   }
 }

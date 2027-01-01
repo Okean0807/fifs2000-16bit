@@ -1,5 +1,5 @@
 import type {
-  Difficulty, Formation, GameplayStyle, MatchRequest, MatchRules, PlayerData, TeamData,
+  Difficulty, Formation, GameplayStyle, MatchRequest, MatchRules, PlayerData, TeamData, WeatherType,
 } from '../types/contracts';
 import { PITCH_CX, PITCH_W } from '../core/constants';
 import { Ball } from './ball';
@@ -8,6 +8,7 @@ import { type BodyEnv, Footballer } from './footballer';
 import { FORMATIONS, type Slot } from './formations';
 import { GoalFrame } from './goal';
 import { Rng } from './rng';
+import { SURFACES, createPuddles } from './weather';
 import { DIFFICULTIES, type DifficultyProfile, STYLES, type StyleProfile } from './tuning';
 
 /** Общее состояние матча. Модули `sim/` — функции, которые читают и мутируют его на месте. */
@@ -110,6 +111,7 @@ export class MatchState {
   style: GameplayStyle;
   difficulty: Difficulty;
   tune: StyleProfile;
+  weather: WeatherType;
 
   // ── Судейство ──
   /** Бит i — игрок i был вне игры в момент последнего паса своей команды. */
@@ -239,6 +241,8 @@ export class MatchState {
     this.style = request.style;
     this.difficulty = request.difficulty;
     this.tune = STYLES[request.style];
+    this.weather = request.weather;
+    this.ball.puddles = createPuddles(request.seed);
 
     for (const id of request.homeLineup) this.addPlayer(home, id, 0);
     this.homeBenchStart = this.squad.length;
@@ -263,16 +267,17 @@ export class MatchState {
     this.squad.push(data);
   }
 
-  /** Вызывать после любого изменения `style`, `difficulty` или `rules`. */
+  /** Вызывать после любого изменения `style`, `difficulty`, `weather` или `rules`. */
   applySettings(): void {
     this.tune = STYLES[this.style];
+    this.ball.surface = SURFACES[this.weather];
     for (let i = 0; i < 2; i++) {
       const team = this.teams[i];
       team.level = this.humanTeam === i ? DIFFICULTIES.pro : DIFFICULTIES[this.difficulty];
       team.skill = team.level.skill;
       const env = team.env;
       env.speed = this.tune.speed * team.level.speed;
-      env.accel = this.tune.accel;
+      env.accel = this.tune.accel * this.ball.surface.accel;
       env.drain = this.tune.drain;
       env.fatigueRate = this.tune.fatigueRate;
       env.fatigue = this.rules.fatigue;
