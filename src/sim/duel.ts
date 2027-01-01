@@ -1,0 +1,228 @@
+import { PITCH_CY } from '../core/constants';
+import type { Footballer } from './footballer';
+import { CONTROL_HEIGHT, type MatchState } from './matchState';
+import { clearBall, headerShot } from './kicking';
+
+/** Борьба: столкновения корпусом, отбор, подкат, приём и перехват мяча, игра головой. */
+
+const BODY_DIST = 11;
+const TACKLE_REACH = 19;
+const SLIDE_REACH = 12;
+const HEADER_MAX_Z = 31;
+const HEADER_RADIUS = 11;
+const CHEST_SPACE = 20;
+/** Быстрее этого мяч не принять чужому — только заблокировать. */
+const BLOCK_SPEED = 330;
+
+/** Разводит тела; соперник, упёршийся в владельца, тормозит его и может оттеснить от мяча. */
+export function resolveBodies(m: MatchState, dt: number): void {
+  const players = m.players;
+  for (let i = 0; i < 21; i++) {
+    const a = players[i];
+    for (let j = i + 1; j < 22; j++) {
+      const b = players[j];
+      const dx = b.x - a.x;
+      if (dx > BODY_DIST || dx < -BODY_DIST) continue;
+      const dy = b.y - a.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 >= BODY_DIST * BODY_DIST || d2 < 1e-6) continue;
+      if (a.grounded || b.grounded || a.action === 'dive' || b.action === 'dive') continue;
+      const d = Math.sqrt(d2);
+      const push = (BODY_DIST - d) * 0.5;
+      // Сильный двигает слабого.
+      const wa = (0.25 + b.n.str) / (0.5 + a.n.str + b.n.str);
+      const aHeld = a.action === 'hold';
+      const bHeld = b.action === 'hold';
+      const ka = aHeld ? 0 : bHeld ? 1 : wa;
+      a.x -= (dx / d) * push * ka;
+      a.y -= (dy / d) * push * ka;
+      b.x += (dx / d) * push * (1 - ka);
+      b.y += (dy / d) * push * (1 - ka);
+      if (a.team !== b.team) {
+        if (i === m.owner) lean(m, b, a, dt);
+        else if (j === m.owner) lean(m, a, b, dt);
+      }
+    }
+  }
+}
+
+function lean(m: MatchState, rival: Footballer, owner: Footballer, dt: number): void {
+  if (owner.action === 'hold' || m.protectTimer > 0) return;
+  owner.contactSlow = 0.72 + 0.2 * owner.n.str;
+  if (!rival.shoulder || !rival.ready) return;
+  const rate = 0.9 + 1.6 * (rival.n.str - owner.n.str) + 0.8 * (rival.n.tac - owner.n.dri);
+  if (owner.action !== 'skill' && m.rng.chance(Math.max(0.15, rate) * dt)) {
+    owner.stumble(0.25);
+    owner.touchCooldown = 0.4;
+    m.spill(rival.faceX * 60, rival.faceY * 60, 0, rival);
+  }
+}
+
+/** Отбор стоя по мячу в ногах у соперника. Возвращает `false`, если выпад не начался. */
+export function standTackle(m: MatchState, p: Footballer): boolean {
+  if (!p.tryTackle(m.ball.x - p.x, m.ball.y - p.y)) return false;
+  if (m.owner < 0) return true;
+  const o = m.players[m.owner];
+  if (o.team === p.team || o.action === 'hold' || m.protectTimer > 0) return true;
+  const bx = m.ball.x - p.x;
+  const by = m.ball.y - p.y;
+  if (bx * bx + by * by > TACKLE_REACH * TACKLE_REACH) return true;
+
+  let chance = 0.42 + 0.55 * (p.n.tac - o.n.dri) + 0.15 * (p.n.str - o.n.str);
+  const behind = o.faceX * (p.x - o.x) + o.faceY * (p.y - o.y) < -4;
+  if (behind) chance -= 0.16;
+  if (o.action === 'skill') chance -= 0.3;
+  if (!m.rng.chance(Math.max(0.06, chance))) {
+    p.stumble(0.3);
+    return true;
+  }
+  o.stumble(0.35);
+  o.touchCooldown = 0.5;
+  if (m.rng.chance(0.3 + 0.45 * p.n.tac)) {
+    m.gain(p);
+  } else {
+    m.spill(p.faceX * 110 + m.rng.spread() * 80, p.faceY * 110 + m.rng.spread() * 80, 0, p);
+    p.touchCooldown = 0.15;
+  }
+  return true;
+}
+
+/** Контакт скользящего игрока с мячом или соперником. Вызывать каждый шаг. */
+export function resolveSlides(m: MatchState): void {
+  const ball = m.ball;
+  for (let i = 0; i < 22; i++) {
+    const p = m.players[i];
+    if (p.action !== 'slide' || p.slideSpent) continue;
+    const footX = p.x + p.faceX * 8;
+    const footY = p.y + p.faceY * 8;
+    const dx = ball.x - footX;
+    const dy = ball.y - footY;
+    const onBall = dx * dx + dy * dy < SLIDE_REACH * SLIDE_REACH && ball.z < 10;
+
+    if (m.owner < 0) {
+      if (onBall && p.touchCooldown <= 0) {
+        p.slideSpent = true;
+        m.spill(p.faceX * 190, p.faceY * 190, 25, p);
+        p.touchCooldown = 0.4;
+      }
+      continue;
+    }
+    const o = m.players[m.owner];
+    if (o.team === p.team || o.action === 'hold' || m.protectTimer > 0) continue;
+
+    if (onBall) {
+      p.slideSpent = true;
+      let chance = 0.6 + 0.4 * (p.n.tac - o.n.dri);
+      if (o.action === 'skill') chance -= 0.4;
+      if (m.rng.chance(Math.max(0.1, chance))) {
+        o.knockDown(0.6);
+        o.touchCooldown = 0.7;
+        p.touchCooldown = 0.5;
+        m.spill(p.faceX * 170 + m.rng.spread() * 60, p.faceY * 170 + m.rng.spread() * 60, 20, p);
+      }
+      continue;
+    }
+    const bx = o.x - p.x;
+    const by = o.y - p.y;
+    if (bx * bx + by * by < 90 && o.action !== 'skill') {
+      // Сбил игрока мимо мяча. В Спринте 1.3 это место станет фолом.
+      p.slideSpent = true;
+      o.knockDown(0.7);
+      o.touchCooldown = 0.8;
+      m.spill(o.vx * 0.5, o.vy * 0.5, 0, o);
+    }
+  }
+}
+
+/** Кто из 22 первым дотянулся до свободного мяча на этом шаге. */
+export function resolveTouches(m: MatchState): void {
+  const ball = m.ball;
+  if (m.owner >= 0 || ball.z > HEADER_MAX_Z) return;
+  const header = ball.z >= CONTROL_HEIGHT;
+  const speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+  const passTeam = m.receiver >= 0 ? m.players[m.receiver].team : -1;
+  const sx = ball.x - ball.prevX;
+  const sy = ball.y - ball.prevY;
+  const len2 = sx * sx + sy * sy;
+
+  let best = -1;
+  let bestScore = 1e9;
+  for (let i = 0; i < 22; i++) {
+    const p = m.players[i];
+    if (p.touchCooldown > 0) continue;
+    if (p.action !== 'run' && p.action !== 'tackle' && p.action !== 'skill') continue;
+    // Свой пас и свой удар партнёры пропускают.
+    if (speed > 190 && i !== m.receiver) {
+      if (p.team === passTeam) continue;
+      if (speed > BLOCK_SPEED && p.team === m.players[m.lastTouch].team) continue;
+    }
+    // Расстояние до отрезка, который мяч прошёл за шаг.
+    let t = len2 > 0 ? ((p.x - ball.prevX) * sx + (p.y - ball.prevY) * sy) / len2 : 1;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const dx = p.x - (ball.prevX + sx * t);
+    const dy = p.y - (ball.prevY + sy * t);
+    const d = Math.sqrt(dx * dx + dy * dy);
+    const radius = header ? HEADER_RADIUS : i === m.receiver ? 14 : 9 + 3 * p.n.dri;
+    if (d > radius) continue;
+    const score = header ? d * 0.3 - 9 * p.n.hea - 4 * p.n.str + m.rng.next() * 5 : d;
+    if (score < bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  }
+  if (best < 0) return;
+  const p = m.players[best];
+  if (header) headBall(m, p);
+  else controlBall(m, p, speed);
+}
+
+function controlBall(m: MatchState, p: Footballer, speed: number): void {
+  const ball = m.ball;
+  const foreign = p.team !== m.players[m.lastTouch].team;
+  if (foreign && speed > BLOCK_SPEED) {
+    // Удар в упор: защитник либо подставляет ногу, либо не успевает.
+    p.touchCooldown = 0.3;
+    if (m.rng.chance(0.35 + 0.3 * p.n.awr)) {
+      const back = -0.15 - 0.2 * m.rng.next();
+      m.spill(
+        ball.vx * back + m.rng.spread() * 130, ball.vy * back + m.rng.spread() * 130,
+        40 * m.rng.next(), p,
+      );
+    }
+    return;
+  }
+  // Тяжёлое первое касание.
+  const rough = speed > 200 ? ((speed - 200) / 300) * (1.25 - p.n.dri) : 0;
+  if (m.rng.chance(rough)) {
+    p.touchCooldown = 0.25;
+    m.spill(ball.vx * 0.3 + p.vx * 0.5, ball.vy * 0.3 + p.vy * 0.5, 0, p);
+    return;
+  }
+  m.gain(p);
+}
+
+function headBall(m: MatchState, p: Footballer): void {
+  const team = m.teams[p.team];
+  const toGoal = Math.abs(team.targetGoalX - p.x);
+  const toOwn = Math.abs(team.ownGoalX - p.x);
+  const human = p.index === m.controlled && p.team === m.humanTeam;
+  if (toGoal < 210 && Math.abs(p.y - PITCH_CY) < 190 && (!human || m.wantsHeader)) {
+    headerShot(m, p);
+    return;
+  }
+  // Адресат без опеки принимает навес на грудь.
+  if (m.receiver === p.index && m.nearestOpponent(p.team, p.x, p.y, false) > CHEST_SPACE) {
+    m.gain(p);
+    return;
+  }
+  if (toOwn < 260 && m.receiver !== p.index) {
+    clearBall(m, p);
+    m.ball.vx *= 0.55;
+    m.ball.vy *= 0.55;
+    m.ball.vz = 110;
+    return;
+  }
+  // Сбросить себе под ноги.
+  m.spill(p.vx * 0.7 + team.dir * 25, p.vy * 0.7, -30, p);
+  p.touchCooldown = 0.12;
+}

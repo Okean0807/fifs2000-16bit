@@ -1,0 +1,290 @@
+import { GOAL_HALF_W, PITCH_CY, PITCH_H, PITCH_W } from '../core/constants';
+import type { Footballer } from './footballer';
+import type { MatchState } from './matchState';
+
+/** Выбор адресата, пасы, навесы и удары — общие для человека и ИИ. */
+
+const AFTERTOUCH_SHOT = 0.5;
+const AFTERTOUCH_LOB = 0.55;
+const AFTERTOUCH_THROUGH = 0.25;
+
+/** Средняя скорость паса — для оценки перехвата. */
+const LANE_BALL_SPEED = 215;
+const SAFE_ZONE = 380;
+const PASS_MIN = 35;
+const PASS_MAX = 480;
+const PASS_ARRIVE = 125;
+const THROUGH_ARRIVE = 85;
+const PASS_SPEED_MAX = 480;
+
+/** Разброс удара, рад: база и добавка за слабый `sho`. */
+const SHOT_ERROR = 0.13;
+const SHOT_ERROR_STAT = 0.34;
+/** Человеку разброс меньше: угол и силу он выбирает сам. */
+const HUMAN_SHOT_ERROR = 0.7;
+
+const AIM_RANGE = 430;
+/** Шире 45°: диагональ крестовины — это выбор угла, а не удар мимо. */
+const AIM_COS = 0.5;
+
+/** Результат последнего `findPass`. */
+export const passScore = { value: 0 };
+
+/**
+ * Риск перехвата 0..1: успевает ли соперник к линии паса раньше мяча.
+ * `skipKeeper` — для оценки удара по воротам.
+ */
+export function laneRisk(
+  m: MatchState, team: number, x0: number, y0: number, x1: number, y1: number,
+  ballSpeed: number, skipKeeper: boolean,
+): number {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const len = Math.sqrt(dx * dx + dy * dy);
+  if (len < 1) return 0;
+  const ux = dx / len;
+  const uy = dy / len;
+  const first = (1 - team) * 11;
+  let risk = 0;
+  for (let i = first + (skipKeeper ? 1 : 0); i < first + 11; i++) {
+    const o = m.players[i];
+    if (o.grounded) continue;
+    const ox = o.x - x0;
+    const oy = o.y - y0;
+    const along = ox * ux + oy * uy;
+    if (along < 4 || along > len + 12) continue;
+    const off = Math.abs(ox * uy - oy * ux);
+    // Сколько защитник пробежит, пока мяч летит до него (минус реакция).
+    const reach = 10 + Math.max(0, along / ballSpeed - 0.15) * o.runSpeed * 0.8;
+    const r = off < reach ? 1 - (off / reach) * 0.6 : off < reach + 20 ? 0.4 * (1 - (off - reach) / 20) : 0;
+    if (r > risk) risk = r;
+  }
+  return risk;
+}
+
+/** Начальная скорость наземного паса, чтобы через `dist` осталось около `arrive`. */
+function groundSpeed(dist: number, arrive: number): number {
+  return Math.min(PASS_SPEED_MAX, Math.sqrt(arrive * arrive + 96 * dist) + 0.45 * dist);
+}
+
+/** Погрешность направления, рад: растёт под давлением и при слабой технике. */
+function aimError(m: MatchState, p: Footballer, skill: number, scale: number): number {
+  const pressure = m.nearestOpponent(p.team, p.x, p.y, false) < 24 ? 1.5 : 1;
+  return m.rng.spread() * (0.015 + scale * (1 - skill)) * pressure;
+}
+
+/**
+ * Лучший партнёр. С направлением (человек) важен сектор крестовины,
+ * без направления (ИИ) — продвижение, свобода адресата и чистота линии.
+ */
+export function findPass(
+  m: MatchState, from: Footballer, dirX: number, dirY: number, minCos: number,
+): number {
+  const team = m.teams[from.team];
+  const directed = dirX * dirX + dirY * dirY > 0.01;
+  let best = -1;
+  let bestScore = -1e9;
+  for (let i = team.first; i < team.first + 11; i++) {
+    if (i === from.index) continue;
+    const p = m.players[i];
+    if (p.grounded) continue;
+    const dx = p.x - from.x;
+    const dy = p.y - from.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d < PASS_MIN || d > PASS_MAX) continue;
+    const open = Math.min(1, m.nearestOpponent(from.team, p.x, p.y, false) / 70);
+    const risk = laneRisk(m, from.team, from.x, from.y, p.x, p.y, LANE_BALL_SPEED, false);
+    let score: number;
+    if (directed) {
+      const cos = (dx * dirX + dy * dirY) / d;
+      if (cos < minCos) continue;
+      score = cos * 2.4 - Math.abs(d - 140) / 420 + open * 0.4 - risk * 0.5;
+    } else {
+      const progress = (dx * team.dir) / 300;
+      score = (progress > 0 ? progress * 0.8 : progress * 0.45) + open * 0.7 - risk * 2;
+      score -= d > 300 ? (d - 300) / 300 : 0;
+      // У своих ворот перехват стоит гола: рискованная передача хуже выноса.
+      const ownDist = Math.abs(Math.min((p.x - team.ownGoalX) * team.dir, (from.x - team.ownGoalX) * team.dir));
+      if (ownDist < SAFE_ZONE) score -= (1 - ownDist / SAFE_ZONE) * (0.35 + risk * 2);
+    }
+    if (p.role === 'GK') score -= 1;
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  }
+  passScore.value = bestScore;
+  return best;
+}
+
+/** Низовой пас в точку. */
+function kickTo(
+  m: MatchState, p: Footballer, x: number, y: number,
+  arrive: number, lift: number, aftertouch: number, receiver: number,
+): void {
+  const dx = x - m.ball.x;
+  const dy = y - m.ball.y;
+  const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+  const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.pas, 0.16);
+  const speed = groundSpeed(d, arrive) * (1 + m.rng.spread() * 0.12 * (1 - p.n.pas));
+  p.turnTo(dx, dy);
+  m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, lift, aftertouch, receiver);
+}
+
+/** `B`: короткий пас с небольшим упреждением. */
+export function shortPass(m: MatchState, p: Footballer, to: number): void {
+  const r = m.players[to];
+  const dx = r.x - m.ball.x;
+  const dy = r.y - m.ball.y;
+  const flight = Math.sqrt(dx * dx + dy * dy) / 220;
+  kickTo(m, p, clampX(r.x + r.vx * flight * 0.55), clampY(r.y + r.vy * flight * 0.55), PASS_ARRIVE, 0, 0, to);
+}
+
+/** На сколько единиц вперёд бегущего отдаётся пас с дистанции `dist`. */
+export function throughLead(runner: Footballer, dist: number): number {
+  return 40 + 25 * runner.n.awr + dist * 0.15;
+}
+
+/** `Y`: пас на ход — в свободную зону перед бегущим партнёром. */
+export function throughPass(m: MatchState, p: Footballer, to: number): void {
+  const r = m.players[to];
+  const dir = m.teams[p.team].dir;
+  let lx = dir * 0.9 + r.vx / 130;
+  let ly = r.vy / 130;
+  const len = Math.max(0.01, Math.sqrt(lx * lx + ly * ly));
+  lx /= len;
+  ly /= len;
+  const dx = r.x - m.ball.x;
+  const dy = r.y - m.ball.y;
+  const lead = throughLead(r, Math.sqrt(dx * dx + dy * dy));
+  r.runTimer = 1.2;
+  const x = clampX(r.x + lx * lead);
+  const y = clampY(r.y + ly * lead);
+  kickTo(m, p, x, y, THROUGH_ARRIVE, 30, AFTERTOUCH_THROUGH, to);
+  m.leadRun = true;
+  m.leadX = x;
+  m.leadY = y;
+}
+
+/** Навес или длинный пас с приземлением в точке. */
+export function lobTo(m: MatchState, p: Footballer, x: number, y: number, receiver: number): void {
+  const dx = x - m.ball.x;
+  const dy = y - m.ball.y;
+  const d = Math.max(40, Math.sqrt(dx * dx + dy * dy));
+  const vz = Math.min(235, 115 + d * 0.27);
+  // Запас 12% компенсирует сопротивление воздуха.
+  const speed = Math.min(430, (d / ((2 * vz) / 300)) * 1.12) * (1 + m.rng.spread() * 0.16 * (1 - p.n.pas));
+  const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.pas, 0.2);
+  p.turnTo(dx, dy);
+  m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, vz, AFTERTOUCH_LOB, receiver);
+}
+
+/** `A` человека: сила задаёт дальность, в секторе ищется партнёр рядом с этой дальностью. */
+export function chargedLob(
+  m: MatchState, p: Footballer, dirX: number, dirY: number, power: number,
+): void {
+  const want = 110 + 360 * power;
+  const first = m.teams[p.team].first;
+  let best = -1;
+  let bestScore = 1.1;
+  for (let i = first + 1; i < first + 11; i++) {
+    if (i === p.index) continue;
+    const r = m.players[i];
+    const dx = r.x - p.x;
+    const dy = r.y - p.y;
+    const d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+    const cos = (dx * dirX + dy * dirY) / d;
+    if (cos < 0.75) continue;
+    const score = Math.abs(d - want) / 130 + (1 - cos) * 2;
+    if (score < bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  }
+  if (best >= 0) {
+    const r = m.players[best];
+    lobTo(m, p, clampX(r.x + r.vx * 0.7), clampY(r.y + r.vy * 0.7), best);
+  } else {
+    lobTo(m, p, p.x + dirX * want, p.y + dirY * want, -1);
+  }
+}
+
+/** Пас «в никуда» по направлению, когда в секторе никого нет. */
+export function kickForward(m: MatchState, p: Footballer, speed: number, lift: number): void {
+  m.release(p, p.faceX * speed, p.faceY * speed, lift, 0, -1);
+}
+
+/** Вынос подальше от своих ворот, ближе к флангу. */
+export function clearBall(m: MatchState, p: Footballer): void {
+  const dir = m.teams[p.team].dir;
+  const wide = p.y < PITCH_CY ? -0.45 : 0.45;
+  p.turnTo(dir, wide + m.rng.spread() * 0.4);
+  m.release(p, p.faceX * 330, p.faceY * 330, 190, 0, -1);
+}
+
+/** Удар в направлении (ux, uy) — единичный вектор. Меткость — `sho`, скорость — `pow`. */
+function strike(
+  m: MatchState, p: Footballer, ux: number, uy: number, power: number, spin: number,
+  assist: number,
+): void {
+  const pressed = m.nearestOpponent(p.team, p.x, p.y, false) < 24 ? 1.35 : 1;
+  const error =
+    m.rng.spread() * (SHOT_ERROR + SHOT_ERROR_STAT * (1 - p.n.sho)) * (0.7 + 0.6 * power) * pressed * assist;
+  const cos = Math.cos(error);
+  const sin = Math.sin(error);
+  const speed = (320 + 200 * power) * (0.82 + 0.26 * p.n.pow);
+  const lift = 18 + 92 * power * power * (1 + m.rng.spread() * 0.5 * (1.15 - p.n.sho));
+  p.turnTo(ux, uy);
+  m.release(
+    p, (ux * cos - uy * sin) * speed, (ux * sin + uy * cos) * speed, lift, AFTERTOUCH_SHOT, -1,
+  );
+  m.ball.spin = spin;
+}
+
+/** `C` человека: при взгляде на ворота удар доводится в створ, угол выбирает крестовина. */
+export function humanShot(m: MatchState, p: Footballer, dirY: number, power: number): void {
+  let ux = p.faceX;
+  let uy = p.faceY;
+  const dx = m.teams[p.team].targetGoalX - m.ball.x;
+  const dy = PITCH_CY - m.ball.y;
+  const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+  if (dist < AIM_RANGE && (dx * ux + dy * uy) / dist > AIM_COS) {
+    const ty = dy + dirY * (GOAL_HALF_W - 8);
+    const len = Math.max(1, Math.sqrt(dx * dx + ty * ty));
+    ux = dx / len;
+    uy = ty / len;
+  }
+  strike(m, p, ux, uy, power, 0, HUMAN_SHOT_ERROR);
+}
+
+/** Удар ИИ: в дальний от вратаря угол, с закруткой по `cur`. */
+export function aiShot(m: MatchState, p: Footballer): void {
+  const team = m.teams[p.team];
+  const keeper = m.players[(1 - p.team) * 11];
+  const corner = keeper.y > PITCH_CY + m.rng.spread() * 14 ? -1 : 1;
+  const dx = team.targetGoalX - m.ball.x;
+  const dist = Math.abs(dx);
+  const spin = corner * (dx > 0 ? 1 : -1) * 0.3 * p.n.cur * m.rng.next();
+  // Закрутка уводит мяч к штанге — целимся на столько же ближе к центру.
+  const bend = Math.min(16, Math.abs(spin) * dist * 0.14);
+  const dy = PITCH_CY + corner * (GOAL_HALF_W - 9 - bend) - m.ball.y;
+  const len = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+  const power = Math.min(0.95, 0.3 + dist / 420 + m.rng.spread() * 0.15);
+  strike(m, p, dx / len, dy / len, power, spin, 1);
+}
+
+/** Удар головой по воротам с лёта. */
+export function headerShot(m: MatchState, p: Footballer): void {
+  const dx = m.teams[p.team].targetGoalX - m.ball.x;
+  const dy = PITCH_CY + m.rng.spread() * (GOAL_HALF_W - 6) - m.ball.y;
+  const angle = Math.atan2(dy, dx) + aimError(m, p, p.n.hea, 0.3);
+  const speed = 200 + 130 * p.n.hea;
+  m.release(p, Math.cos(angle) * speed, Math.sin(angle) * speed, -10 + m.rng.spread() * 40, 0, -1);
+}
+
+export function clampX(x: number): number {
+  return x < 15 ? 15 : x > PITCH_W - 15 ? PITCH_W - 15 : x;
+}
+export function clampY(y: number): number {
+  return y < 15 ? 15 : y > PITCH_H - 15 ? PITCH_H - 15 : y;
+}

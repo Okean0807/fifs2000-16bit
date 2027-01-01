@@ -1,10 +1,10 @@
 import { VIEW_H, VIEW_W } from './core/constants';
 import { InputManager } from './core/input';
 import { GameLoop } from './core/loop';
-import { PRACTICE_KIT, PRACTICE_PLAYER } from './data/practiceTeam';
+import { createExhibition } from './data/exhibition';
 import { Camera } from './render/camera';
-import { PracticeRenderer } from './render/practiceRenderer';
-import { PracticeSim } from './sim/practice';
+import { MatchRenderer } from './render/matchRenderer';
+import { MatchSim } from './sim/match';
 import { Hud } from './ui/hud';
 
 /** Композиционный корень: только здесь sim, render и ui знают друг о друге. */
@@ -39,30 +39,39 @@ input.attach(window);
 input.attachTouch(document.getElementById('touch') as HTMLElement);
 
 const camera = new Camera();
-const sim = new PracticeSim(PRACTICE_PLAYER);
-const renderer = new PracticeRenderer(sim, PRACTICE_KIT);
+const sim = new MatchSim(createExhibition(Date.now() & 0x7fffffff));
+const match = sim.state;
+const renderer = new MatchRenderer(match);
+camera.mode = match.request.camera;
 const hud = new Hud(!hasTouch);
-camera.snapTo(sim.ball.x, sim.ball.y);
+camera.snapTo(match.ball.x, match.ball.y);
 
 let paused = false;
+/** Знак горизонтали крестовины на прошлом шаге: одно нажатие — одно переключение. */
+let lastMenuDir = 0;
 
 function update(dt: number): void {
   input.poll(camera);
   if (input.start.justPressed) paused = !paused;
   if (input.toggleCamera.justPressed) camera.toggle();
-  if (paused) return;
+  if (paused) {
+    const dir = input.screenDirX > 0.5 ? 1 : input.screenDirX < -0.5 ? -1 : 0;
+    if (dir !== 0 && dir !== lastMenuDir) sim.cycleFormation(dir);
+    lastMenuDir = dir;
+    return;
+  }
   sim.update(dt, input);
-  camera.follow(sim.ball.x, sim.ball.y, sim.ball.vx, sim.ball.vy);
+  camera.follow(match.ball.x, match.ball.y, match.ball.vx, match.ball.vy);
 }
 
 function render(alpha: number): void {
   // На паузе состояние стоит: интерполяция дала бы дрожание между двумя шагами.
-  renderer.render(ctx, camera, sim, paused ? 1 : alpha);
-  hud.render(ctx, sim, camera, loop.fps, paused);
+  renderer.render(ctx, camera, match, paused ? 1 : alpha);
+  hud.render(ctx, match, camera, loop.fps, paused);
 }
 
 const loop = new GameLoop(update, render);
 loop.start();
 
 // Доступ из консоли и автотестов, в production-сборку не попадает.
-if (import.meta.env.DEV) Object.assign(window, { game: { sim, camera, input, loop } });
+if (import.meta.env.DEV) Object.assign(window, { game: { sim, match, camera, input, loop } });

@@ -2,18 +2,22 @@ import type { KitColors } from '../types/contracts';
 import { createBuffer } from './buffer';
 
 /**
- * Процедурный спрайт-лист футболиста: 8 направлений × 6 кадров.
+ * Процедурный спрайт-лист футболиста: 8 направлений × 8 кадров.
  * Строки: 0 S, 1 SE, 2 E, 3 NE, 4 N, 5 NW, 6 W, 7 SW (S — лицом к зрителю).
- * Кадры: 0 стойка, 1–4 бег, 5 удар.
+ * Кадры: 0 стойка, 1–4 бег, 5 удар, 6 подкат (ногами вперёд), 7 лёжа/бросок (головой вперёд).
  */
 
-export const SPRITE_W = 20;
+export const SPRITE_W = 28;
 export const SPRITE_H = 27;
 /** Точка опоры спрайта (между ступнями). */
-export const SPRITE_ANCHOR_X = 10;
+export const SPRITE_ANCHOR_X = 14;
 export const SPRITE_ANCHOR_Y = 25;
 export const FRAME_KICK = 5;
-const FRAMES = 6;
+export const FRAME_SLIDE = 6;
+export const FRAME_LYING = 7;
+const FRAMES = 8;
+/** Кадры стоя рисуются в координатах шириной 20 и сдвигаются к центру ячейки. */
+const STAND_OFFSET = 4;
 const VIEWS = 5;
 
 const OUTLINE = '#14161e';
@@ -165,13 +169,64 @@ function addOutline(ctx: CanvasRenderingContext2D): void {
   ctx.putImageData(image, 0, 0);
 }
 
+/**
+ * Лежачие кадры — точный поворот готовых стоячих на 90°/180°: пиксели не искажаются.
+ * `headX/headY` — куда на экране направлена голова.
+ */
+function drawLying(
+  ctx: CanvasRenderingContext2D, look: Look, view: number, pose: number, headX: number, headY: number,
+): void {
+  const src = createBuffer(SPRITE_W, SPRITE_H);
+  src.ctx.translate(STAND_OFFSET, 0);
+  drawFrame(src.ctx, look, view, pose);
+  const from = src.ctx.getImageData(0, 0, SPRITE_W, SPRITE_H).data;
+  const centerX = 14;
+  const centerY = 14;
+  for (let y = 0; y < SPRITE_H; y++) {
+    for (let x = 0; x < SPRITE_W; x++) {
+      const i = (y * SPRITE_W + x) * 4;
+      if (from[i + 3] < 128) continue;
+      const side = x - centerX;
+      const up = centerY - y;
+      let px: number;
+      let py: number;
+      if (headX !== 0) {
+        px = centerX + up * headX;
+        py = SPRITE_ANCHOR_Y - 5 + side;
+      } else {
+        // Вдоль взгляда тело короче — лёгкий ракурс.
+        px = centerX + side;
+        py = SPRITE_ANCHOR_Y - 9 + Math.round(up * headY * 0.72);
+      }
+      ctx.fillStyle = `rgb(${from[i]},${from[i + 1]},${from[i + 2]})`;
+      ctx.fillRect(px, py, 1, 1);
+    }
+  }
+}
+
+function drawCell(ctx: CanvasRenderingContext2D, look: Look, view: number, frame: number): void {
+  if (frame < FRAME_SLIDE) {
+    ctx.save();
+    ctx.translate(STAND_OFFSET, 0);
+    drawFrame(ctx, look, view, frame);
+    ctx.restore();
+    return;
+  }
+  const sliding = frame === FRAME_SLIDE;
+  const pose = sliding ? 1 : 0;
+  // Подкат — голова сзади, бросок и падение — впереди.
+  const lead = sliding ? -1 : 1;
+  if (view >= 1 && view <= 3) drawLying(ctx, look, sliding ? 2 : 1, pose, lead, 0);
+  else drawLying(ctx, look, view, pose, 0, view === 0 ? lead : -lead);
+}
+
 /** Строит лист один раз на комбинацию формы и внешности. */
 export function buildPlayerSheet(look: Look): HTMLCanvasElement {
   const sheet = createBuffer(SPRITE_W * FRAMES, SPRITE_H * 8);
   for (let view = 0; view < VIEWS; view++) {
     for (let frame = 0; frame < FRAMES; frame++) {
       const cell = createBuffer(SPRITE_W, SPRITE_H);
-      drawFrame(cell.ctx, look, view, frame);
+      drawCell(cell.ctx, look, view, frame);
       addOutline(cell.ctx);
       sheet.ctx.drawImage(cell.canvas, frame * SPRITE_W, view * SPRITE_H);
       if (view >= 1 && view <= 3) {
