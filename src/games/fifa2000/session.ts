@@ -1,3 +1,4 @@
+import { BufferPool } from '../../console/buffer';
 import type { ConsoleHost } from '../../console/cartridge';
 import { UiKit } from '../../console/uiKit';
 import { MatchAudio } from './audio/matchAudio';
@@ -8,6 +9,7 @@ import { MatchRenderer } from './render/matchRenderer';
 import type { PlayerMaster } from './render/sprites';
 import { type Settings, loadSettings, saveSettings } from './settings';
 import { MatchSim } from './sim/match';
+import { MenuFrame } from './ui/frame';
 import { FullTimeScreen } from './ui/fullTime';
 import { Hud } from './ui/hud';
 import { PauseMenu } from './ui/menu';
@@ -29,6 +31,7 @@ export class Session {
   private readonly menu: PauseMenu;
   private readonly fullTime: FullTimeScreen;
   private readonly sound: MatchAudio;
+  private readonly menuCanvases = new BufferPool();
   private paused = false;
 
   constructor(private readonly host: ConsoleHost, master: PlayerMaster) {
@@ -45,8 +48,9 @@ export class Session {
     this.renderer = new MatchRenderer(this.sim.state, master);
     this.hud = new Hud(!host.touch);
     const ui = new UiKit();
-    this.menu = new PauseMenu(ui, host.audio, !host.touch);
-    this.fullTime = new FullTimeScreen(ui, host.audio, !host.touch);
+    const frame = new MenuFrame(ui, this.menuCanvases);
+    this.menu = new PauseMenu(ui, frame, host.audio, !host.touch);
+    this.fullTime = new FullTimeScreen(ui, frame, host.audio, !host.touch);
     this.sound = new MatchAudio(host.audio);
     this.camera.mode = settings.camera;
     this.camera.snapTo(this.sim.state.ball.x, this.sim.state.ball.y);
@@ -103,6 +107,7 @@ export class Session {
 
   destroy(): void {
     this.renderer.destroy();
+    this.menuCanvases.release();
   }
 
   /** Новый матч с настройками и схемой, выбранными в меню. */

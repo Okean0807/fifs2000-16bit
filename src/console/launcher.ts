@@ -1,26 +1,28 @@
 import type { ConsoleAudio } from './audio';
-import { AUDIO_HINTS, AudioPanel } from './audioPanel';
+import { AUDIO_HINTS, AUDIO_ROWS, AudioPanel } from './audioPanel';
 import { createBuffer } from './buffer';
 import type { GameCartridge, LauncherSlot } from './cartridge';
 import { SCREEN_H, SCREEN_W } from './config';
+import { paintBackdrop, paintCover } from './covers';
 import type { InputManager } from './input';
-import { type ButtonHint, ITEM_H, MenuNav, UI_COLORS, UiKit, ballIcon, puckIcon } from './uiKit';
+import { SportFont } from './sportFont';
+import { fillRounded, glossCapsule, roundedPath } from './uiArt';
+import { type ButtonHint, MenuNav, UiKit } from './uiKit';
 import { UI_BACK, UI_MOVE, UI_SELECT } from './uiSounds';
 
 /** Экран выбора картриджа. */
 
 const CARD_W = 250;
-const CARD_H = 196;
+const CARD_H = 208;
 const CARD_GAP = 30;
 const CARD_Y = 66;
-const LABEL_H = 132;
-const EMBLEM = 64;
-const AUDIO_W = 220;
-const AUDIO_Y = 290;
+const COVER_H = 150;
+const AUDIO_W = 240;
+const AUDIO_H = 26;
+const AUDIO_Y = 286;
+const GLOW = 10;
 /** Сколько секунд держится сообщение о пустом слоте. */
 const NOTICE_TIME = 1.6;
-/** Цвет наклейки по номеру слота. */
-const LABEL_COLORS = ['#1f8a46', '#2f6fb0', '#a8452e', '#6a4aa0'];
 
 const HINTS: readonly ButtonHint[] = [
   { button: 'D', key: 'WASD', label: 'SELECT' },
@@ -38,6 +40,8 @@ export class Launcher {
   private readonly nav = new MenuNav();
   private readonly panel: AudioPanel;
   private readonly backdrop: HTMLCanvasElement;
+  /** Яркая и приглушённая рамки выбранного картриджа: мигание без пересчёта свечения. */
+  private readonly glow: readonly HTMLCanvasElement[];
   private readonly left: number;
 
   constructor(
@@ -48,6 +52,7 @@ export class Launcher {
     this.left = (SCREEN_W - slots.length * CARD_W - (slots.length - 1) * CARD_GAP) >> 1;
     this.panel = new AudioPanel(this.ui, audio);
     this.backdrop = this.buildBackdrop();
+    this.glow = [this.buildGlow('#ffe27a', 10), this.buildGlow('#c79a2c', 4)];
   }
 
   /** Возвращает картридж, который выбрали на этом шаге, или `null`. */
@@ -92,71 +97,72 @@ export class Launcher {
   render(ctx: CanvasRenderingContext2D): void {
     const { ui } = this;
     ctx.drawImage(this.backdrop, 0, 0);
-    if (!this.onAudio) this.frame(ctx, this.left + this.cursor * (CARD_W + CARD_GAP));
+    if (!this.onAudio) {
+      const x = this.left + this.cursor * (CARD_W + CARD_GAP);
+      ctx.drawImage(this.glow[this.time % 0.8 < 0.5 ? 0 : 1], x - GLOW, CARD_Y - GLOW);
+    }
 
     const ax = (SCREEN_W - AUDIO_W) >> 1;
-    ui.drawPanel(ctx, ax - 6, AUDIO_Y - 6, AUDIO_W + 12, ITEM_H + 10);
-    ui.drawMenuItem(ctx, ax, AUDIO_Y, AUDIO_W, 'AUDIO SETTINGS', this.onAudio);
-    ui.drawBadge(ctx, ax + AUDIO_W - 36, AUDIO_Y, !this.audio.muted);
-    if (this.onAudio) ui.drawCursor(ctx, ax - 16, AUDIO_Y);
+    ui.drawCapsule(ctx, ax, AUDIO_Y, AUDIO_W, AUDIO_H, this.onAudio);
+    (this.onAudio ? ui.lime : ui.item).draw(ctx, 'AUDIO SETTINGS', ax + 22, AUDIO_Y + 8);
+    ui.drawBadge(ctx, ax + AUDIO_W - 54, AUDIO_Y + 3, !this.audio.muted);
 
-    if (this.notice > 0) ui.gold.drawCentered(ctx, 'NO CARTRIDGE IN THIS SLOT YET', SCREEN_W / 2, 269);
+    if (this.notice > 0) ui.gold.drawCentered(ctx, 'NO CARTRIDGE IN THIS SLOT YET', SCREEN_W / 2, 319);
     if (this.audioOpen) {
-      ctx.fillStyle = 'rgba(5,7,15,0.7)';
+      ctx.fillStyle = 'rgba(3,6,14,0.72)';
       ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
-      this.panel.render(ctx, 90);
+      ui.drawPanel(ctx, 160, 66, 320, 216);
+      ui.title.drawCentered(ctx, 'AUDIO', SCREEN_W / 2, 82);
+      this.panel.render(ctx, 180, 116, 280, ITEM_STEP);
     }
     ui.drawButtonHints(ctx, this.audioOpen ? AUDIO_HINTS : HINTS, !this.touch);
   }
 
-  /** Мигающая золотая рамка выбранного картриджа. */
-  private frame(ctx: CanvasRenderingContext2D, x: number): void {
-    ctx.fillStyle = this.time % 0.8 < 0.55 ? UI_COLORS.gold : UI_COLORS.goldDark;
-    ctx.fillRect(x - 5, CARD_Y - 5, CARD_W + 10, 3);
-    ctx.fillRect(x - 5, CARD_Y + CARD_H + 2, CARD_W + 10, 3);
-    ctx.fillRect(x - 5, CARD_Y - 2, 3, CARD_H + 4);
-    ctx.fillRect(x + CARD_W + 2, CARD_Y - 2, 3, CARD_H + 4);
+  /** Свечение вокруг карточки: рамка со скруглением и тенью-ореолом. */
+  private buildGlow(color: string, blur: number): HTMLCanvasElement {
+    const { canvas, ctx } = createBuffer(CARD_W + GLOW * 2, CARD_H + GLOW * 2);
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    roundedPath(ctx, GLOW - 2, GLOW - 2, CARD_W + 4, CARD_H + 4, 16);
+    ctx.stroke();
+    ctx.stroke();
+    return canvas;
   }
 
   /** Всё неподвижное рисуется один раз. */
   private buildBackdrop(): HTMLCanvasElement {
     const { canvas, ctx } = createBuffer(SCREEN_W, SCREEN_H);
     const { ui } = this;
-    ctx.fillStyle = UI_COLORS.navyDark;
-    ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
-    // Косые полосы заставки.
-    ctx.fillStyle = '#102a60';
-    for (let y = 0; y < SCREEN_H; y += 2) {
-      for (let x = (y % 48) - 48; x < SCREEN_W; x += 48) ctx.fillRect(x, y, 20, 2);
-    }
-    ui.drawPanel(ctx, 55, 8, 530, 46);
+    paintBackdrop(ctx);
     // На тач-экране верх шапки закрыт кнопками CAM и START: заголовок уходит под них.
-    ui.gold.drawCentered(ctx, '16-BIT SPORTS CONSOLE', SCREEN_W / 2, this.touch ? 37 : 17, 2);
-    if (!this.touch) ui.text.drawCentered(ctx, 'SELECT YOUR CARTRIDGE', SCREEN_W / 2, 39);
+    ui.drawPanel(ctx, 70, 8, 500, 48);
+    ui.title.drawCentered(ctx, '32-BIT SPORTS CONSOLE', SCREEN_W / 2, this.touch ? 30 : 23);
 
+    const logo = new SportFont(28, '#fff3b0', '#e29a10', true);
+    const ice = new SportFont(28, '#ffffff', '#8fc4e8', true);
     for (let i = 0; i < this.slots.length; i++) {
       const slot = this.slots[i];
       const soon = 'comingSoon' in slot;
       const x = this.left + i * (CARD_W + CARD_GAP);
       ui.drawPanel(ctx, x, CARD_Y, CARD_W, CARD_H);
-      // Наклейка с эмблемой.
-      ctx.fillStyle = UI_COLORS.black;
-      ctx.fillRect(x + 13, CARD_Y + 11, CARD_W - 26, LABEL_H + 2);
-      ctx.fillStyle = soon ? '#33405e' : LABEL_COLORS[i % LABEL_COLORS.length];
-      ctx.fillRect(x + 14, CARD_Y + 12, CARD_W - 28, LABEL_H);
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      for (let k = 0; k < LABEL_H; k += 2) ctx.fillRect(x + 20 + k, CARD_Y + 12 + k, 30, 2);
+      paintCover(ctx, slot.emblem ?? 'ball', x + 11, CARD_Y + 11, CARD_W - 22, COVER_H);
       const center = x + CARD_W / 2;
-      if (slot.emblem) {
-        const image = slot.emblem === 'ball' ? ballIcon(EMBLEM) : puckIcon(EMBLEM);
-        ctx.drawImage(image, center - EMBLEM / 2, CARD_Y + 22);
+      (soon ? ice : logo).drawCentered(ctx, slot.title, center, CARD_Y + 20);
+      (soon ? ui.dim : ui.gold).drawCentered(ctx, slot.subtitle, center, CARD_Y + 170);
+      if (soon) {
+        glossCapsule(ctx, center - 60, CARD_Y + 46, 120, 20, '#ffd0c0', '#e4565a', '#7c161c');
+        ui.small.drawCentered(ctx, 'COMING SOON', center, CARD_Y + 52);
       }
-      (soon ? ui.dim : ui.text).drawCentered(ctx, slot.title, center, CARD_Y + 102, 3);
-      (soon ? ui.dim : ui.gold).drawCentered(ctx, slot.subtitle, center, CARD_Y + 154);
       // Контакты картриджа.
-      ctx.fillStyle = soon ? UI_COLORS.steelDark : UI_COLORS.gold;
-      for (let k = 0; k < 20; k++) ctx.fillRect(x + 46 + k * 8, CARD_Y + CARD_H - 20, 5, 12);
+      for (let k = 0; k < 16; k++) {
+        fillRounded(ctx, x + 50 + k * 9.5, CARD_Y + CARD_H - 20, 6, 11, 2, soon ? '#47565e' : '#e0b43c');
+      }
     }
     return canvas;
   }
 }
+
+/** Шаг строк в окне звука. */
+const ITEM_STEP = (150 / AUDIO_ROWS) | 0;

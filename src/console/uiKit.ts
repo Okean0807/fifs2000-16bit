@@ -1,35 +1,19 @@
 /**
- * UI-кит консоли в духе 16-битных спортивных игр: bevel-панели, строки меню, шкалы, бейджи и
- * подсказки кнопок. Общий для лаунчера и картриджей. Все координаты целые, в `render()` ничего
- * не создаётся: иконки пререндерены один раз на страницу.
+ * UI-кит консоли: скруглённые 32-битные окна, капсулы, шкалы, бейджи и подсказки кнопок. Общий для
+ * лаунчера и картриджей. Всё объёмное рисуется один раз в буферы; в `render()` только `drawImage`
+ * по целым координатам и вывод атласных шрифтов.
  */
 import { createBuffer } from './buffer';
 import { SCREEN_H, SCREEN_W } from './config';
 import type { InputManager } from './input';
-import { PixelFont } from './pixelFont';
+import { SportFont } from './sportFont';
+import { fillRounded, glossCapsule, metalFrame, paintBall, vertical } from './uiArt';
 
-export const UI_COLORS = {
-  navyDark: '#0d2352',
-  navy: '#16367a',
-  navyLight: '#2450a8',
-  gold: '#f2c94c',
-  goldDark: '#a67c16',
-  steelLight: '#dbe2f0',
-  steel: '#8c9ab8',
-  steelDark: '#47536e',
-  black: '#05070f',
-  white: '#ffffff',
-  on: '#1f9d4d',
-  off: '#a8343a',
-} as const;
-
-/** Высота строки меню. */
-export const ITEM_H = 20;
-/** Высота плашки заголовка панели вместе с рамкой. */
-export const TITLE_H = 24;
-const HINTS_H = 20;
-const METER_SEGMENT = 9;
-const BUTTON_D = 13;
+/** Высота строки меню с капсулой. */
+export const ITEM_H = 22;
+const HINTS_H = 24;
+const SHADOW = 10;
+const METER_SEGMENT = 10;
 
 /** Кнопка Sega; `D` — крестовина, `S` — Start. */
 export type HintButton = 'A' | 'B' | 'C' | 'D' | 'S';
@@ -40,100 +24,120 @@ export interface ButtonHint {
   readonly label: string;
 }
 
-const BUTTON_COLORS: Readonly<Record<HintButton, string>> = {
-  A: '#c23b44', B: '#d99a1e', C: '#2e8b57', D: UI_COLORS.steelDark, S: UI_COLORS.steelDark,
+const BUTTON_STYLE: Readonly<Record<HintButton, readonly [number, string, string, string]>> = {
+  // ширина, верх, низ, буква
+  A: [18, '#ffe873', '#c98f00', 'A'],
+  B: [18, '#ff7a6e', '#a3121b', 'B'],
+  C: [18, '#6fb2ff', '#12459e', 'C'],
+  D: [26, '#4a64a8', '#101d48', ''],
+  S: [26, '#aab6c4', '#46545f', 'S'],
 };
 
-/**
- * Иконки общие на страницу, как атласы шрифта. Иконки берутся из `render()`, поэтому ключи кэшей —
- * числа и буквы кнопок: составной строковый ключ создавался бы каждый кадр.
- */
-const BALLS = new Map<number, HTMLCanvasElement>();
-const PUCKS = new Map<number, HTMLCanvasElement>();
+// Кэши общие на страницу; ключи — числа и буквы, чтобы кадр не создавал строк.
+const PANELS = new Map<number, HTMLCanvasElement>();
+const CAPSULES = new Map<number, HTMLCanvasElement>();
 const BUTTONS = new Map<HintButton, HTMLCanvasElement>();
+let hintBar: HTMLCanvasElement | null = null;
 
-function cached<K>(
-  cache: Map<K, HTMLCanvasElement>, key: K, size: number, paint: (ctx: CanvasRenderingContext2D, size: number) => void,
-): HTMLCanvasElement {
-  let canvas = cache.get(key);
-  if (!canvas) {
-    const buffer = createBuffer(size, size);
-    paint(buffer.ctx, size);
-    canvas = buffer.canvas;
-    cache.set(key, canvas);
+const PANEL_METAL = 0;
+const PANEL_INSET = 1;
+const CAP_SELECT = 0;
+const CAP_IDLE = 1;
+const CAP_ON = 2;
+const CAP_OFF = 3;
+
+function panelImage(style: number, w: number, h: number): HTMLCanvasElement {
+  const key = (style << 20) | (w << 9) | h;
+  let image = PANELS.get(key);
+  if (image) return image;
+  const buffer = createBuffer(w + SHADOW * 2, h + SHADOW * 2);
+  const { ctx } = buffer;
+  if (style === PANEL_METAL) {
+    metalFrame(ctx, SHADOW, SHADOW, w, h, 14, vertical(ctx, SHADOW, h, '#223c39', '#172c2b', '#0f1f20'));
+  } else {
+    fillRounded(ctx, SHADOW, SHADOW, w, h, 8, '#52707c');
+    fillRounded(ctx, SHADOW + 1, SHADOW + 2, w - 2, h - 2, 7, '#060d0f');
+    fillRounded(ctx, SHADOW + 2, SHADOW + 3, w - 4, h - 4, 6, vertical(ctx, SHADOW, h, '#102325', '#1a3230'));
   }
+  image = buffer.canvas;
+  PANELS.set(key, image);
+  return image;
+}
+
+function capsuleImage(style: number, w: number, h: number): HTMLCanvasElement {
+  const key = (style << 20) | (w << 9) | h;
+  let image = CAPSULES.get(key);
+  if (image) return image;
+  const buffer = createBuffer(w, h);
+  const { ctx } = buffer;
+  if (style === CAP_SELECT) glossCapsule(ctx, 0, 0, w, h, '#e4cd6a', 'rgba(170,150,40,0.92)', 'rgba(74,78,18,0.92)');
+  else if (style === CAP_IDLE) glossCapsule(ctx, 0, 0, w, h, '#6a8899', '#2c4650', '#122229');
+  else if (style === CAP_ON) glossCapsule(ctx, 0, 0, w, h, '#0a1a10', '#3fd06a', '#11652f');
+  else glossCapsule(ctx, 0, 0, w, h, '#1c0a0b', '#e4565a', '#7c161c');
+  image = buffer.canvas;
+  CAPSULES.set(key, image);
+  return image;
+}
+
+function buttonImage(button: HintButton): HTMLCanvasElement {
+  let image = BUTTONS.get(button);
+  if (image) return image;
+  const [w, top, bottom, letter] = BUTTON_STYLE[button];
+  const buffer = createBuffer(w, 18);
+  const { ctx } = buffer;
+  glossCapsule(ctx, 0, 0, w, 18, '#05090c', top, bottom);
+  if (letter) {
+    const font = new SportFont(11, '#ffffff');
+    font.drawCentered(ctx, letter, w / 2, 5);
+  } else {
+    ctx.fillStyle = '#ffffff';
+    fillRounded(ctx, w / 2 - 2, 3, 4, 12, 1.5, '#ffffff');
+    fillRounded(ctx, w / 2 - 6, 7, 12, 4, 1.5, '#ffffff');
+  }
+  image = buffer.canvas;
+  BUTTONS.set(button, image);
+  return image;
+}
+
+function hintBarImage(): HTMLCanvasElement {
+  if (hintBar) return hintBar;
+  const buffer = createBuffer(SCREEN_W, HINTS_H);
+  const { ctx } = buffer;
+  fillRounded(ctx, -2, 0, SCREEN_W + 4, HINTS_H + 12, 12, '#6a8899');
+  fillRounded(ctx, -1, 2, SCREEN_W + 2, HINTS_H + 12, 11, vertical(ctx, 0, HINTS_H, '#22343c', '#05090c'));
+  hintBar = buffer.canvas;
+  return hintBar;
+}
+
+/** Пререндеренная картинка мяча; вызывать при инициализации. */
+export function ballImage(size: number): HTMLCanvasElement {
+  const { canvas, ctx } = createBuffer(size, size);
+  paintBall(ctx, 0, 0, size);
   return canvas;
 }
 
-/** Круг по пикселям, без сглаживания. */
-function disc(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: string): void {
-  ctx.fillStyle = color;
-  for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) {
-    const dy = y + 0.5 - cy;
-    if (dy * dy > r * r) continue;
-    const half = Math.sqrt(r * r - dy * dy);
-    const from = Math.round(cx - half);
-    ctx.fillRect(from, y, Math.round(cx + half) - from, 1);
-  }
+function arrowImage(dir: 1 | -1): HTMLCanvasElement {
+  const { canvas, ctx } = createBuffer(11, 13);
+  ctx.translate(5.5, 6.5);
+  ctx.scale(dir, 1);
+  ctx.beginPath();
+  ctx.moveTo(-3.5, -5);
+  ctx.lineTo(4.5, 0);
+  ctx.lineTo(-3.5, 5);
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#08100f';
+  ctx.stroke();
+  ctx.fillStyle = vertical(ctx, -5, 10, '#fff2a8', '#e0a418');
+  ctx.fill();
+  return canvas;
 }
 
-/** Пиксельный мяч диаметром `size`: объём, центральный пятиугольник и пять по краю. */
-export function ballIcon(size: number): HTMLCanvasElement {
-  return BALLS.get(size) ?? cached(BALLS, size, size, paintBall);
-}
-
-function paintBall(ctx: CanvasRenderingContext2D, size: number): void {
-  const r = size / 2;
-  disc(ctx, r, r, r, UI_COLORS.black);
-  disc(ctx, r, r, r - 1, UI_COLORS.steel);
-  disc(ctx, r - size * 0.05, r - size * 0.05, r - 1 - size * 0.08, UI_COLORS.white);
-  disc(ctx, r, r, size * 0.15, UI_COLORS.black);
-  for (let i = 0; i < 5; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-    disc(ctx, r + Math.cos(a) * r * 0.7, r + Math.sin(a) * r * 0.7, size * 0.09, UI_COLORS.black);
-  }
-}
-
-/** Эмблема хоккея: две скрещённые клюшки и шайба. */
-export function puckIcon(size: number): HTMLCanvasElement {
-  return PUCKS.get(size) ?? cached(PUCKS, size, size, paintPuck);
-}
-
-function paintPuck(ctx: CanvasRenderingContext2D, size: number): void {
-  const t = Math.max(3, size >> 4);
-  const foot = (size * 0.74) | 0;
-  for (let i = 0; i < foot; i++) {
-    const x = (size * 0.16 + (i * size * 0.6) / foot) | 0;
-    ctx.fillStyle = UI_COLORS.steelLight;
-    ctx.fillRect(x, i, t, 1);
-    ctx.fillRect(size - x - t, i, t, 1);
-  }
-  ctx.fillStyle = UI_COLORS.steelLight;
-  const blade = (size * 0.26) | 0;
-  ctx.fillRect((size * 0.76) | 0, foot - t, blade - 2, t + 1);
-  ctx.fillRect(size - ((size * 0.76) | 0) - blade + 2, foot - t, blade - 2, t + 1);
-  const w = (size * 0.42) | 0;
-  const x = (size - w) >> 1;
-  const y = size - ((size * 0.2) | 0);
-  ctx.fillStyle = UI_COLORS.black;
-  ctx.fillRect(x, y, w, (size * 0.18) | 0);
-  ctx.fillStyle = UI_COLORS.steel;
-  ctx.fillRect(x + 2, y + 1, w - 4, 2);
-}
-
-function buttonIcon(button: HintButton): HTMLCanvasElement {
-  return BUTTONS.get(button) ?? cached(BUTTONS, button, BUTTON_D, (ctx) => {
-    const r = BUTTON_D / 2;
-    disc(ctx, r, r, r, UI_COLORS.black);
-    disc(ctx, r, r, r - 1, BUTTON_COLORS[button]);
-    ctx.fillStyle = UI_COLORS.white;
-    if (button === 'D') {
-      ctx.fillRect(5, 2, 3, 9);
-      ctx.fillRect(2, 5, 9, 3);
-    } else {
-      new PixelFont(UI_COLORS.white, UI_COLORS.black).draw(ctx, button, 4, 3);
-    }
-  });
+function segmentImage(top: string, bottom: string): HTMLCanvasElement {
+  const { canvas, ctx } = createBuffer(METER_SEGMENT - 2, 12);
+  fillRounded(ctx, 0, 0, METER_SEGMENT - 2, 12, 3, vertical(ctx, 0, 12, top, bottom));
+  return canvas;
 }
 
 /** Фронты крестовины: одно нажатие — один шаг меню. */
@@ -154,129 +158,94 @@ export class MenuNav {
 }
 
 export class UiKit {
-  readonly text = new PixelFont(UI_COLORS.white, UI_COLORS.black);
-  readonly gold = new PixelFont(UI_COLORS.gold, UI_COLORS.black);
-  readonly dim = new PixelFont(UI_COLORS.steel, UI_COLORS.black);
-  /** Тёмный текст на золотой подсветке. */
-  readonly ink = new PixelFont(UI_COLORS.navyDark, UI_COLORS.gold);
+  readonly item = new SportFont(13, '#ffffff', '#cfdbe0');
+  /** Активный пункт. */
+  readonly lime = new SportFont(13, '#a4ff70', '#5cee1e');
+  readonly gold = new SportFont(13, '#ffe58a', '#eaae24');
+  readonly small = new SportFont(11, '#ffffff', '#d3dde2');
+  readonly dim = new SportFont(11, '#b0c4cc', '#8aa2ac');
+  /** Заголовки экранов: крупный наклонный с серебристым градиентом. */
+  readonly title = new SportFont(26, '#ffffff', '#9fb2c2', true);
+  readonly score = new SportFont(34, '#fff0a8', '#e8a81c', true);
 
-  /** Рамка: чёрный контур, стальной bevel 2px, заливка; с `title` — плашка заголовка сверху. */
-  drawPanel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, title = ''): void {
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(x, y, w, h);
-    this.bevel(ctx, x + 1, y + 1, w - 2, h - 2, UI_COLORS.steelLight, UI_COLORS.steelDark);
-    this.bevel(ctx, x + 3, y + 3, w - 6, h - 6, UI_COLORS.black, UI_COLORS.steel);
-    ctx.fillStyle = UI_COLORS.navy;
-    ctx.fillRect(x + 5, y + 5, w - 10, h - 10);
-    if (title === '') return;
-    ctx.fillStyle = UI_COLORS.navyDark;
-    ctx.fillRect(x + 5, y + 5, w - 10, TITLE_H - 8);
-    ctx.fillStyle = UI_COLORS.gold;
-    ctx.fillRect(x + 5, y + TITLE_H - 3, w - 10, 1);
-    ctx.fillStyle = UI_COLORS.goldDark;
-    ctx.fillRect(x + 5, y + TITLE_H - 2, w - 10, 1);
-    this.gold.drawCentered(ctx, title, x + (w >> 1), y + 9);
+  private readonly cursorBall = ballImage(15);
+  private readonly left = arrowImage(-1);
+  private readonly right = arrowImage(1);
+  private readonly segmentOff = segmentImage('#0a1416', '#1b2d30');
+  private readonly segmentOn = segmentImage('#fff09a', '#d99a14');
+  private readonly segmentHot = segmentImage('#ffb070', '#d2501a');
+
+  /** Окно с объёмной металлической рамкой и тенью. */
+  drawPanel(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+    ctx.drawImage(panelImage(PANEL_METAL, w, h), x - SHADOW, y - SHADOW);
   }
 
-  /** Фон строки меню. Возвращает шрифт, которым писать в этой строке. */
+  /** Вложенный утопленный блок. */
+  drawInset(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+    ctx.drawImage(panelImage(PANEL_INSET, w, h), x - SHADOW, y - SHADOW);
+  }
+
+  /** Кнопка-капсула: выбранная — золотая. */
+  drawCapsule(
+    ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, selected: boolean,
+  ): void {
+    ctx.drawImage(capsuleImage(selected ? CAP_SELECT : CAP_IDLE, w, h), x, y);
+  }
+
+  /** Строка меню: у активной — золотистая капсула, мяч-курсор и лаймовый текст. */
   drawMenuItem(
     ctx: CanvasRenderingContext2D, x: number, y: number, w: number, label: string, selected: boolean,
-  ): PixelFont {
+  ): void {
     if (selected) {
-      ctx.fillStyle = UI_COLORS.gold;
-      ctx.fillRect(x, y, w, ITEM_H - 3);
-      ctx.fillStyle = UI_COLORS.white;
-      ctx.fillRect(x, y, w, 1);
-      ctx.fillStyle = UI_COLORS.goldDark;
-      ctx.fillRect(x, y + ITEM_H - 4, w, 1);
+      this.drawCapsule(ctx, x, y, w, ITEM_H, true);
+      ctx.drawImage(this.cursorBall, x + 4, y + 3);
     }
-    const font = selected ? this.ink : this.text;
-    font.draw(ctx, label, x + 10, y + 5);
-    return font;
-  }
-
-  /** Курсор-стрелка слева от активной строки. */
-  drawCursor(ctx: CanvasRenderingContext2D, x: number, y: number): void {
-    this.triangle(ctx, x, y + 4, 1, UI_COLORS.gold);
+    (selected ? this.lime : this.item).draw(ctx, label, x + 25, y + 6);
   }
 
   /** `◄ VALUE ►` по центру `cx`; `half` — расстояние от центра до стрелок. */
   drawSelector(
     ctx: CanvasRenderingContext2D, cx: number, y: number, half: number, value: string, selected: boolean,
   ): void {
-    const color = selected ? UI_COLORS.navyDark : UI_COLORS.steel;
-    this.triangle(ctx, cx - half, y + 4, -1, color);
-    this.triangle(ctx, cx + half - 5, y + 4, 1, color);
-    (selected ? this.ink : this.gold).drawCentered(ctx, value, cx, y + 5);
+    ctx.drawImage(this.left, cx - half, y + 4);
+    ctx.drawImage(this.right, cx + half - 11, y + 4);
+    (selected ? this.lime : this.gold).drawCentered(ctx, value, cx, y + 6);
   }
 
-  /** Цветной бейдж `ON` / `OFF`. */
+  /** Цветная капсула `ON` / `OFF`. */
   drawBadge(ctx: CanvasRenderingContext2D, x: number, y: number, on: boolean): void {
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(x, y + 2, 30, 13);
-    ctx.fillStyle = on ? UI_COLORS.on : UI_COLORS.off;
-    ctx.fillRect(x + 1, y + 3, 28, 11);
-    this.text.drawCentered(ctx, on ? 'ON' : 'OFF', x + 15, y + 5);
+    ctx.drawImage(capsuleImage(on ? CAP_ON : CAP_OFF, 40, 17), x, y + 2);
+    this.small.drawCentered(ctx, on ? 'ON' : 'OFF', x + 20, y + 6);
   }
 
   /** Сегментированная консольная шкала. */
   drawMeterBar(ctx: CanvasRenderingContext2D, x: number, y: number, value: number, max: number): void {
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(x - 2, y + 2, max * METER_SEGMENT + 3, 13);
     for (let i = 0; i < max; i++) {
-      const lit = i < value;
-      ctx.fillStyle = !lit ? UI_COLORS.navyDark : i >= max - 2 ? '#f08a3c' : UI_COLORS.gold;
-      ctx.fillRect(x + i * METER_SEGMENT, y + 4, METER_SEGMENT - 2, 9);
-      if (lit) {
-        ctx.fillStyle = UI_COLORS.white;
-        ctx.fillRect(x + i * METER_SEGMENT, y + 4, METER_SEGMENT - 2, 1);
-      }
+      const segment = i >= value ? this.segmentOff : i >= max - 2 ? this.segmentHot : this.segmentOn;
+      ctx.drawImage(segment, x + i * METER_SEGMENT, y + 5);
     }
   }
 
-  /** Нижняя полоса: круглые кнопки Sega с подписями. */
+  /** Нижняя полоса: объёмные круглые кнопки Sega с подписями. */
   drawButtonHints(ctx: CanvasRenderingContext2D, hints: readonly ButtonHint[], showKeys: boolean): void {
     const y = SCREEN_H - HINTS_H;
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(0, y, SCREEN_W, HINTS_H);
-    ctx.fillStyle = UI_COLORS.steel;
-    ctx.fillRect(0, y, SCREEN_W, 1);
-    ctx.fillStyle = UI_COLORS.navyDark;
-    ctx.fillRect(0, y + 1, SCREEN_W, HINTS_H - 1);
-    let width = -18;
-    for (let i = 0; i < hints.length; i++) width += this.hintWidth(hints[i], showKeys) + 18;
+    ctx.drawImage(hintBarImage(), 0, y);
+    let width = -20;
+    for (let i = 0; i < hints.length; i++) width += this.hintWidth(hints[i], showKeys) + 20;
     let x = (SCREEN_W - width) >> 1;
     for (let i = 0; i < hints.length; i++) {
       const hint = hints[i];
-      ctx.drawImage(buttonIcon(hint.button), x, y + 4);
-      let tx = x + BUTTON_D + 4;
-      if (showKeys) {
-        this.dim.draw(ctx, hint.key, tx, y + 7);
-        tx += hint.key.length * 6 + 4;
-      }
-      this.text.draw(ctx, hint.label, tx, y + 7);
-      x += this.hintWidth(hint, showKeys) + 18;
+      ctx.drawImage(buttonImage(hint.button), x, y + 4);
+      let tx = x + BUTTON_STYLE[hint.button][0] + 5;
+      if (showKeys) tx = this.dim.draw(ctx, hint.key, tx, y + 9) + 5;
+      this.small.draw(ctx, hint.label, tx, y + 9);
+      x += this.hintWidth(hint, showKeys) + 20;
     }
   }
 
   private hintWidth(hint: ButtonHint, showKeys: boolean): number {
-    return BUTTON_D + 4 + hint.label.length * 6 + (showKeys ? hint.key.length * 6 + 4 : 0);
-  }
-
-  private bevel(
-    ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, light: string, dark: string,
-  ): void {
-    ctx.fillStyle = light;
-    ctx.fillRect(x, y, w, 2);
-    ctx.fillRect(x, y, 2, h);
-    ctx.fillStyle = dark;
-    ctx.fillRect(x + 1, y + h - 2, w - 1, 2);
-    ctx.fillRect(x + w - 2, y + 1, 2, h - 1);
-  }
-
-  /** Треугольник 5×9 остриём по `dir`. */
-  private triangle(ctx: CanvasRenderingContext2D, x: number, y: number, dir: 1 | -1, color: string): void {
-    ctx.fillStyle = color;
-    for (let i = 0; i < 5; i++) ctx.fillRect(dir > 0 ? x + i : x + 4 - i, y + i, 1, 9 - i * 2);
+    return BUTTON_STYLE[hint.button][0] + 5 + this.small.width(hint.label) + (showKeys ? this.dim.width(hint.key) + 5 : 0);
   }
 }
+
+

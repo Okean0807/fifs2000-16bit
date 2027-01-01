@@ -1,15 +1,13 @@
-/** Окно настроек звука: одно и то же в лаунчере и на паузе картриджа. */
+/** Настройки звука: одни и те же строки в лаунчере и на паузе картриджа; окно рисует вызывающий. */
 import { type ConsoleAudio, VOLUME_STEPS, type VolumeChannel } from './audio';
-import { SCREEN_W } from './config';
 import type { InputManager } from './input';
-import { type ButtonHint, ITEM_H, MenuNav, TITLE_H, type UiKit } from './uiKit';
+import { type ButtonHint, MenuNav, type UiKit } from './uiKit';
 import { UI_BACK, UI_MOVE, UI_SELECT } from './uiSounds';
 
 const LABELS = ['MASTER', 'CROWD', 'SFX', 'MUTE', 'BACK'] as const;
+export const AUDIO_ROWS = LABELS.length;
 const MUTE = 3;
 const BACK = 4;
-const W = 280;
-const H = TITLE_H + LABELS.length * ITEM_H + 12;
 
 export const AUDIO_HINTS: readonly ButtonHint[] = [
   { button: 'D', key: 'WASD', label: 'SELECT / ADJUST' },
@@ -54,19 +52,16 @@ export class AudioPanel {
     return false;
   }
 
-  render(ctx: CanvasRenderingContext2D, y: number): void {
+  /** Строки шириной `w` с шагом `step`; шкалы начинаются с `x + 100`. */
+  render(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, step: number): void {
     const { ui, audio } = this;
-    const x = (SCREEN_W - W) >> 1;
-    ui.drawPanel(ctx, x, y, W, H, 'AUDIO');
     for (let i = 0; i < LABELS.length; i++) {
-      const row = y + TITLE_H + 3 + i * ITEM_H;
-      const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, x + 16, row, W - 32, LABELS[i], selected);
-      if (selected) ui.drawCursor(ctx, x + 8, row);
+      const row = y + i * step;
+      ui.drawMenuItem(ctx, x, row, w, LABELS[i], i === this.cursor);
       if (i < MUTE) {
-        ui.drawMeterBar(ctx, x + 132, row, audio.volume(i as VolumeChannel), VOLUME_STEPS);
+        ui.drawMeterBar(ctx, x + 110, row, audio.volume(i as VolumeChannel), VOLUME_STEPS);
       } else if (i === MUTE) {
-        ui.drawBadge(ctx, x + 132, row, audio.muted);
+        ui.drawBadge(ctx, x + 110, row, audio.muted);
       }
     }
   }

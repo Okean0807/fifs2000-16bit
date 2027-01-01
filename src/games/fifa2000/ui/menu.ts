@@ -1,15 +1,14 @@
 import type { ConsoleAudio } from '../../../console/audio';
 import { AUDIO_HINTS, AudioPanel } from '../../../console/audioPanel';
 import type { InputManager } from '../../../console/input';
-import { type ButtonHint, ITEM_H, MenuNav, TITLE_H, UI_COLORS, type UiKit, ballIcon } from '../../../console/uiKit';
+import { type ButtonHint, MenuNav, type UiKit } from '../../../console/uiKit';
 import { UI_BACK, UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
-import { VIEW_H, VIEW_W } from '../core/constants';
 import type { Camera } from '../render/camera';
 import { DIFFICULTY_ORDER, HALF_MINUTES, TOGGLES, WEATHER_ORDER } from '../settings';
-import { FORMATIONS } from '../sim/formations';
 import type { MatchSim } from '../sim/match';
-import type { MatchState } from '../sim/matchState';
-import type { Difficulty, HalfMinutes, WeatherType } from '../types/contracts';
+import type { MatchState, TeamState } from '../sim/matchState';
+import type { Difficulty, HalfMinutes, TeamData, WeatherType } from '../types/contracts';
+import type { MenuFrame } from './frame';
 
 /** Меню паузы: главное окно и подменю. Настройки действуют сразу и переходят в следующий матч. */
 
@@ -35,6 +34,17 @@ const M_EXIT = 6;
 const TACTICS = ['FORMATION', 'CAMERA', 'BACK'] as const;
 const OPTIONS = ['STYLE', 'DIFFICULTY', 'WEATHER', 'HALF LENGTH', 'BACK'] as const;
 const RULES = ['OFFSIDES', 'FOULS', 'CARDS', 'INJURIES', 'FATIGUE', 'KNOCKOUT', 'GOLDEN GOAL', 'BACK'] as const;
+/** Пояснение к выбранному правилу, по две строки. */
+const RULE_HELP: readonly (readonly [string, string])[] = [
+  ['THE REFEREE FLAGS', 'OFFSIDE PLAYERS'],
+  ['ILLEGAL TACKLES', 'ARE PUNISHED'],
+  ['YELLOW AND RED', 'CARDS ARE SHOWN'],
+  ['PLAYERS CAN BE', 'HURT AND REPLACED'],
+  ['STAMINA DRAINS', 'OVER THE MATCH'],
+  ['A DRAW GOES TO', 'EXTRA TIME'],
+  ['FIRST GOAL IN EXTRA', 'TIME WINS'],
+  ['RETURN TO THE', 'PAUSE MENU'],
+];
 
 const HINTS_MAIN: readonly ButtonHint[] = [
   { button: 'D', key: 'WASD', label: 'SELECT' },
@@ -47,15 +57,11 @@ const HINTS_SUB: readonly ButtonHint[] = [
   { button: 'C', key: 'L', label: 'OK' },
   { button: 'B', key: 'K', label: 'BACK' },
 ];
+const TITLES = {
+  main: 'PAUSE', tactics: 'TEAM & TACTICS', options: 'GAME SETTINGS', rules: 'RULES', audio: 'AUDIO',
+} as const;
 
-// Мини-поле расстановки.
-const PITCH_W_PX = 260;
-const PITCH_H_PX = 180;
-// Окно тактики уже экрана: по бокам на телефоне лежат крестовина и кнопки.
-const TACTICS_W = 496;
-const COLUMN_W = 190;
-
-type Screen = 'main' | 'tactics' | 'options' | 'rules' | 'audio';
+type Screen = keyof typeof TITLES;
 
 /** `changed` — настройки изменены, пора сохранить. */
 export type MenuAction = 'none' | 'changed' | 'resume' | 'newMatch' | 'exit';
@@ -67,9 +73,13 @@ export class PauseMenu {
   private mainCursor = 0;
   private readonly nav = new MenuNav();
   private readonly panel: AudioPanel;
+  /** Названия и номера стартового состава: считаются один раз на команду. */
+  private readonly names = new Map<TeamData, string>();
+  private readonly shirts: number[] = new Array<number>(11).fill(0);
 
   constructor(
     private readonly ui: UiKit,
+    private readonly frame: MenuFrame,
     private readonly audio: ConsoleAudio,
     private readonly showKeys: boolean,
   ) {
@@ -169,148 +179,136 @@ export class PauseMenu {
 
   render(ctx: CanvasRenderingContext2D, sim: MatchSim, camera: Camera): void {
     const m = sim.state;
-    ctx.fillStyle = 'rgba(5,9,28,0.68)';
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    this.frame.draw(ctx, TITLES[this.screen]);
     switch (this.screen) {
       case 'main': this.renderMain(ctx, m); break;
       case 'tactics': this.renderTactics(ctx, m, camera); break;
       case 'options': this.renderOptions(ctx, m); break;
       case 'rules': this.renderRules(ctx, m); break;
-      case 'audio': this.panel.render(ctx, 90); break;
+      case 'audio': this.renderAudio(ctx); break;
     }
     const hints = this.screen === 'main' ? HINTS_MAIN : this.screen === 'audio' ? AUDIO_HINTS : HINTS_SUB;
     this.ui.drawButtonHints(ctx, hints, this.showKeys);
   }
 
   private renderMain(ctx: CanvasRenderingContext2D, m: MatchState): void {
-    const { ui } = this;
-    const w = 260;
-    const x = (VIEW_W - w) >> 1;
-    const y = 56;
-    const scoreH = 30;
-    ui.drawPanel(ctx, x, y, w, TITLE_H + scoreH + MAIN.length * ITEM_H + 12, 'PAUSE');
+    for (let i = 0; i < MAIN.length; i++) {
+      this.ui.drawMenuItem(ctx, 70, 78 + i * 34, 220, MAIN[i], i === this.cursor);
+    }
+    this.matchCard(ctx, m, 310, 72);
+  }
 
-    // Мини-счёт под заголовком.
-    const sy = y + TITLE_H + 2;
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(x + 12, sy, w - 24, 22);
+  /** Правый инфо-блок: счёт, команды и поле с расстановкой. */
+  private matchCard(ctx: CanvasRenderingContext2D, m: MatchState, x: number, y: number): void {
+    const { ui, frame } = this;
+    const w = 304;
+    ui.drawInset(ctx, x, y, w, 244);
     const cx = x + (w >> 1);
     for (let t = 0; t < 2; t++) {
-      const kit = m.teams[t].data.kitHome;
-      const chip = t === 0 ? x + 18 : x + w - 26;
-      ctx.fillStyle = kit.shirt;
-      ctx.fillRect(chip, sy + 4, 8, 14);
-      ctx.fillStyle = kit.pattern === 'plain' ? kit.shorts : kit.shirtAlt;
-      ctx.fillRect(chip + 4, sy + 4, 4, 14);
+      const data = m.teams[t].data;
+      const left = t === 0 ? x + 10 : x + w - 24;
+      frame.drawChip(ctx, data.kitHome, left, y + 9);
+      if (t === 0) ui.item.draw(ctx, data.shortName, left + 18, y + 17);
+      else ui.item.drawRight(ctx, data.shortName, left - 8, y + 17);
     }
-    ui.text.draw(ctx, m.teams[0].data.shortName, x + 32, sy + 8);
-    ui.text.draw(ctx, m.teams[1].data.shortName, x + w - 50, sy + 8);
-    ui.gold.drawInt(ctx, m.homeScore, cx - (m.homeScore > 9 ? 38 : 26), sy + 4, 1, 2);
-    ui.gold.draw(ctx, '-', cx - 5, sy + 4, 2);
-    ui.gold.drawInt(ctx, m.awayScore, cx + 16, sy + 4, 1, 2);
+    const home = ui.score.intWidth(m.homeScore);
+    ui.score.drawInt(ctx, m.homeScore, cx - 18 - home, y + 10);
+    ui.score.drawCentered(ctx, '-', cx, y + 10);
+    ui.score.drawInt(ctx, m.awayScore, cx + 16, y + 10);
 
-    for (let i = 0; i < MAIN.length; i++) {
-      const row = y + TITLE_H + scoreH + 3 + i * ITEM_H;
-      const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, x + 30, row, w - 46, MAIN[i], selected);
-      if (selected) ctx.drawImage(ballIcon(15), x + 11, row + 1);
+    const team = m.teams[m.humanTeam === 1 ? 1 : 0];
+    frame.drawPitch(ctx, x + 12, y + 44, w - 24, 170, team, null);
+    ui.dim.draw(ctx, 'FORMATION', x + 14, y + 224);
+    ui.gold.draw(ctx, team.formation, x + 96, y + 223);
+    const minute = Math.min(120, m.minute) | 0;
+    const end = ui.gold.drawInt(ctx, minute, x + w - 40, y + 223);
+    ui.gold.draw(ctx, "'", end, y + 223);
+    ui.dim.drawRight(ctx, 'MINUTE', x + w - 48, y + 224);
+  }
+
+  private teamName(data: TeamData): string {
+    let name = this.names.get(data);
+    if (name === undefined) {
+      name = data.name.toUpperCase();
+      this.names.set(data, name);
     }
+    return name;
+  }
+
+  /** Номера игроков на поле — по их текущим местам. */
+  private numbers(m: MatchState, team: TeamState): readonly number[] {
+    const first = team === m.teams[0] ? 0 : 11;
+    for (let i = 0; i < 11; i++) this.shirts[i] = m.players[first + i].data.shirtNumber;
+    return this.shirts;
   }
 
   private renderTactics(ctx: CanvasRenderingContext2D, m: MatchState, camera: Camera): void {
-    const { ui } = this;
+    const { ui, frame } = this;
     const team = m.teams[m.humanTeam === 1 ? 1 : 0];
-    const x = (VIEW_W - TACTICS_W) >> 1;
-    const y = 52;
-    ui.drawPanel(ctx, x, y, TACTICS_W, TITLE_H + PITCH_H_PX + 40, 'TEAM & TACTICS');
-
     for (let i = 0; i < TACTICS.length; i++) {
       // Значение — под названием: колонка узкая.
-      const row = y + TITLE_H + 12 + i * 50;
+      const row = 76 + i * 54;
       const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, x + 22, row, COLUMN_W, TACTICS[i], selected);
-      if (selected) ui.drawCursor(ctx, x + 12, row);
-      if (i === 0) ui.drawSelector(ctx, x + 117, row + ITEM_H, 70, team.formation, false);
-      else if (i === 1) ui.drawSelector(ctx, x + 117, row + ITEM_H, 70, camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', false);
+      ui.drawMenuItem(ctx, 70, row, 200, TACTICS[i], selected);
+      if (i === 0) ui.drawSelector(ctx, 170, row + 23, 80, team.formation, selected);
+      else if (i === 1) ui.drawSelector(ctx, 170, row + 23, 80, camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', selected);
     }
+    ui.drawInset(ctx, 70, 236, 200, 82);
+    frame.drawChip(ctx, team.data.kitHome, 80, 244);
+    ui.item.draw(ctx, this.teamName(team.data), 102, 252);
+    frame.drawCup(ctx, 80, 268);
+    ui.dim.draw(ctx, 'STARTING XI', 138, 282);
+    ui.gold.draw(ctx, team.formation, 138, 298);
 
-    const px = x + TACTICS_W - PITCH_W_PX - 14;
-    const py = y + TITLE_H + 8;
-    this.pitch(ctx, px, py);
-    const kit = team.data.kitHome;
-    const slots = FORMATIONS[team.formation];
-    for (let i = 0; i < slots.length; i++) {
-      // Атака — вправо: `u` вдоль поля, `v` поперёк.
-      const dx = (px + 14 + slots[i].u * (PITCH_W_PX - 40)) | 0;
-      const dy = (py + 10 + slots[i].v * (PITCH_H_PX - 20)) | 0;
-      const colors = i === 0 ? team.data.kitKeeper : kit;
-      ctx.fillStyle = UI_COLORS.black;
-      ctx.fillRect(dx - 4, dy - 5, 9, 11);
-      ctx.fillRect(dx - 5, dy - 4, 11, 9);
-      ctx.fillStyle = colors.shirt;
-      ctx.fillRect(dx - 3, dy - 4, 7, 9);
-      ctx.fillRect(dx - 4, dy - 3, 9, 7);
-      ctx.fillStyle = colors.pattern === 'plain' ? colors.shorts : colors.shirtAlt;
-      ctx.fillRect(dx - 1, dy - 1, 3, 3);
-    }
-    ui.text.draw(ctx, team.data.shortName, px + 6, py + PITCH_H_PX - 12);
-  }
-
-  /** Зелёное поле с разметкой; атака — вправо. */
-  private pitch(ctx: CanvasRenderingContext2D, x: number, y: number): void {
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(x - 2, y - 2, PITCH_W_PX + 4, PITCH_H_PX + 4);
-    for (let i = 0; i < 10; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#1f7a3a' : '#248a42';
-      ctx.fillRect(x + (i * PITCH_W_PX) / 10, y, PITCH_W_PX / 10, PITCH_H_PX);
-    }
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    this.box(ctx, x + 4, y + 4, PITCH_W_PX - 8, PITCH_H_PX - 8);
-    ctx.fillRect(x + PITCH_W_PX / 2, y + 4, 1, PITCH_H_PX - 8);
-    this.box(ctx, x + PITCH_W_PX / 2 - 22, y + PITCH_H_PX / 2 - 22, 45, 45);
-    this.box(ctx, x + 4, y + 45, 44, PITCH_H_PX - 90);
-    this.box(ctx, x + PITCH_W_PX - 48, y + 45, 44, PITCH_H_PX - 90);
-  }
-
-  private box(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
-    ctx.fillRect(x, y, w, 1);
-    ctx.fillRect(x, y + h - 1, w, 1);
-    ctx.fillRect(x, y, 1, h);
-    ctx.fillRect(x + w - 1, y, 1, h);
+    ui.drawInset(ctx, 290, 72, 324, 246);
+    frame.drawPitch(ctx, 300, 82, 304, 226, team, this.numbers(m, team));
   }
 
   private renderOptions(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
-    const w = 340;
-    const x = (VIEW_W - w) >> 1;
-    const y = 80;
-    ui.drawPanel(ctx, x, y, w, TITLE_H + OPTIONS.length * ITEM_H + 12, 'MATCH OPTIONS');
+    ui.drawInset(ctx, 68, 72, 332, 244);
     for (let i = 0; i < OPTIONS.length; i++) {
-      const row = y + TITLE_H + 3 + i * ITEM_H;
+      const row = 88 + i * 46;
       const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, x + 16, row, w - 32, OPTIONS[i], selected);
-      if (selected) ui.drawCursor(ctx, x + 8, row);
+      ui.drawMenuItem(ctx, 76, row, 316, OPTIONS[i], selected);
       if (i === OPTIONS.length - 1) continue;
       const value = i === 0 ? (m.style === 'arcade' ? 'ARCADE' : 'SIMULATION')
         : i === 1 ? DIFFICULTY_LABEL[m.difficulty]
           : i === 2 ? WEATHER_LABEL[m.weather] : HALF_LABEL[m.rules.halfMinutes];
-      ui.drawSelector(ctx, x + 232, row, 62, value, selected);
+      ui.drawSelector(ctx, 310, row, 74, value, selected);
     }
+    const team = m.teams[m.humanTeam === 1 ? 1 : 0];
+    ui.drawInset(ctx, 414, 72, 200, 244);
+    this.frame.drawCup(ctx, 490, 84);
+    ui.item.drawCentered(ctx, 'EXHIBITION', 514, 140);
+    this.frame.drawPitch(ctx, 424, 160, 180, 120, team, null);
+    ui.gold.drawCentered(ctx, team.formation, 514, 292);
   }
 
   private renderRules(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
-    const w = 280;
-    const x = (VIEW_W - w) >> 1;
-    const y = 68;
-    ui.drawPanel(ctx, x, y, w, TITLE_H + RULES.length * ITEM_H + 12, 'RULES');
+    ui.drawInset(ctx, 68, 68, 332, 254);
     for (let i = 0; i < RULES.length; i++) {
-      const row = y + TITLE_H + 3 + i * ITEM_H;
-      const selected = i === this.cursor;
-      ui.drawMenuItem(ctx, x + 16, row, w - 32, RULES[i], selected);
-      if (selected) ui.drawCursor(ctx, x + 8, row);
-      if (i < TOGGLES.length) ui.drawBadge(ctx, x + w - 56, row, m.rules[TOGGLES[i]]);
+      const row = 74 + i * 30;
+      ui.drawMenuItem(ctx, 76, row, 316, RULES[i], i === this.cursor);
+      if (i < TOGGLES.length) ui.drawBadge(ctx, 336, row, m.rules[TOGGLES[i]]);
     }
+    ui.drawInset(ctx, 414, 68, 200, 254);
+    this.frame.drawCup(ctx, 490, 100);
+    ui.gold.drawCentered(ctx, RULES[this.cursor], 514, 180);
+    ui.small.drawCentered(ctx, RULE_HELP[this.cursor][0], 514, 210);
+    ui.small.drawCentered(ctx, RULE_HELP[this.cursor][1], 514, 228);
+  }
+
+  private renderAudio(ctx: CanvasRenderingContext2D): void {
+    const { ui } = this;
+    ui.drawInset(ctx, 68, 72, 332, 244);
+    this.panel.render(ctx, 76, 88, 316, 46);
+    ui.drawInset(ctx, 414, 72, 200, 244);
+    this.frame.drawCup(ctx, 490, 116);
+    ui.gold.drawCentered(ctx, 'STADIUM SOUND', 514, 196);
+    ui.small.drawCentered(ctx, 'CROWD, BALL AND', 514, 226);
+    ui.small.drawCentered(ctx, 'REFEREE WHISTLE', 514, 244);
   }
 }
 

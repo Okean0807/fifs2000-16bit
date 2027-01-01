@@ -1,24 +1,25 @@
 import type { ConsoleAudio } from '../../../console/audio';
 import type { InputManager } from '../../../console/input';
-import { type ButtonHint, ITEM_H, MenuNav, TITLE_H, UI_COLORS, type UiKit } from '../../../console/uiKit';
+import { type ButtonHint, MenuNav, type UiKit } from '../../../console/uiKit';
 import { UI_MOVE, UI_SELECT } from '../../../console/uiSounds';
-import { VIEW_H, VIEW_W } from '../core/constants';
+import { VIEW_W } from '../core/constants';
 import { drawCard } from '../render/matchRenderer';
 import { EVENT_CARD, EVENT_GOAL } from '../sim/eventLog';
 import { type MatchState, SHOT_OWN_GOAL, SHOT_PENALTY } from '../sim/matchState';
+import type { TeamData } from '../types/contracts';
+import type { MenuFrame } from './frame';
 
 /** Экран после финального свистка: табло, авторы голов и удаления, выбор дальше. */
 
 /** Кнопки молчат, пока игрок не отпустил удар, с которым закончился матч, с. */
 const LOCK = 1;
-const MAX_ROWS = 9;
-const ROW_H = 14;
-const PANEL_X = 60;
-const PANEL_Y = 14;
-const PANEL_W = 520;
-const PANEL_H = 318;
-const BUTTON_W = 180;
-const BUTTON_Y = 300;
+const MAX_ROWS = 8;
+const ROW_H = 15;
+const COLUMN_W = 268;
+const LIST_Y = 156;
+const BUTTON_W = 220;
+const BUTTON_H = 28;
+const BUTTON_Y = 296;
 const BUTTONS = ['NEW MATCH', 'EXIT TO CONSOLE'] as const;
 const HINTS: readonly ButtonHint[] = [
   { button: 'D', key: 'AD', label: 'SELECT' },
@@ -31,9 +32,11 @@ export class FullTimeScreen {
   private cursor = 0;
   private time = 0;
   private readonly nav = new MenuNav();
+  private readonly names = new Map<TeamData, string>();
 
   constructor(
     private readonly ui: UiKit,
+    private readonly frame: MenuFrame,
     private readonly audio: ConsoleAudio,
     private readonly showKeys: boolean,
   ) {}
@@ -60,49 +63,51 @@ export class FullTimeScreen {
 
   render(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
-    ctx.fillStyle = 'rgba(5,9,28,0.75)';
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    ui.drawPanel(ctx, PANEL_X, PANEL_Y, PANEL_W, PANEL_H, m.notice);
+    this.frame.draw(ctx, m.notice);
     this.scoreboard(ctx, m);
     this.events(ctx, m);
     for (let i = 0; i < BUTTONS.length; i++) {
-      const x = VIEW_W / 2 - BUTTON_W - 10 + i * (BUTTON_W + 20);
+      const x = 116 + i * (BUTTON_W + 12);
       const selected = i === this.cursor;
-      ui.drawPanel(ctx, x - 5, BUTTON_Y - 5, BUTTON_W + 10, ITEM_H + 7);
-      ui.drawMenuItem(ctx, x, BUTTON_Y - 1, BUTTON_W, BUTTONS[i], selected);
-      if (selected) ui.drawCursor(ctx, x - 14, BUTTON_Y - 1);
+      ui.drawCapsule(ctx, x, BUTTON_Y, BUTTON_W, BUTTON_H, selected);
+      (selected ? ui.lime : ui.item).drawCentered(ctx, BUTTONS[i], x + BUTTON_W / 2, BUTTON_Y + 9);
     }
     ui.drawButtonHints(ctx, HINTS, this.showKeys);
   }
 
+  private teamName(data: TeamData): string {
+    let name = this.names.get(data);
+    if (name === undefined) {
+      name = data.name.toUpperCase();
+      this.names.set(data, name);
+    }
+    return name;
+  }
+
   private scoreboard(ctx: CanvasRenderingContext2D, m: MatchState): void {
     const { ui } = this;
-    const y = PANEL_Y + TITLE_H + 6;
-    const cx = VIEW_W / 2;
-    ui.drawPanel(ctx, PANEL_X + 16, y, PANEL_W - 32, 52);
+    const cx = WIN_CENTER;
+    ui.drawInset(ctx, 70, 68, 544, 66);
     for (let t = 0; t < 2; t++) {
       const data = m.teams[t].data;
-      const kit = data.kitHome;
-      const chip = t === 0 ? PANEL_X + 30 : PANEL_X + PANEL_W - 46;
-      ctx.fillStyle = kit.shirt;
-      ctx.fillRect(chip, y + 12, 16, 28);
-      ctx.fillStyle = kit.pattern === 'plain' ? kit.shorts : kit.shirtAlt;
-      ctx.fillRect(chip + 8, y + 12, 8, 28);
-      ui.text.draw(ctx, data.shortName, t === 0 ? chip + 28 : chip - 66, y + 17, 3);
+      const chip = t === 0 ? 82 : 582;
+      this.frame.drawChip(ctx, data.kitHome, chip, 80, true);
+      const name = this.teamName(data);
+      if (t === 0) ui.item.draw(ctx, name, chip + 28, 96);
+      else ui.item.drawRight(ctx, name, chip - 12, 96);
     }
-    ctx.fillStyle = UI_COLORS.black;
-    ctx.fillRect(cx - 70, y + 8, 140, 36);
-    ui.gold.drawInt(ctx, m.homeScore, cx - (m.homeScore > 9 ? 60 : 42), y + 12, 1, 4);
-    ui.gold.draw(ctx, '-', cx - 11, y + 12, 4);
-    ui.gold.drawInt(ctx, m.awayScore, cx + 22, y + 12, 1, 4);
-    const note = y + 56;
+    ui.drawCapsule(ctx, cx - 70, 76, 140, 44, false);
+    const home = ui.score.intWidth(m.homeScore);
+    ui.score.drawInt(ctx, m.homeScore, cx - 18 - home, 86);
+    ui.score.drawCentered(ctx, '-', cx, 86);
+    ui.score.drawInt(ctx, m.awayScore, cx + 16, 86);
+    const note = 123;
     if (m.decidedBy === 'penalties') {
-      ui.text.draw(ctx, 'PENALTIES', cx - 55, note);
-      ui.gold.drawInt(ctx, m.homePens, cx + 9, note);
-      ui.gold.draw(ctx, '-', cx + 21, note);
-      ui.gold.drawInt(ctx, m.awayPens, cx + 33, note);
+      ui.small.draw(ctx, 'PENALTIES', cx - 52, note);
+      const end = ui.gold.drawInt(ctx, m.homePens, cx + 20, note - 1);
+      ui.gold.drawInt(ctx, m.awayPens, ui.gold.draw(ctx, '-', end + 2, note - 1) + 2, note - 1);
     } else if (m.decidedBy !== 'regular') {
-      ui.text.drawCentered(ctx, m.decidedBy === 'goldenGoal' ? 'GOLDEN GOAL' : 'AFTER EXTRA TIME', cx, note);
+      ui.small.drawCentered(ctx, m.decidedBy === 'goldenGoal' ? 'GOLDEN GOAL' : 'AFTER EXTRA TIME', cx, note);
     }
   }
 
@@ -112,28 +117,40 @@ export class FullTimeScreen {
     const log = m.log;
     let home = 0;
     let away = 0;
+    ui.drawInset(ctx, 70, LIST_Y - 12, COLUMN_W, 144);
+    ui.drawInset(ctx, 346, LIST_Y - 12, COLUMN_W, 144);
     for (let i = 0; i < log.count; i++) {
       const kind = log.kind[i];
       const red = kind === EVENT_CARD && log.detail[i] > 0;
       if (kind !== EVENT_GOAL && !red) continue;
       const row = log.side[i] === 0 ? home++ : away++;
       if (row >= MAX_ROWS) continue;
-      const x = log.side[i] === 0 ? PANEL_X + 36 : VIEW_W / 2 + 40;
-      const y = 150 + row * ROW_H;
-      let end = ui.gold.drawInt(ctx, log.minute[i], x, y);
-      ui.gold.draw(ctx, "'", end, y);
-      if (red) drawCard(ctx, x + 24, y - 2, 2);
+      const x = log.side[i] === 0 ? 86 : 362;
+      const y = LIST_Y - 3 + row * ROW_H;
+      ui.gold.draw(ctx, "'", ui.gold.drawInt(ctx, log.minute[i], x, y), y);
+      if (red) drawCard(ctx, x + 30, y - 1, 2);
       const name = m.squad[log.player[i]].shortName;
-      ui.text.draw(ctx, name, x + 38, y);
+      const end = ui.item.draw(ctx, name, x + 46, y) + 6;
       if (kind !== EVENT_GOAL) continue;
-      end = x + 44 + name.length * 6;
-      if (log.detail[i] === SHOT_OWN_GOAL) ui.dim.draw(ctx, 'OG', end, y);
-      else if (log.detail[i] === SHOT_PENALTY) ui.dim.draw(ctx, 'PEN', end, y);
+      if (log.detail[i] === SHOT_OWN_GOAL) ui.dim.draw(ctx, 'OG', end, y + 1);
+      else if (log.detail[i] === SHOT_PENALTY) ui.dim.draw(ctx, 'PEN', end, y + 1);
     }
-    // Не влезшие в колонку — числом.
-    if (home > MAX_ROWS) ui.dim.drawInt(ctx, home - MAX_ROWS, PANEL_X + 74, 150 + MAX_ROWS * ROW_H);
-    if (away > MAX_ROWS) ui.dim.drawInt(ctx, away - MAX_ROWS, VIEW_W / 2 + 78, 150 + MAX_ROWS * ROW_H);
-    if (home > MAX_ROWS) ui.dim.draw(ctx, 'MORE +', PANEL_X + 36, 150 + MAX_ROWS * ROW_H);
-    if (away > MAX_ROWS) ui.dim.draw(ctx, 'MORE +', VIEW_W / 2 + 40, 150 + MAX_ROWS * ROW_H);
+    this.columnFooter(ctx, home, 70);
+    this.columnFooter(ctx, away, 346);
+  }
+
+  /** Пустая колонка — с кубком, переполненная — с числом не влезших. */
+  private columnFooter(ctx: CanvasRenderingContext2D, rows: number, x: number): void {
+    const { ui } = this;
+    if (rows === 0) {
+      this.frame.drawCup(ctx, x + COLUMN_W / 2 - 24, LIST_Y + 22);
+      ui.dim.drawCentered(ctx, 'NO GOALS', x + COLUMN_W / 2, LIST_Y + 84);
+    } else if (rows > MAX_ROWS) {
+      const y = LIST_Y - 3 + MAX_ROWS * ROW_H;
+      const end = ui.dim.draw(ctx, '+', x + 62, y);
+      ui.dim.draw(ctx, 'MORE', ui.dim.drawInt(ctx, rows - MAX_ROWS, end, y) + 6, y);
+    }
   }
 }
+
+const WIN_CENTER = (VIEW_W >> 1) + 22;
