@@ -1,0 +1,398 @@
+[
+ {
+  "id": "it_crotone",
+  "name": "Crotone",
+  "shortName": "CRO",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_ancona",
+  "name": "Ancona",
+  "shortName": "ANC",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_ascoli",
+  "name": "Ascoli",
+  "shortName": "ASC",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_viterbese",
+  "name": "Viterbese",
+  "shortName": "VIT",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_arezzo",
+  "name": "Arezzo",
+  "shortName": "ARE",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_palermo",
+  "name": "Palermo",
+  "shortName": "PAL",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_catania",
+  "name": "Catania",
+  "shortName": "CAT",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_nocerina",
+  "name": "Nocerina",
+  "shortName": "NOC",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_avellino",
+  "name": "Avellino",
+  "shortName": "AVE",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_giulianova",
+  "name": "Giulianova",
+  "shortName": "GIU",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_castel_di_sangro",
+  "name": "Castel di Sangro",
+  "shortName": "CDS",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#d01828",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_lodigiani",
+  "name": "Lodigiani",
+  "shortName": "LOD",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_benevento",
+  "name": "Benevento",
+  "shortName": "BEN",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_juve_stabia",
+  "name": "Juve Stabia",
+  "shortName": "JST",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_fidelis_andria",
+  "name": "Fidelis Andria",
+  "shortName": "AND",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_gualdo",
+  "name": "Gualdo",
+  "shortName": "GUA",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_atletico_catania",
+  "name": "Atletico Catania",
+  "shortName": "ACT",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#1c50b8",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_marsala",
+  "name": "Marsala",
+  "shortName": "MRS",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

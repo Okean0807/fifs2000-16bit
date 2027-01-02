@@ -1,0 +1,442 @@
+[
+ {
+  "id": "es_lugo",
+  "name": "Lugo",
+  "shortName": "LUG",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_ourense",
+  "name": "Ourense",
+  "shortName": "OUR",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_pontevedra",
+  "name": "Pontevedra",
+  "shortName": "PON",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_racing_ferrol",
+  "name": "Racing Ferrol",
+  "shortName": "RFE",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_aviles",
+  "name": "Real Avilés",
+  "shortName": "AVI",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_caudal",
+  "name": "Caudal",
+  "shortName": "CAU",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_oviedo_b",
+  "name": "Real Oviedo B",
+  "shortName": "OVB",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_sporting_b",
+  "name": "Sporting Gijón B",
+  "shortName": "SGB",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_fuenlabrada",
+  "name": "Fuenlabrada",
+  "shortName": "FUE",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_mostoles",
+  "name": "Móstoles",
+  "shortName": "MOS",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_real_madrid_b",
+  "name": "Real Madrid B",
+  "shortName": "RMB",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#6a2c90",
+   "#6a2c90"
+  ]
+ },
+ {
+  "id": "es_sanse",
+  "name": "S.S. de los Reyes",
+  "shortName": "SSR",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_avila",
+  "name": "Real Ávila",
+  "shortName": "AVL",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_cultural_leonesa",
+  "name": "Cultural Leonesa",
+  "shortName": "CLE",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "es_segoviana",
+  "name": "Gimnástica Segoviana",
+  "shortName": "SEG",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#d01828",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_ponferradina",
+  "name": "Ponferradina",
+  "shortName": "PFE",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_lanzarote",
+  "name": "Lanzarote",
+  "shortName": "LNZ",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_mensajero",
+  "name": "Mensajero",
+  "shortName": "MEN",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_pajara_playas",
+  "name": "Pájara Playas",
+  "shortName": "PPJ",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "es_universidad_lp",
+  "name": "Universidad Las Palmas",
+  "shortName": "ULP",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

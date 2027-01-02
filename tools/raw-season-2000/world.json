@@ -1225,16 +1225,16 @@
   {
    "id": "en_t3",
    "countryId": "ENG",
-   "name": "Football League Second Division",
+   "name": "Second Division",
    "tier": 3,
    "teamCount": 24,
    "promotion": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 2,
+    "playoff": 4,
     "targetLeagueId": "en_t2"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": null
    },
@@ -1304,13 +1304,13 @@
    "regionalGroup": "a",
    "teamCount": 18,
    "promotion": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 1,
+    "playoff": 4,
     "targetLeagueId": "it_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 1,
+    "playoff": 4,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1324,13 +1324,13 @@
    "regionalGroup": "b",
    "teamCount": 18,
    "promotion": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 1,
+    "playoff": 4,
     "targetLeagueId": "it_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 1,
+    "playoff": 4,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1396,18 +1396,18 @@
   {
    "id": "es_t3_g1",
    "countryId": "ESP",
-   "name": "Segunda División B Grupo I",
+   "name": "Segunda B Grupo I",
    "tier": 3,
    "regionalGroup": "g1",
    "teamCount": 20,
    "promotion": {
     "direct": 0,
-    "playoff": 0,
+    "playoff": 4,
     "targetLeagueId": "es_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 4,
+    "playoff": 1,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1416,18 +1416,18 @@
   {
    "id": "es_t3_g2",
    "countryId": "ESP",
-   "name": "Segunda División B Grupo II",
+   "name": "Segunda B Grupo II",
    "tier": 3,
    "regionalGroup": "g2",
    "teamCount": 20,
    "promotion": {
     "direct": 0,
-    "playoff": 0,
+    "playoff": 4,
     "targetLeagueId": "es_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 4,
+    "playoff": 1,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1436,18 +1436,18 @@
   {
    "id": "es_t3_g3",
    "countryId": "ESP",
-   "name": "Segunda División B Grupo III",
+   "name": "Segunda B Grupo III",
    "tier": 3,
    "regionalGroup": "g3",
    "teamCount": 20,
    "promotion": {
     "direct": 0,
-    "playoff": 0,
+    "playoff": 4,
     "targetLeagueId": "es_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 4,
+    "playoff": 1,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1456,18 +1456,18 @@
   {
    "id": "es_t3_g4",
    "countryId": "ESP",
-   "name": "Segunda División B Grupo IV",
+   "name": "Segunda B Grupo IV",
    "tier": 3,
    "regionalGroup": "g4",
    "teamCount": 20,
    "promotion": {
     "direct": 0,
-    "playoff": 0,
+    "playoff": 4,
     "targetLeagueId": "es_t2"
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 4,
+    "playoff": 1,
     "targetLeagueId": null
    },
    "continentalSlots": [],
@@ -1531,12 +1531,12 @@
    "tier": 3,
    "teamCount": 20,
    "promotion": {
-    "direct": 0,
+    "direct": 3,
     "playoff": 0,
     "targetLeagueId": "fr_t2"
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": null
    },

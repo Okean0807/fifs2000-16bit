@@ -1,0 +1,442 @@
+[
+ {
+  "id": "es_torrelavega",
+  "name": "Gimnástica Torrelavega",
+  "shortName": "TOR",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_amurrio",
+  "name": "Amurrio",
+  "shortName": "AMU",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_aurrera",
+  "name": "Aurrerá de Vitoria",
+  "shortName": "AUR",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_barakaldo",
+  "name": "Barakaldo",
+  "shortName": "BKL",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#f8d000",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "es_beasain",
+  "name": "Beasain",
+  "shortName": "BEA",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_bermeo",
+  "name": "Bermeo",
+  "shortName": "BRM",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_athletic_b",
+  "name": "Bilbao Athletic",
+  "shortName": "ATB",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_alaves_b",
+  "name": "Alavés B",
+  "shortName": "ALB",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_gernika",
+  "name": "Gernika",
+  "shortName": "GER",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_real_union",
+  "name": "Real Unión",
+  "shortName": "RUN",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_burgos",
+  "name": "Burgos",
+  "shortName": "BUR",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_valladolid_b",
+  "name": "Valladolid B",
+  "shortName": "VLB",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#6a2c90",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_zamora",
+  "name": "Zamora",
+  "shortName": "ZAM",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_izarra",
+  "name": "Izarra",
+  "shortName": "IZA",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_osasuna_b",
+  "name": "Osasuna B",
+  "shortName": "OSB",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#102a60",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_calahorra",
+  "name": "Calahorra",
+  "shortName": "CAL",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_binefar",
+  "name": "Binéfar",
+  "shortName": "BIN",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_figueruelas",
+  "name": "Figueruelas",
+  "shortName": "FIG",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "es_zaragoza_b",
+  "name": "Zaragoza B",
+  "shortName": "ZAB",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "es_conquense",
+  "name": "Conquense",
+  "shortName": "CNQ",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ }
+]

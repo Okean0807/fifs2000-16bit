@@ -1,0 +1,398 @@
+[
+ {
+  "id": "it_siena",
+  "name": "Siena",
+  "shortName": "SIE",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_pisa",
+  "name": "Pisa",
+  "shortName": "PIS",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#102a60",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_cittadella",
+  "name": "Cittadella",
+  "shortName": "CIT",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_varese",
+  "name": "Varese",
+  "shortName": "VAR",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_brescello",
+  "name": "Brescello",
+  "shortName": "BRS",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_lucchese",
+  "name": "Lucchese",
+  "shortName": "LUC",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_livorno",
+  "name": "Livorno",
+  "shortName": "LIV",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_spal",
+  "name": "SPAL",
+  "shortName": "SPA",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "it_albinoleffe",
+  "name": "AlbinoLeffe",
+  "shortName": "ALB",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7cb8e8",
+   "#102a60",
+   "#102a60",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_como",
+  "name": "Como",
+  "shortName": "COM",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_carrarese",
+  "name": "Carrarese",
+  "shortName": "CRR",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_modena",
+  "name": "Modena",
+  "shortName": "MOD",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "it_reggiana",
+  "name": "Reggiana",
+  "shortName": "REG",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_lumezzane",
+  "name": "Lumezzane",
+  "shortName": "LUM",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#d01828",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_lecco",
+  "name": "Lecco",
+  "shortName": "LEC",
+  "prestige": 2,
+  "budget": 200000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#7cb8e8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_cremonese",
+  "name": "Cremonese",
+  "shortName": "CRE",
+  "prestige": 3,
+  "budget": 466666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#9aa4ac",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_montevarchi",
+  "name": "Montevarchi",
+  "shortName": "MTV",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "it_san_dona",
+  "name": "San Donà",
+  "shortName": "SAD",
+  "prestige": 1,
+  "budget": 66666,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7cb8e8",
+   "#7cb8e8",
+   "#f4f4f4",
+   "#7cb8e8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]
