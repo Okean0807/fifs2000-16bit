@@ -13,7 +13,7 @@
 | `national/squads.csv` | заявки сборных в том же формате; `apps` — число матчей за сборную |
 
 Лига без файла в `clubs/` попадает в индекс как `pending_import` без команд. Клуб, у которого меньше
-16 игроков или двух вратарей, — `pending_import` без состава.
+16 игроков (из них вратарей в счёт идёт не больше трёх) или двух вратарей, — `pending_import` без состава.
 
 ## Генератор игроков низших лиг
 
@@ -44,9 +44,9 @@
 | `age` | | возраст в 1999 году, если даты нет (выгрузки CM) |
 | `nationality` | `nat`, `nation` | трёхбуквенный код |
 | `apps`, `goals` | `appearances`, `caps`, `league_apps`, `gls` | за сезон |
-| `source` | | `footballsquads`, `wikipedia-season`, `wikipedia` или своё |
+| `source` | | `footballsquads`, `wikipedia-season`, `wikipedia`, `wikipedia-match` или своё |
 
-Статус команды: `partial`, если хоть одна строка из `wikipedia` или `wikipedia-copa`, иначе `verified`.
+Статус команды: `partial`, если хоть одна строка из `wikipedia`, `wikipedia-copa` или `wikipedia-match`, иначе `verified`.
 Без `apps` высокий номер снижает базовый уровень (больше 23 и больше 30).
 
 **CM 99/00, Transfermarkt, WorldFootball/Wikipedia:** выгрузите таблицу в CSV и переименуйте колонки
@@ -72,7 +72,10 @@
   (<http://www.footballsquads.co.uk/tou.htm>).
 - `wikipedia-tournament`: заявки с «UEFA Euro 2000 squads», `wikipedia-copa`: с «1999 Copa América
   squads»; CC BY-SA 4.0.
+- `wikipedia-match`: заявки сборной России на матчи с Францией и Украиной (отбор Евро-2000, русская
+  Википедия), CC BY-SA 4.0.
 - `wikipedia-season`: составы со страниц сезона клубов (немецкая, итальянская, английская и
-  нидерландская Википедии), CC BY-SA 4.0.
+  нидерландская Википедии) и общие страницы составов чемпионата (Россия — сезон 1999, Украина —
+  1999/2000), CC BY-SA 4.0.
 - `wikipedia`: составы по биографиям игроков (Википедии на разных языках, CC BY-SA 4.0) и по датам
   выступлений из Wikidata (CC0).

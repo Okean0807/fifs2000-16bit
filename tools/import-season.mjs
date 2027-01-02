@@ -331,7 +331,8 @@ function buildTeam(club, league, rows, findOverride, taken) {
     }
   }
   const keepers = all.filter((p) => p.position === 'GK').length;
-  const filled = all.length >= MIN_SQUAD && keepers >= MIN_KEEPERS;
+  // В состав попадают не больше трёх вратарей: лишние не в счёт минимума.
+  const filled = all.length - Math.max(0, keepers - 3) >= MIN_SQUAD && keepers >= MIN_KEEPERS;
   const summary = {
     id: club.id, name: club.name, shortName: club.shortName, countryId: club.countryId ?? league.countryId,
     leagueId: club.national ? null : league.id, tier: club.national ? null : league.tier, prestige: club.prestige, budget: club.budget,
