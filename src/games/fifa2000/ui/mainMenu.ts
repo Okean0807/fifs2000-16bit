@@ -213,7 +213,7 @@ export class MainMenu {
     for (let i = 0; i < SETTINGS_ROWS.length; i++) {
       const row = 88 + i * 46;
       ui.drawMenuItem(ctx, 76, row, 316, SETTINGS_ROWS[i], i === this.cursor);
-      if (i === 3) ui.drawSelector(ctx, 310, row, 74, settings.camera === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', i === this.cursor);
+      if (i === 3) ui.drawSelector(ctx, 310, row, 74, settings.camera === 'iso' ? 'ISO VIEW' : 'SIDE TV', i === this.cursor);
     }
     ui.drawInset(ctx, 414, 72, 200, 244);
     frame.drawCup(ctx, 490, 116);

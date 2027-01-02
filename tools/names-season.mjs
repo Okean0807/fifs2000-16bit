@@ -1,5 +1,5 @@
 /**
- * Пулы имён и фамилий для сгенерированных игроков низших лиг и клубов-представителей (сезон 1999/2000).
+ * Пулы имён и фамилий для сгенерированных игроков (низшие лиги, клубы-представители, добор в лигах вне топ-5) (сезон 1999/2000).
  * Имя и фамилия выбираются независимо; совпадения с реальными игроками базы отсекает импорт.
  */
 const pool = (first, last) => ({ first: first.split(' '), last: last.split(',') });
@@ -144,5 +144,69 @@ export const NAME_POOLS = {
   SMR: pool(
     'Alex Andrea Davide Fabio Federico Luca Marco Matteo Michele Mirco Paolo Simone Stefano Nicola',
     'Bacciocchi,Benedettini,Berardi,Bollini,Casadei,Ceccoli,Felici,Francini,Gasperoni,Gennari,Gobbi,Guerra,Marani,Mariotti,Matteoni,Michelotti,Montagna,Muccioli,Selva,Simoncini,Stolfi,Tomassoni,Toccaceli,Valentini,Vannucci,Zafferani,Zonzini,Della Valle',
+  ),
+  SCO: pool(
+    'Alan Andrew Barry Brian Colin Craig David Derek Gary Gordon Graeme Iain Jamie John Kevin Ross Scott Stuart',
+    'Aitken,Baird,Brodie,Buchan,Cairns,Cowie,Dalgleish,Docherty,Drummond,Duthie,Fyfe,Galloway,Geddes,Gilchrist,Inglis,Kinnaird,Laird,Lockhart,Mathieson,Meldrum,Nisbet,Ogilvie,Rennie,Strachan,Urquhart',
+  ),
+  RUS: pool(
+    'Aleksandr Aleksei Andrei Anton Artyom Denis Dmitri Igor Ilya Ivan Maksim Mikhail Nikolai Oleg Pavel Roman Sergei Vadim Viktor Yuri',
+    'Abramov,Belyaev,Bobrov,Bykov,Davydov,Dorofeev,Efimov,Gromov,Gusev,Isaev,Kalinin,Komarov,Konovalov,Krylov,Lazarev,Makarov,Markov,Nazarov,Nikitin,Orlov,Panov,Rodionov,Savin,Tarasov,Vlasov',
+  ),
+  UKR: pool(
+    'Andriy Anatoliy Bohdan Dmytro Ihor Ivan Maksym Mykola Oleh Oleksandr Petro Roman Serhiy Taras Vasyl Viktor Volodymyr Yuriy',
+    'Bondar,Boyko,Dudka,Hnatyuk,Horbenko,Hrytsenko,Ivanenko,Kolomiets,Kovalchuk,Kravets,Lysenko,Marchenko,Melnyk,Moroz,Panasyuk,Petrenko,Ponomarenko,Savchuk,Tkachenko,Zinchenko',
+  ),
+  TUR: pool(
+    'Ahmet Ali Bülent Emre Erkan Fatih Gökhan Hakan Hasan İbrahim Mehmet Murat Mustafa Okan Onur Serkan Tolga Uğur Volkan Yusuf',
+    'Acar,Aksoy,Arslan,Aslan,Bulut,Çelik,Doğan,Erdem,Güler,Güneş,Kaplan,Kara,Kılıç,Koç,Kurt,Özdemir,Özkan,Polat,Şahin,Tekin,Turan,Yavuz,Yıldırım,Yılmaz',
+  ),
+  GRC: pool(
+    'Alexandros Andreas Christos Dimitris Giannis Giorgos Ilias Kostas Manolis Michalis Nikos Panagiotis Petros Stelios Thanasis Vasilis',
+    'Alexiou,Anagnostou,Christodoulou,Dimou,Fotiadis,Georgiou,Ioannidis,Kalogiros,Karagiannis,Katsaros,Kostopoulos,Lambrou,Makris,Manolakis,Nikolaidis,Papadakis,Pappas,Petrakis,Samaras,Vlachos',
+  ),
+  BEL: pool(
+    'Bart Bert Christophe David Dieter Filip Geert Jan Kevin Koen Kristof Nicolas Olivier Peter Stijn Tom Wim Yves',
+    'Aerts,Claes,Claeys,Cools,DeSmet,Devos,Dumont,Goossens,Hermans,Lambert,Lemmens,Maes,Martens,Mertens,Michiels,Pauwels,Vandamme,Verbeke,Vermeiren,Wouters',
+  ),
+  AUT: pool(
+    'Andreas Christian Christoph Dietmar Gerald Günther Hannes Harald Jürgen Manfred Markus Martin Michael Roland Stefan Thomas Wolfgang',
+    'Aigner,Auer,Brandstätter,Eder,Fasching,Gruber,Haider,Hofer,Holzer,Lechner,Leitner,Maierhofer,Moser,Pichler,Reiter,Riegler,Schwarz,Steiner,Wallner,Wimmer,Zauner',
+  ),
+  CHE: pool(
+    'Alain Christophe Daniel Fabian Marc Marco Markus Michel Patrick Pascal Reto Roger Stefan Stéphane Thomas Urs',
+    'Ammann,Baumann,Bischof,Bühler,Favre,Fischer,Gerber,Graber,Hofmann,Huber,Imhof,Kunz,Meier,Meyer,Rochat,Rossi,Schmid,Schneider,Suter,Wyss,Zbinden',
+  ),
+  CZE: pool(
+    'David Jan Jaroslav Jiří Josef Libor Lukáš Marek Martin Michal Milan Pavel Petr Radek Roman Tomáš Václav Vladimír',
+    'Beneš,Černý,Doležal,Dvořák,Fiala,Hájek,Horák,Jelínek,Kadlec,Kolář,Král,Kratochvíl,Kučera,Marek,Němec,Novák,Pospíšil,Procházka,Sedláček,Svoboda,Urban,Veselý,Vlček,Zeman',
+  ),
+  POL: pool(
+    'Adam Andrzej Artur Dariusz Grzegorz Jacek Krzysztof Łukasz Maciej Marcin Mariusz Michał Paweł Piotr Rafał Robert Sławomir Tomasz',
+    'Adamczyk,Baran,Borkowski,Czerwiński,Dąbrowski,Duda,Górski,Jabłoński,Kaczmarek,Kamiński,Kozłowski,Krawczyk,Kubiak,Lewandowski,Mazur,Michalak,Nowak,Pawlak,Piotrowski,Sadowski,Sikora,Szymański,Wójcik,Zalewski',
+  ),
+  HRV: pool(
+    'Ante Damir Darko Davor Dino Goran Igor Ivan Josip Krunoslav Marijan Mario Marko Mislav Nikola Renato Tomislav Zoran',
+    'Babić,Barić,Bilić,Blažević,Brkić,Grgić,Horvat,Jurić,Knežević,Kovačević,Lovrić,Marić,Matić,Pavić,Perković,Radić,Šarić,Tomić,Vidović,Vuković',
+  ),
+  YUG: pool(
+    'Aleksandar Bojan Branko Darko Dejan Dragan Goran Igor Ivan Marko Milan Miloš Nebojša Nenad Nikola Predrag Saša Vladimir Zoran',
+    'Antić,Bogdanović,Đorđević,Đurić,Gavrilović,Ilić,Janković,Jovanović,Lazić,Marković,Milošević,Mitrović,Nikolić,Pavlović,Petrović,Ristić,Simić,Stanković,Stojanović,Todorović',
+  ),
+  ROU: pool(
+    'Adrian Alexandru Bogdan Ciprian Claudiu Cosmin Cristian Daniel Florin Gabriel George Ionuț Laurențiu Marius Mihai Răzvan Sorin Vasile',
+    'Albu,Barbu,Ciobanu,Constantin,Cristea,Dobre,Dumitru,Enache,Florea,Georgescu,Ionescu,Lazăr,Manea,Marin,Moldovan,Munteanu,Nistor,Oprea,Popa,Stan,Tudor,Voicu',
+  ),
+  SWE: pool(
+    'Anders Andreas Christian Daniel Fredrik Henrik Johan Jonas Magnus Marcus Mattias Mikael Niklas Patrik Peter Stefan Tobias',
+    'Berglund,Björklund,Eklund,Forsberg,Hedlund,Holmberg,Isaksson,Jansson,Lindberg,Lindgren,Lindström,Lundqvist,Mattsson,Nordin,Nyström,Sandberg,Sjöberg,Söderström,Wallin,Öberg',
+  ),
+  NOR: pool(
+    'Anders Bjørn Christian Eirik Espen Frode Geir Håvard Jan Jørgen Kjetil Lars Morten Øyvind Petter Roger Stian Tore Trond',
+    'Aas,Bakken,Brekke,Dahl,Eide,Fossum,Haugen,Hauge,Holm,Lie,Lunde,Moen,Myklebust,Nygård,Ruud,Sandvik,Solheim,Strømme,Tangen,Vik',
+  ),
+  DNK: pool(
+    'Anders Brian Christian Claus Henrik Jacob Jan Jeppe Jesper Kenneth Lars Mads Martin Michael Morten Peter Søren Thomas',
+    'Andreasen,Bruun,Christiansen,Dahl,Frandsen,Friis,Holm,Iversen,Jepsen,Kjær,Kristensen,Lauridsen,Mikkelsen,Mogensen,Overgaard,Poulsen,Ravn,Skov,Thomsen,Vestergaard',
   ),
 };

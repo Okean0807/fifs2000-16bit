@@ -11,12 +11,16 @@ export const MIN_SQUAD = 16;
 export const MAX_SQUAD = 22;
 export const MIN_KEEPERS = 2;
 /**
- * Наибольшая доля сгенерированных игроков в составе по тиру лиги. Высшие лиги и сборные
- * (`null`) — только исторические игроки.
+ * Доля сгенерированных игроков в клубе. Высшие лиги топ-5 и сборные (`null`) — только настоящие игроки.
+ * Остальные высшие лиги добирают недостающих до четверти заявки, вторые лиги — до половины,
+ * третьи лиги и клубы-представители (`continental_rep`) могут быть расчётными целиком.
  */
-export const FICTIONAL_LIMIT = { 1: 0, 2: 0.5, 3: 1 };
-/** Клубы-представители (`continental_rep`) целиком расчётные; остальные лиги — по тиру. */
-export const fictionalLimit = (league) => (league?.kind === 'continental_rep' ? 1 : FICTIONAL_LIMIT[league?.tier] ?? 0);
+export const TOP5_LEAGUES = new Set(['en_t1', 'es_t1', 'it_t1', 'de_t1', 'fr_t1']);
+export const FICTIONAL_LIMIT = { 1: 0.25, 2: 0.5, 3: 1 };
+export const fictionalLimit = (league) => {
+  if (!league || TOP5_LEAGUES.has(league.id)) return 0;
+  return league.kind === 'continental_rep' ? 1 : FICTIONAL_LIMIT[league.tier] ?? 0;
+};
 /** Малые страны играют слабее высших лиг своего тира. */
 export const strengthTier = (league) => (league?.kind === 'continental_rep' ? 2 : league.tier);
 /** Тот же порог, что `KIT_CLASH` в `src/games/fifa2000/data/kits.ts`. */

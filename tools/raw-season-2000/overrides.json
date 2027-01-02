@@ -1836,5 +1836,192 @@
  },
  "ch_luzern:Alexander Frei": {
   "rating": 72
+ },
+ "cz_sparta:Tomáš Rosický": {
+  "rating": 80,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "cz_sparta:Vratislav Lokvenc": {
+  "rating": 77,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "cz_sparta:Horst Siegl": {
+  "rating": 75,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "cz_ostrava:Milan Baroš": {
+  "rating": 72,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "cz_ostrava:Marek Jankulovski": {
+  "rating": 76,
+  "traits": [
+   "engine",
+   "leftFooted"
+  ]
+ },
+ "pl_polonia:Emmanuel Olisadebe": {
+  "rating": 76,
+  "traits": [
+   "speedster",
+   "poacher"
+  ]
+ },
+ "pl_wisla:Tomasz Frankowski": {
+  "rating": 75,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "pl_wisla:Maciej Żurawski": {
+  "rating": 74,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "pl_legia:Marek Citko": {
+  "rating": 71,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "hr_hajduk:Stipe Pletikosa": {
+  "rating": 76
+ },
+ "hr_dinamo:Tomo Šokota": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "hr_dinamo:Robert Prosinečki": {
+  "rating": 81,
+  "traits": [
+   "playmaker",
+   "freeKick"
+  ]
+ },
+ "yu_partizan:Mateja Kežman": {
+  "rating": 79,
+  "traits": [
+   "poacher",
+   "speedster"
+  ]
+ },
+ "yu_partizan:Saša Ilić": {
+  "rating": 75,
+  "traits": [
+   "playmaker"
+  ]
+ },
+ "yu_partizan:Mladen Krstajić": {
+  "rating": 75,
+  "traits": [
+   "leftFooted"
+  ]
+ },
+ "yu_crvena_zvezda:Miodrag Pantelić": {
+  "rating": 73,
+  "traits": [
+   "engine"
+  ]
+ },
+ "yu_crvena_zvezda:Goran Drulić": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "ro_dinamo:Ioan Lupescu": {
+  "rating": 76,
+  "traits": [
+   "playmaker",
+   "captain"
+  ]
+ },
+ "ro_dinamo:Adrian Mihalcea": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "ro_steaua:Ionel Dănciulescu": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "se_malmo:Zlatan Ibrahimović": {
+  "rating": 73
+ },
+ "se_aik:Andreas Andersson": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "no_rosenborg:John Carew": {
+  "rating": 78,
+  "traits": [
+   "power_shot",
+   "poacher"
+  ]
+ },
+ "no_rosenborg:Roar Strand": {
+  "rating": 73,
+  "traits": [
+   "engine"
+  ]
+ },
+ "no_rosenborg:Bent Skammelsrud": {
+  "rating": 75,
+  "traits": [
+   "captain",
+   "freeKick"
+  ]
+ },
+ "no_rosenborg:Jan-Derek Sørensen": {
+  "rating": 75,
+  "traits": [
+   "speedster"
+  ]
+ },
+ "no_rosenborg:Erik Hoftun": {
+  "rating": 73
+ },
+ "no_brann:Thorstein Helstad": {
+  "rating": 73,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "dk_brondby:Ruben Bagger": {
+  "rating": 73
+ },
+ "se_orgryte:Marcus Allbäck": {
+  "rating": 75,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "pl_legia:Mariusz Śrutwa": {
+  "rating": 71,
+  "traits": [
+   "poacher"
+  ]
+ },
+ "hr_rijeka:Boško Balaban": {
+  "rating": 74,
+  "traits": [
+   "speedster"
+  ]
  }
 }

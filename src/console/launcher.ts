@@ -149,7 +149,15 @@ export class Launcher {
       ui.drawPanel(ctx, x, CARD_Y, CARD_W, CARD_H);
       paintCover(ctx, slot.emblem ?? 'ball', x + 11, CARD_Y + 11, CARD_W - 22, COVER_H);
       const center = x + CARD_W / 2;
-      (soon ? ice : logo).drawCentered(ctx, slot.title, center, CARD_Y + 20);
+      // Длинное название не помещается в картридж: переносим после первого слова.
+      const font = soon ? ice : logo;
+      const space = slot.title.indexOf(' ');
+      if (space > 0 && font.width(slot.title) > CARD_W - 16) {
+        font.drawCentered(ctx, slot.title.slice(0, space), center, CARD_Y + 18);
+        font.drawCentered(ctx, slot.title.slice(space + 1), center, CARD_Y + 45);
+      } else {
+        font.drawCentered(ctx, slot.title, center, CARD_Y + 20);
+      }
       (soon ? ui.dim : ui.gold).drawCentered(ctx, slot.subtitle, center, CARD_Y + 170);
       if (soon) {
         glossCapsule(ctx, center - 60, CARD_Y + 46, 120, 20, '#ffd0c0', '#e4565a', '#7c161c');

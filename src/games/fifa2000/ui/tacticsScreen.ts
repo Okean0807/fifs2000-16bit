@@ -167,7 +167,7 @@ export class TacticsScreen {
       const y = 90 + i * 40;
       const selected = this.cursor === i;
       ui.drawMenuItem(ctx, panel + 8, y - 4, 202, i === R_FORMATION ? 'FORMATION' : 'CAMERA', selected);
-      const value = i === R_FORMATION ? m.teams[team].formation : camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV';
+      const value = i === R_FORMATION ? m.teams[team].formation : camera.mode === 'iso' ? 'ISO VIEW' : 'SIDE TV';
       ui.drawSelector(ctx, panel + 109, y + 17, 80, value, selected);
     }
     const { kits } = m.request;

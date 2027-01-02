@@ -54,7 +54,7 @@ interface Run {
 /** Картридж №1: титул → меню → выбор команд → матч. */
 export class Fifa2000 implements GameCartridge {
   readonly id = 'fifa2000';
-  readonly title = 'FIFA 2000';
+  readonly title = 'WORLD FOOTBALL 2000';
   readonly subtitle = 'SEASON 1999/2000';
   readonly emblem = 'ball';
 

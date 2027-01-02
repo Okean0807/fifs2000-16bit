@@ -254,7 +254,7 @@ export class Hud {
   private status(ctx: CanvasRenderingContext2D, camera: Camera, fps: number): void {
     ctx.fillStyle = PANEL;
     ctx.fillRect(VIEW_W - 92, 10, 82, 26);
-    this.yellow.draw(ctx, camera.mode === 'iso' ? 'ISO FIFA 98' : 'SIDE TV', VIEW_W - 87, 14);
+    this.yellow.draw(ctx, camera.mode === 'iso' ? 'ISO VIEW' : 'SIDE TV', VIEW_W - 87, 14);
     this.white.draw(ctx, 'FPS', VIEW_W - 87, 25);
     this.white.drawInt(ctx, fps, VIEW_W - 63, 25);
   }

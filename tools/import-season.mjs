@@ -218,8 +218,8 @@ const LINE_MIN = { GK: 2, DF: 4, MF: 4, FW: 2 };
 /** Сгенерированный игрок слабее среднего реального своего клуба. */
 const GENERATED_PENALTY = 4;
 
-/** Каких амплуа не хватает: сперва минимум по линиям, потом добор заявки до `GENERATED_SQUAD`. */
-function shortage(players) {
+/** Каких амплуа не хватает: сперва минимум по линиям, потом добор заявки до `target`. */
+function shortage(players, target) {
   const have = { GK: 0, DF: 0, MF: 0, FW: 0 };
   for (const p of players) have[p.position]++;
   const need = [];
@@ -228,7 +228,8 @@ function shortage(players) {
     need.push(position);
   };
   for (const [position, min] of Object.entries(LINE_MIN)) while (have[position] < min) add(position);
-  while (players.length + need.length < GENERATED_SQUAD) {
+  // Третий и следующие вратари сверх трёх в минимум заявки не идут.
+  while (players.length + need.length - Math.max(0, have.GK - 3) < target) {
     const gap = (position) => have[position] / LINE_TARGET[position];
     add(['DF', 'MF', 'FW', 'GK'].reduce((best, position) => (gap(position) < gap(best) ? position : best)));
   }
@@ -324,10 +325,14 @@ function buildTeam(club, league, rows, findOverride, taken) {
   const found = all.length;
   const limit = fictionalLimit(league);
   if (limit > 0) {
-    const need = shortage(all);
-    // Если даже после добора доля выдуманных выше лимита, клуб ждёт настоящих игроков.
-    if (need.length && need.length <= limit * (found + need.length)) {
-      all.push(...generate(club, league, need, taken));
+    // Сначала полная заявка, а если лимит не позволяет, то минимальная.
+    for (const target of [GENERATED_SQUAD, MIN_SQUAD]) {
+      const need = shortage(all, target);
+      if (need.length && need.length <= limit * (found + need.length)) {
+        all.push(...generate(club, league, need, taken));
+        break;
+      }
+      if (!need.length) break;
     }
   }
   const keepers = all.filter((p) => p.position === 'GK').length;

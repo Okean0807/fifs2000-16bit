@@ -1,5 +1,5 @@
 /**
- * Фирменное оформление экранов FIFA 2000: волнистая шапка, белая лента с надписью слева и
+ * Фирменное оформление экранов футбольного картриджа: волнистая шапка, белая лента с надписью слева и
  * центральное окно с разметкой поля. Всё пререндерено в холсты картриджа.
  */
 import type { BufferPool } from '../../../console/buffer';
@@ -200,11 +200,11 @@ export class MenuFrame {
     ctx.restore();
 
     // Надпись по ленте снизу вверх.
-    const logo = this.pool.create(150, 34);
+    const logo = this.pool.create(260, 34);
     const text = new SportFont(25, '#3a62d8', '#d02430', true);
-    text.drawCentered(logo.ctx, 'FIFA 2000', 75, 8);
+    text.drawCentered(logo.ctx, 'WORLD FOOTBALL', 130, 8);
     ctx.save();
-    ctx.translate(4, 268);
+    ctx.translate(4, 323);
     ctx.rotate(-Math.PI / 2);
     ctx.drawImage(logo.canvas, 0, 0);
     ctx.restore();

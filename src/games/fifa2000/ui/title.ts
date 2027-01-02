@@ -103,7 +103,9 @@ function paint(pool: BufferPool): HTMLCanvasElement {
   ctx.strokeStyle = 'rgba(255,255,255,0.5)';
   ctx.stroke();
 
-  new SportFont(64, '#ffffff', '#9fb6cc', true).drawCentered(ctx, 'FIFA 2000', VIEW_W / 2 + 30, 88);
+  const name = new SportFont(48, '#ffffff', '#9fb6cc', true);
+  name.drawCentered(ctx, 'WORLD', VIEW_W / 2 + 30, 70);
+  name.drawCentered(ctx, 'FOOTBALL 2000', VIEW_W / 2 + 30, 110);
   paintBall(ctx, 62, 82, 74);
   fillRounded(ctx, 228, 150, 216, 28, 14, 'rgba(3,8,14,0.8)');
   new SportFont(17, '#ffe58a', '#eaae24', true).drawCentered(ctx, 'SEASON 1999/2000', 336, 158);
