@@ -1,0 +1,68 @@
+[
+ {
+  "id": "fro_hb_torshavn",
+  "name": "HB Torshavn",
+  "shortName": "HB",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#16181e",
+   "#16181e",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fro_ki_klaksvik",
+  "name": "KI Klaksvik",
+  "shortName": "KI",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "fro_b36",
+  "name": "B36 Torshavn",
+  "shortName": "B36",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ }
+]

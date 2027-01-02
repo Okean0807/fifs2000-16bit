@@ -1,0 +1,266 @@
+[
+ {
+  "id": "hr_dinamo",
+  "name": "Croatia Zagreb",
+  "shortName": "CRO",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "3-5-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_hajduk",
+  "name": "Hajduk Split",
+  "shortName": "HAJ",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "hr_osijek",
+  "name": "Osijek",
+  "shortName": "OSI",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_rijeka",
+  "name": "Rijeka",
+  "shortName": "RIJ",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "hr_slaven",
+  "name": "Slaven Belupo",
+  "shortName": "SLB",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "hr_cibalia",
+  "name": "Cibalia",
+  "shortName": "CIB",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_varteks",
+  "name": "Varteks",
+  "shortName": "VTK",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_nk_zagreb",
+  "name": "NK Zagreb",
+  "shortName": "ZAG",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "hr_sibenik",
+  "name": "Šibenik",
+  "shortName": "SIB",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#16181e",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_dragovoljac",
+  "name": "Hrvatski Dragovoljac",
+  "shortName": "HRD",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_istra",
+  "name": "Istra Pula",
+  "shortName": "IST",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f8d000",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hr_vukovar",
+  "name": "Vukovar '91",
+  "shortName": "VUK",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

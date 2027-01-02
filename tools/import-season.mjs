@@ -4,7 +4,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import {
-  FICTIONAL_LIMIT, FORMATIONS, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, STAT_KEYS,
+  fictionalLimit, strengthTier, FORMATIONS, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, STAT_KEYS,
 } from './lib-season.mjs';
 import { NAME_POOLS } from './names-season.mjs';
 
@@ -311,7 +311,7 @@ function buildTeam(club, league, rows, findOverride, taken) {
     const goals = row.goals === '' ? null : Number(row.goals);
     const stats = calibrate(
       `${club.id}:${row.name}`, position, year === null ? null : SEASON_YEAR - year,
-      league.tier, club.prestige, apps, goals, Number(row.number) || 0, override,
+      strengthTier(league), club.prestige, apps, goals, Number(row.number) || 0, override,
     );
     // Низкий номер — слабый признак основы, когда статистики игр нет.
     const number = Number(row.number) || 0;
@@ -322,7 +322,7 @@ function buildTeam(club, league, rows, findOverride, taken) {
   }
   const all = [...byName.values()];
   const found = all.length;
-  const limit = FICTIONAL_LIMIT[league.tier];
+  const limit = fictionalLimit(league);
   if (limit > 0) {
     const need = shortage(all);
     // Если даже после добора доля выдуманных выше лимита, клуб ждёт настоящих игроков.

@@ -1,0 +1,354 @@
+[
+ {
+  "id": "pl_polonia",
+  "name": "Polonia Warsaw",
+  "shortName": "PWA",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_wisla",
+  "name": "Wisła Kraków",
+  "shortName": "WIS",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_ruch",
+  "name": "Ruch Chorzów",
+  "shortName": "RCH",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_legia",
+  "name": "Legia Warsaw",
+  "shortName": "LEG",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "pl_zaglebie",
+  "name": "Zagłębie Lubin",
+  "shortName": "ZAG",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f07810",
+   "#f07810",
+   "#f4f4f4",
+   "#f07810"
+  ],
+  "away": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#148038",
+   "#148038"
+  ]
+ },
+ {
+  "id": "pl_amica",
+  "name": "Amica Wronki",
+  "shortName": "AMI",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_widzew",
+  "name": "Widzew Łódź",
+  "shortName": "WID",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_stomil",
+  "name": "Stomil Olsztyn",
+  "shortName": "STO",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "pl_odra",
+  "name": "Odra Wodzisław",
+  "shortName": "ODR",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#d01828",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_radzionkow",
+  "name": "Ruch Radzionków",
+  "shortName": "RAD",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_dyskobolia",
+  "name": "Dyskobolia Grodzisk",
+  "shortName": "DYS",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_plock",
+  "name": "Wisła Płock",
+  "shortName": "PLO",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_pogon",
+  "name": "Pogoń Szczecin",
+  "shortName": "POG",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#102a60",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "pl_gornik",
+  "name": "Górnik Zabrze",
+  "shortName": "GOR",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "pl_lks",
+  "name": "ŁKS Łódź",
+  "shortName": "LKS",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "pl_lech",
+  "name": "Lech Poznań",
+  "shortName": "LPO",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

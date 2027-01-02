@@ -1,0 +1,46 @@
+[
+ {
+  "id": "and_principat",
+  "name": "Principat",
+  "shortName": "PRI",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f8d000",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "and_sant_julia",
+  "name": "Sant Julia",
+  "shortName": "SJU",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#7c1c3c",
+   "#7c1c3c",
+   "#f4f4f4",
+   "#7c1c3c"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

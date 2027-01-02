@@ -1,0 +1,24 @@
+[
+ {
+  "id": "lie_vaduz",
+  "name": "Vaduz",
+  "shortName": "VAD",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

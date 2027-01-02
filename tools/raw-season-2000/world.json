@@ -2,7 +2,7 @@
  "season": "1999/2000",
  "credits": [
   "Club squads: Source of Material is http://www.footballsquads.com . Material: © FootballSquads.com, 1999 - , All Rights Reserved. Non-commercial use only.",
-  "National squads (UEFA Euro 2000, 1999 Copa América, Russia's 1999 Euro qualifiers), 1999/2000 club squads of the Russian, Ukrainian, Turkish, Greek, Belgian, Austrian, Swiss, Dutch and Portuguese top divisions and of the Spanish, Italian, French and German lower divisions: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
+  "National squads (UEFA Euro 2000, 1999 Copa América, Russia's 1999 Euro qualifiers), 1999/2000 club squads of the Russian, Ukrainian, Czech, Polish, Croatian, Yugoslav, Romanian, Swedish, Norwegian, Danish, Turkish, Greek, Belgian, Austrian, Swiss, Dutch and Portuguese top divisions and of the Spanish, Italian, French and German lower divisions: Wikipedia contributors (CC BY-SA 4.0) and Wikidata (CC0)."
  ],
  "confederations": [
   {
@@ -315,7 +315,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "hu_t1",
-    "hu_t2"
+    "hu_t2",
+    "hun_rep"
    ],
    "cupId": "hu_cup",
    "nationalTeamId": "nt_hun"
@@ -326,7 +327,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "bg_t1",
-    "bg_t2"
+    "bg_t2",
+    "bgr_rep"
    ],
    "cupId": "bg_cup",
    "nationalTeamId": "nt_bgr"
@@ -337,7 +339,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "sk_t1",
-    "sk_t2"
+    "sk_t2",
+    "svk_rep"
    ],
    "cupId": "sk_cup",
    "nationalTeamId": "nt_svk"
@@ -348,7 +351,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "si_t1",
-    "si_t2"
+    "si_t2",
+    "svn_rep"
    ],
    "cupId": "si_cup",
    "nationalTeamId": "nt_svn"
@@ -359,7 +363,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "il_t1",
-    "il_t2"
+    "il_t2",
+    "isr_rep"
    ],
    "cupId": "il_cup",
    "nationalTeamId": "nt_isr"
@@ -370,7 +375,8 @@
    "confederation": "UEFA",
    "leagueIds": [
     "ie_t1",
-    "ie_t2"
+    "ie_t2",
+    "irl_rep"
    ],
    "cupId": "ie_cup",
    "nationalTeamId": "nt_irl"
@@ -564,7 +570,9 @@
    "id": "WAL",
    "name": "Wales",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "wal_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_wal"
   },
@@ -572,7 +580,9 @@
    "id": "NIR",
    "name": "Northern Ireland",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "nir_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_nir"
   },
@@ -580,7 +590,9 @@
    "id": "FIN",
    "name": "Finland",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "fin_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_fin"
   },
@@ -588,7 +600,9 @@
    "id": "ISL",
    "name": "Iceland",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "isl_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_isl"
   },
@@ -596,7 +610,9 @@
    "id": "BIH",
    "name": "Bosnia and Herzegovina",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "bih_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_bih"
   },
@@ -604,7 +620,9 @@
    "id": "MKD",
    "name": "FYR Macedonia",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "mkd_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_mkd"
   },
@@ -612,7 +630,9 @@
    "id": "BLR",
    "name": "Belarus",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "blr_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_blr"
   },
@@ -620,7 +640,9 @@
    "id": "GEO",
    "name": "Georgia",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "geo_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_geo"
   },
@@ -628,7 +650,9 @@
    "id": "LVA",
    "name": "Latvia",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "lva_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_lva"
   },
@@ -636,7 +660,9 @@
    "id": "LTU",
    "name": "Lithuania",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "ltu_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_ltu"
   },
@@ -644,7 +670,9 @@
    "id": "EST",
    "name": "Estonia",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "est_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_est"
   },
@@ -652,7 +680,9 @@
    "id": "CYP",
    "name": "Cyprus",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "cyp_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_cyp"
   },
@@ -660,7 +690,9 @@
    "id": "ALB",
    "name": "Albania",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "alb_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_alb"
   },
@@ -668,7 +700,9 @@
    "id": "ARM",
    "name": "Armenia",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "arm_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_arm"
   },
@@ -676,7 +710,9 @@
    "id": "AZE",
    "name": "Azerbaijan",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "aze_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_aze"
   },
@@ -684,7 +720,9 @@
    "id": "MDA",
    "name": "Moldova",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "mda_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_mda"
   },
@@ -692,7 +730,9 @@
    "id": "LUX",
    "name": "Luxembourg",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "lux_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_lux"
   },
@@ -700,7 +740,9 @@
    "id": "MLT",
    "name": "Malta",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "mlt_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_mlt"
   },
@@ -708,7 +750,9 @@
    "id": "FRO",
    "name": "Faroe Islands",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "fro_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_fro"
   },
@@ -716,7 +760,9 @@
    "id": "LIE",
    "name": "Liechtenstein",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "lie_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_lie"
   },
@@ -724,7 +770,9 @@
    "id": "AND",
    "name": "Andorra",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "and_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_and"
   },
@@ -732,7 +780,9 @@
    "id": "SMR",
    "name": "San Marino",
    "confederation": "UEFA",
-   "leagueIds": [],
+   "leagueIds": [
+    "smr_rep"
+   ],
    "cupId": null,
    "nationalTeamId": "nt_smr"
   },
@@ -2174,11 +2224,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "cz_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 3
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2212,11 +2275,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "pl_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 3
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2250,11 +2326,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "hr_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2288,11 +2377,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 5,
     "playoff": 0,
     "targetLeagueId": "yu_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 1
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2326,11 +2428,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 4,
     "playoff": 0,
     "targetLeagueId": "ro_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2383,15 +2498,28 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 2,
+    "playoff": 2,
     "targetLeagueId": null,
     "regionalTargets": [
      "se_t2_norra",
      "se_t2_sodra"
     ]
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 4
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2446,11 +2574,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
-    "playoff": 0,
+    "direct": 2,
+    "playoff": 1,
     "targetLeagueId": "no_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 1
+    },
+    {
+     "competition": "uefaCup",
+     "places": 3
+    },
+    {
+     "competition": "intertoto",
+     "places": 1
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -2503,11 +2644,24 @@
     "targetLeagueId": null
    },
    "relegation": {
-    "direct": 0,
+    "direct": 2,
     "playoff": 0,
     "targetLeagueId": "dk_t2"
    },
-   "continentalSlots": [],
+   "continentalSlots": [
+    {
+     "competition": "championsLeague",
+     "places": 2
+    },
+    {
+     "competition": "uefaCup",
+     "places": 2
+    },
+    {
+     "competition": "intertoto",
+     "places": 2
+    }
+   ],
    "rosterStatus": "pending_import"
   },
   {
@@ -3420,6 +3574,566 @@
     }
    ],
    "rosterStatus": "pending_import"
+  },
+  {
+   "id": "hun_rep",
+   "countryId": "HUN",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "bgr_rep",
+   "countryId": "BGR",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "svk_rep",
+   "countryId": "SVK",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "svn_rep",
+   "countryId": "SVN",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "isr_rep",
+   "countryId": "ISR",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "irl_rep",
+   "countryId": "IRL",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "wal_rep",
+   "countryId": "WAL",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "nir_rep",
+   "countryId": "NIR",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "fin_rep",
+   "countryId": "FIN",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "isl_rep",
+   "countryId": "ISL",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "bih_rep",
+   "countryId": "BIH",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "mkd_rep",
+   "countryId": "MKD",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "blr_rep",
+   "countryId": "BLR",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "geo_rep",
+   "countryId": "GEO",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "lva_rep",
+   "countryId": "LVA",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "ltu_rep",
+   "countryId": "LTU",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "est_rep",
+   "countryId": "EST",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "cyp_rep",
+   "countryId": "CYP",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "alb_rep",
+   "countryId": "ALB",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "arm_rep",
+   "countryId": "ARM",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "aze_rep",
+   "countryId": "AZE",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "mda_rep",
+   "countryId": "MDA",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "lux_rep",
+   "countryId": "LUX",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "mlt_rep",
+   "countryId": "MLT",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "fro_rep",
+   "countryId": "FRO",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 3,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "lie_rep",
+   "countryId": "LIE",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 1,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "and_rep",
+   "countryId": "AND",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 2,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
+  },
+  {
+   "id": "smr_rep",
+   "countryId": "SMR",
+   "name": "European Clubs",
+   "tier": 1,
+   "kind": "continental_rep",
+   "teamCount": 2,
+   "promotion": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "relegation": {
+    "direct": 0,
+    "playoff": 0,
+    "targetLeagueId": null
+   },
+   "continentalSlots": [],
+   "rosterStatus": "partial"
   }
  ],
  "nationalTeams": [

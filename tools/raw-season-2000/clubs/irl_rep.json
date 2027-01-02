@@ -1,0 +1,68 @@
+[
+ {
+  "id": "irl_st_patricks",
+  "name": "St Patrick's Athletic",
+  "shortName": "SPA",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "hoops",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "irl_cork_city",
+  "name": "Cork City",
+  "shortName": "COR",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "irl_shelbourne",
+  "name": "Shelbourne",
+  "shortName": "SHE",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ }
+]

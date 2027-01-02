@@ -1,0 +1,68 @@
+[
+ {
+  "id": "isl_ibv",
+  "name": "IBV",
+  "shortName": "IBV",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#16181e",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "isl_kr",
+  "name": "KR Reykjavik",
+  "shortName": "KR",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "isl_ia",
+  "name": "IA Akranes",
+  "shortName": "IA",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

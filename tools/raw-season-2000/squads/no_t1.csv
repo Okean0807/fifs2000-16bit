@@ -1,0 +1,190 @@
+team_id,number,name,position,birth_date,nationality,apps,goals,source
+no_bodo,,Thor Mikalsen,MF,1973-07-12,NOR,23,1,wikipedia
+no_bodo,,Cato André Hansen,DF,1972-11-28,NOR,33,2,wikipedia
+no_bodo,,Bengt Sæternes,FW,1975-01-01,NOR,28,15,wikipedia
+no_bodo,,André Hanssen,MF,1981-01-31,NOR,47,3,wikipedia
+no_bodo,,Tom Kåre Staurvik,MF,1970-02-13,NOR,18,4,wikipedia
+no_bodo,,Helge Aune,DF,1973-09-06,NOR,9,1,wikipedia
+no_bodo,,Thomas Breivik,DF,1977-03-01,NOR,12,0,wikipedia
+no_bodo,,Tommy Bergersen,MF,1972-10-16,NOR,20,8,wikipedia
+no_bodo,,Tor Egil Horn,GK,1976-01-04,NOR,,,wikipedia
+no_bodo,,Trond Fredrik Ludvigsen,FW,1982-06-22,NOR,29,12,wikipedia
+no_bodo,,Aasmund Bjørkan,MF,1973-07-03,NOR,19,4,wikipedia
+no_bodo,,Andreas Evjen,DF,1969-05-25,NOR,21,0,wikipedia
+no_bodo,,Arild Berg,MF,1975-07-17,NOR,16,4,wikipedia
+no_bodo,,Christian Berg,MF,1978-05-17,NOR,24,2,wikipedia
+no_bodo,,Christian Steen,DF,1977-07-02,NOR,25,0,wikipedia
+no_bodo,,Clas André Guttulsrød,GK,1971-09-04,NOR,22,0,wikipedia
+no_bodo,,Eivind Eriksen,FW,1973-02-28,NOR,32,4,wikipedia
+no_brann,,Thorstein Helstad,FW,1977-04-28,NOR,25,14,wikipedia
+no_brann,,Svante Samuelsson,MF,1972-09-04,SWE,29,2,wikipedia
+no_brann,,Geirmund Brendesæter,DF,1970-03-22,NOR,35,1,wikipedia
+no_brann,,Egil Ulfstein,DF,1971-10-01,NOR,23,1,wikipedia
+no_brann,,Magnus Kihlstedt,GK,1972-02-29,SWE,26,0,wikipedia
+no_brann,,Erlend Hanstveit,DF,1981-01-28,NOR,50,2,wikipedia
+no_brann,,Harri Ylönen,DF,1972-12-21,FIN,34,1,wikipedia
+no_brann,,Azar Karadas,FW,1981-08-09,NOR,17,4,wikipedia
+no_brann,,Per-Ove Ludvigsen,DF,1966-05-20,NOR,16,13,wikipedia
+no_brann,,Roy Wassberg,DF,1970-09-28,NOR,29,1,wikipedia
+no_brann,,Alex Valencia,MF,1979-09-22,NOR,20,2,wikipedia
+no_brann,,Mons Ivar Mjelde,FW,1967-11-17,NOR,19,10,wikipedia
+no_brann,,Raymond Kvisvik,MF,1974-11-08,NOR,23,7,wikipedia
+no_brann,,Arne Vidar Moen,DF,1971-11-17,NOR,26,2,wikipedia
+no_brann,,Stefan Paldan,DF,1971-10-27,SWE,20,1,wikipedia
+no_kongsvinger,,Steinar Dagur Adolfsson,DF,1970-01-25,ISL,17,1,wikipedia
+no_kongsvinger,,Vidar Evensen,DF,1971-07-13,NOR,31,2,wikipedia
+no_kongsvinger,,Jørn Karlsrud,MF,1965-12-10,NOR,23,3,wikipedia
+no_kongsvinger,,Marius Gullerud,MF,1977-02-20,NOR,28,6,wikipedia
+no_kongsvinger,,Ole Arvid Langnes,GK,1971-07-16,NOR,23,0,wikipedia
+no_kongsvinger,,Ole Einar Martinsen,DF,1967-03-11,NOR,24,2,wikipedia
+no_kongsvinger,,Rune Buer Johansen,MF,1973-09-04,NOR,31,5,wikipedia
+no_kongsvinger,,Abdul Karim Ahmed,DF,1980-02-05,GHA,24,1,wikipedia
+no_kongsvinger,,Caleb Francis,MF,1968-02-08,NOR,34,5,wikipedia
+no_kongsvinger,,Espen Nystuen,DF,1981-12-19,NOR,27,4,wikipedia
+no_kongsvinger,,Harald Stormoen,MF,1980-10-06,NOR,47,4,wikipedia
+no_lillestrom,,Tommy Berntsen,DF,1973-12-18,NOR,36,8,wikipedia
+no_lillestrom,,Torgeir Bjarmann,DF,1968-06-24,NOR,22,3,wikipedia
+no_lillestrom,,Rúnar Kristinsson,MF,1969-09-05,ISL,24,5,wikipedia
+no_lillestrom,,Emile Baron,GK,1979-06-17,ZAF,38,0,wikipedia
+no_lillestrom,,Kjetil Nilsen,MF,1975-02-19,NOR,14,0,wikipedia
+no_lillestrom,,Olav Zanetti,DF,1976-04-29,NOR,,,wikipedia
+no_lillestrom,,Arild Sundgot,FW,1978-04-17,NOR,62,22,wikipedia
+no_lillestrom,,Torjus Hansén,DF,1973-10-29,NOR,22,1,wikipedia
+no_lillestrom,,Magnus Kihlberg,MF,1973-10-25,SWE,11,1,wikipedia
+no_lillestrom,,Espen Søgård,MF,1979-10-10,NOR,56,2,wikipedia
+no_lillestrom,,Pål Strand,MF,1976-03-09,NOR,63,5,wikipedia
+no_lillestrom,,Sveinung Fjeldstad,FW,1978-08-26,NOR,13,3,wikipedia
+no_lillestrom,,Per Magne Misund,GK,1971-05-09,NOR,8,0,wikipedia
+no_lillestrom,,Peter Werni,DF,1974-06-03,NOR,26,1,wikipedia
+no_lillestrom,,Stian Berget,MF,1977-06-02,NOR,27,2,wikipedia
+no_molde,,André Schei Lindbæk,FW,1977-11-01,NOR,19,6,wikipedia
+no_molde,,Daniel Berg Hestad,MF,1975-07-30,NOR,29,6,wikipedia
+no_molde,,Freddy dos Santos,DF,1976-10-02,NOR,32,0,wikipedia
+no_molde,,Pål Lydersen,DF,1965-09-10,NOR,20,0,wikipedia
+no_molde,,Odd Inge Olsen,MF,1969-12-28,NOR,29,8,wikipedia
+no_molde,,Knut Anders Fostervold,MF,1971-10-04,NOR,22,2,wikipedia
+no_molde,,Magne Hoseth,MF,1980-10-13,NOR,29,12,wikipedia
+no_molde,,Karl Oskar Fjørtoft,MF,1975-07-26,NOR,29,3,wikipedia
+no_molde,,Ole Bjørn Sundgot,FW,1972-03-21,NOR,13,3,wikipedia
+no_molde,,Morten Bakke,GK,1968-12-16,NOR,26,0,wikipedia
+no_molde,,Bernt Hulsker,FW,1977-09-09,NOR,38,10,wikipedia
+no_molde,,Anders Hasselgård,MF,1978-02-01,NOR,17,2,wikipedia
+no_molde,,Svein Tore Brandshaug,MF,1979-05-11,NOR,3,0,wikipedia
+no_molde,,Thomas Mork,MF,1978-06-28,NOR,37,3,wikipedia
+no_molde,,Torgeir Ruud Ramsli,DF,1979-08-04,NOR,8,0,wikipedia
+no_molde,,Trond Strande,DF,1970-11-24,NOR,,,wikipedia
+no_molde,,Petter Christian Singsaas,DF,1972-08-23,NOR,19,0,wikipedia
+no_moss,,Hans Palmquist,DF,1967-12-26,SWE,12,1,wikipedia
+no_moss,,Jerry Månsson,FW,1972-02-01,SWE,28,8,wikipedia
+no_moss,,Rune Tangen,DF,1964-12-16,NOR,28,3,wikipedia
+no_moss,,Christian G. Petersen,MF,1978-05-25,NOR,,,wikipedia
+no_moss,,Gard Kristiansen,MF,1972-05-03,NOR,31,1,wikipedia
+no_moss,,Hans Erik Ramberg,MF,1976-08-08,NOR,30,4,wikipedia
+no_moss,,Johan-Petter Winsnes,MF,1975-11-15,NOR,26,0,wikipedia
+no_moss,,Kenneth Løvlien,FW,1978-02-18,NOR,9,2,wikipedia
+no_moss,,Rino Hansen,GK,1970-03-14,NOR,22,0,wikipedia
+no_moss,,Tor Trondsen,DF,1976-09-03,NOR,28,2,wikipedia
+no_moss,,Jan Tore Ophaug,DF,1977-03-25,NOR,27,2,wikipedia
+no_moss,,Dagfinn Enerly,MF,1972-12-09,NOR,16,7,wikipedia
+no_moss,,Anders Juliussen,MF,1976-05-07,NOR,,,wikipedia
+no_moss,,Christian Johnsen,FW,1977-06-10,NOR,22,4,wikipedia
+no_odd,,Christian Flindt Bjerg,MF,1974-02-19,,51,9,wikipedia
+no_odd,,Thomas Røed,FW,1974-05-26,NOR,28,5,wikipedia
+no_odd,,Jan Frode Nornes,DF,1973-01-08,NOR,58,1,wikipedia
+no_odd,,Frode Johnsen,FW,1974-03-17,NOR,16,3,wikipedia
+no_odd,,Espen Hoff,MF,1981-11-20,NOR,51,13,wikipedia
+no_odd,,Erik Holtan,GK,1969-04-20,NOR,34,0,wikipedia
+no_odd,,Erik Pedersen,DF,1967-10-11,NOR,18,0,wikipedia
+no_odd,,Ronny Deila,DF,1975-09-21,NOR,27,2,wikipedia
+no_odd,,Morten Fevang,DF,1975-03-06,NOR,46,7,wikipedia
+no_odd,,Alexander Aas,DF,1978-09-14,NOR,24,1,wikipedia
+no_odd,,Bård Borgersen,DF,1972-05-20,NOR,30,4,wikipedia
+no_odd,,Arne Sandstø,MF,1966-10-21,NOR,,,wikipedia
+no_odd,,Anders Rambekk,DF,1976-08-17,NOR,46,1,wikipedia
+no_odd,,Sami Mahlio,MF,1972-01-12,FIN,22,1,wikipedia
+no_odd,,Tor Gunnar Johnsen,FW,1971-10-13,NOR,15,2,wikipedia
+no_rosenborg,,Roar Strand,MF,1970-02-02,NOR,32,6,wikipedia
+no_rosenborg,,John Carew,FW,1979-09-05,NOR,17,18,wikipedia
+no_rosenborg,,Jan-Derek Sørensen,FW,1971-12-28,NOR,34,10,wikipedia
+no_rosenborg,,Árni Gautur Arason,GK,1975-05-07,ISL,20,0,wikipedia
+no_rosenborg,,André Bergdølmo,DF,1971-10-13,NOR,28,1,wikipedia
+no_rosenborg,,Tor Hogne Aarøy,FW,1977-03-20,NOR,0,0,wikipedia
+no_rosenborg,,Espen Isaksen,GK,1979-01-16,NOR,0,0,wikipedia
+no_rosenborg,,Kenneth Storvik,MF,1972-02-27,NOR,2,0,wikipedia
+no_rosenborg,,Mads Skjærvold,MF,1980-01-03,NOR,3,0,wikipedia
+no_rosenborg,,Robert Boateng,MF,1974-07-03,GHA,3,0,wikipedia
+no_rosenborg,,Ole Johan Singsdal,MF,1979-05-08,NOR,1,0,wikipedia
+no_rosenborg,,Lasse Strand,DF,1974-04-03,NOR,5,0,wikipedia
+no_rosenborg,,Bent Skammelsrud,MF,1966-05-18,NOR,25,5,wikipedia
+no_rosenborg,,Bjørn Otto Bragstad,DF,1971-01-05,NOR,18,2,wikipedia
+no_rosenborg,,Bent Inge Johnsen,MF,1972-01-28,NOR,16,2,wikipedia
+no_rosenborg,,Erik Hoftun,DF,1969-03-03,NOR,35,2,wikipedia
+no_rosenborg,,Christer Basma,DF,1972-08-01,NOR,56,1,wikipedia
+no_rosenborg,,Ørjan Berg,MF,1968-08-20,NOR,41,3,wikipedia
+no_rosenborg,,Øyvind Storflor,FW,1979-12-18,NOR,6,0,wikipedia
+no_rosenborg,,Fredrik Winsnes,MF,1975-12-28,NOR,,,wikipedia
+no_rosenborg,,Jørn Jamtfall,GK,1966-07-24,NOR,,,wikipedia
+no_skeid,,André Ulla,GK,1973-04-28,NOR,21,0,wikipedia
+no_skeid,,Erik Noppi,DF,1970-03-05,NOR,,,wikipedia
+no_stabaek,,John Arvid Skistad,DF,1968-04-25,NOR,20,0,wikipedia
+no_stabaek,,Petter Belsvik,FW,1967-10-02,NOR,24,15,wikipedia
+no_stabaek,,Axel Kolle,MF,1973-01-24,NOR,27,2,wikipedia
+no_stabaek,,Anders Rotevatn,GK,1978-02-22,NOR,9,0,wikipedia
+no_stabaek,,André Flem,DF,1967-12-15,NOR,20,3,wikipedia
+no_stabaek,,Christian Holter,DF,1972-05-09,NOR,32,3,wikipedia
+no_stabaek,,Christian Michelsen,MF,1976-03-14,NOR,29,4,wikipedia
+no_stabaek,,Inge André Olsen,DF,1978-01-21,NOR,36,3,wikipedia
+no_stabaek,,David Hanssen,MF,1976-11-13,NOR,11,1,wikipedia
+no_stabaek,,Richard Ackon,MF,1978-10-10,GHA,17,1,wikipedia
+no_stabaek,,Christian Wilhelmsson,MF,1979-12-08,SWE,,,wikipedia
+no_stabaek,,Tobias Linderoth,MF,1979-04-21,FRA,23,3,wikipedia
+no_stabaek,,Tommy Svindal Larsen,MF,1973-08-11,NOR,26,3,wikipedia
+no_stabaek,,Pétur Marteinsson,DF,1973-07-14,ISL,32,2,wikipedia
+no_stabaek,,Tom Stenvoll,DF,1978-03-27,NOR,52,3,wikipedia
+no_stabaek,,Tommy Stenersen,MF,1976-11-23,NOR,29,1,wikipedia
+no_stromsgodset,,Erland Johnsen,DF,1967-04-05,NOR,,,wikipedia
+no_stromsgodset,,Hans Erik Ødegaard,MF,1974-01-20,NOR,,,wikipedia
+no_tromso,,Knut Borch,GK,1980-01-29,NOR,19,0,wikipedia
+no_tromso,,Morten Kræmer,DF,1967-07-10,NOR,19,0,wikipedia
+no_tromso,,Ole Andreas Nilsen,DF,1976-03-15,NOR,23,1,wikipedia
+no_tromso,,Roar Christensen,MF,1971-04-29,NOR,39,2,wikipedia
+no_tromso,,Robin Berntsen,MF,1970-07-16,NOR,27,2,wikipedia
+no_tromso,,Rune Berger,FW,1978-04-01,NOR,7,2,wikipedia
+no_tromso,,Morten Giæver,MF,1982-05-20,NOR,2,0,wikipedia
+no_tromso,,Jan Egil Brekke,MF,1974-06-14,NOR,20,0,wikipedia
+no_tromso,,Leif Arne Brekke,DF,1977-03-12,NOR,,0,wikipedia
+no_tromso,,Svein Morten Johansen,DF,1971-05-29,NOR,22,1,wikipedia
+no_tromso,,Marko Tuomela,DF,1972-03-03,FIN,18,0,wikipedia
+no_tromso,,Rune Lange,FW,1977-06-24,NOR,24,17,wikipedia
+no_tromso,,Olav Råstad,MF,1979-02-02,NOR,26,2,wikipedia
+no_tromso,,Tryggvi Guðmundsson,FW,1974-07-30,ISL,38,18,wikipedia
+no_tromso,,Thomas Hafstad,DF,1974-03-13,NOR,30,4,wikipedia
+no_tromso,,Thomas Tøllefsen,GK,1973-09-26,NOR,14,0,wikipedia
+no_valerenga,,Pascal Simpson,FW,1971-05-04,SWE,26,6,wikipedia
+no_valerenga,,Hai Ngoc Tran,DF,1975-01-10,NOR,18,0,wikipedia
+no_valerenga,,Tom Henning Hovi,DF,1972-01-15,NOR,49,2,wikipedia
+no_valerenga,,Øyvind Bolthof,GK,1977-03-29,NOR,13,0,wikipedia
+no_valerenga,,Kamal Saaliti,FW,1979-08-02,NOR,2,0,wikipedia
+no_valerenga,,Aki Riihilahti,MF,1976-09-09,FIN,24,2,wikipedia
+no_valerenga,,Pa-Modou Kah,DF,1980-07-30,NOR,24,2,wikipedia
+no_valerenga,,Joachim Walltin,MF,1974-06-25,NOR,,,wikipedia
+no_valerenga,,Mikko Kavén,GK,1975-02-19,FIN,5,0,wikipedia
+no_valerenga,,Bjørn Arild Levernes,MF,1972-04-27,NOR,26,2,wikipedia
+no_valerenga,,Dag Riisnæs,MF,1969-06-20,NOR,,,wikipedia
+no_valerenga,,Jon Eirik Ødegaard,MF,1972-09-29,NOR,21,4,wikipedia
+no_valerenga,,Kent Karlsen,DF,1973-02-17,NOR,10,0,wikipedia
+no_valerenga,,Bjørn Viljugrein,MF,1969-11-24,NOR,25,4,wikipedia
+no_valerenga,,Espen Musæus,FW,1975-10-21,NOR,22,8,wikipedia
+no_viking,,Auðun Helgason,MF,1974-06-18,ISL,34,2,wikipedia
+no_viking,,Lars Gaute Bø,GK,1963-11-20,NOR,34,0,wikipedia
+no_viking,,Odd Arne Espevoll,DF,1976-06-05,NOR,15,0,wikipedia
+no_viking,,Bjørn Berland,FW,1977-04-14,NOR,31,6,wikipedia
+no_viking,,Gunnar Aase,MF,1971-09-29,NOR,18,4,wikipedia
+no_viking,,Frode Eike Hansen,DF,1972-09-04,NOR,26,2,wikipedia
+no_viking,,Morten Berre,FW,1975-08-10,NOR,32,8,wikipedia
+no_viking,,Bjørn Dahl,DF,1978-04-17,NOR,43,1,wikipedia
+no_viking,,Thomas Pereira,DF,1973-06-12,NOR,46,1,wikipedia
+no_viking,,Bjarte Lunde Aarsheim,MF,1975-01-14,NOR,47,2,wikipedia
+no_viking,,Trygve Nygaard,MF,1975-08-19,NOR,57,5,wikipedia
+no_viking,,Ríkharður Daðason,FW,1972-04-26,ISL,34,24,wikipedia
+no_viking,,Tom Sanne,MF,1975-06-28,NOR,44,3,wikipedia

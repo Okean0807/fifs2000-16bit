@@ -1,7 +1,7 @@
 /** Проверка собранной базы: `npm run validate-data`. Выход с кодом 1 при любой ошибке. */
 import { readFileSync, readdirSync } from 'node:fs';
 import {
-  FICTIONAL_LIMIT, FORMATIONS, KIT_CLASH, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, PATTERNS, STAT_KEYS, kitDistance,
+  fictionalLimit, FORMATIONS, KIT_CLASH, MAX_SQUAD, MIN_KEEPERS, MIN_SQUAD, PATTERNS, STAT_KEYS, kitDistance,
 } from './lib-season.mjs';
 
 const DATA = new URL('../public/assets/fifa2000/data/', import.meta.url);
@@ -38,6 +38,10 @@ for (const country of index.countries) {
 for (const team of index.nationalTeams) check(countries.has(team.countryId), `${team.id}: страна`);
 
 for (const league of index.leagues) {
+  if (league.kind !== undefined) {
+    check(league.kind === 'continental_rep' && countries.get(league.countryId)?.confederation === 'UEFA' && league.tier === 1,
+      `${league.id}: расчётная лига — только тир 1 УЕФА`);
+  }
   check(countries.get(league.countryId)?.leagueIds.includes(league.id), `${league.id}: не числится за страной`);
   for (const [rule, step] of [['promotion', -1], ['relegation', 1]]) {
     const { targetLeagueId, regionalTargets = [] } = league[rule];
@@ -84,7 +88,7 @@ for (const [dir, file] of files) {
     check(squad[0]?.position === 'GK' && squad.slice(1, 11).every((p) => p.position !== 'GK'), `${team.id}: стартовый состав`);
     unique(squad.map((p) => p.number), `${team.id}: номера`);
     const invented = squad.filter((p) => p.fictional).length;
-    const limit = dir === 'national' ? 0 : FICTIONAL_LIMIT[leagues.get(leagueId)?.tier] ?? 0;
+    const limit = dir === 'national' ? 0 : fictionalLimit(leagues.get(leagueId));
     check(invented <= limit * squad.length,
       `${team.id}: сгенерированных ${invented} из ${squad.length}, лимит ${limit * 100}%`);
     check(!invented || team.rosterStatus !== 'verified', `${team.id}: verified с выдуманными игроками`);

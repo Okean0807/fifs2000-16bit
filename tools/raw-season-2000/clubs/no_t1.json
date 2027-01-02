@@ -1,0 +1,310 @@
+[
+ {
+  "id": "no_rosenborg",
+  "name": "Rosenborg",
+  "shortName": "RBK",
+  "prestige": 5,
+  "budget": 13750000,
+  "formation": "4-3-3",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "no_molde",
+  "name": "Molde",
+  "shortName": "MOL",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_brann",
+  "name": "Brann",
+  "shortName": "BRA",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_lillestrom",
+  "name": "Lillestrøm",
+  "shortName": "LSK",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_stabaek",
+  "name": "Stabæk",
+  "shortName": "STB",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_tromso",
+  "name": "Tromsø",
+  "shortName": "TIL",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_odd",
+  "name": "Odd Grenland",
+  "shortName": "ODD",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "no_viking",
+  "name": "Viking",
+  "shortName": "VIK",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_bodo",
+  "name": "Bodø/Glimt",
+  "shortName": "BOD",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ },
+ {
+  "id": "no_moss",
+  "name": "Moss",
+  "shortName": "MOS",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#16181e",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "no_valerenga",
+  "name": "Vålerenga",
+  "shortName": "VIF",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#d01828",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_stromsgodset",
+  "name": "Strømsgodset",
+  "shortName": "SIF",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#102a60",
+   "#102a60",
+   "#f4f4f4",
+   "#102a60"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_skeid",
+  "name": "Skeid",
+  "shortName": "SKE",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "no_kongsvinger",
+  "name": "Kongsvinger",
+  "shortName": "KIL",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ }
+]

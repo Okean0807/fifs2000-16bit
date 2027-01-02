@@ -1,0 +1,464 @@
+[
+ {
+  "id": "yu_crvena_zvezda",
+  "name": "Red Star Belgrade",
+  "shortName": "CZV",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_partizan",
+  "name": "Partizan",
+  "shortName": "PAR",
+  "prestige": 4,
+  "budget": 7500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_obilic",
+  "name": "Obilić",
+  "shortName": "OBI",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#f8d000",
+   "#1c50b8",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_rad",
+  "name": "Rad",
+  "shortName": "RAD",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_sutjeska",
+  "name": "Sutjeska Nikšić",
+  "shortName": "SUT",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "yu_cukaricki",
+  "name": "Čukarički",
+  "shortName": "CUK",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#f4f4f4",
+   "#16181e",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "yu_ofk",
+  "name": "OFK Beograd",
+  "shortName": "OFK",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_zeleznik",
+  "name": "Železnik",
+  "shortName": "ZEL",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f8d000",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_zemun",
+  "name": "Zemun",
+  "shortName": "ZEM",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_vojvodina",
+  "name": "Vojvodina",
+  "shortName": "VOJ",
+  "prestige": 3,
+  "budget": 3500000,
+  "formation": "4-4-2",
+  "home": [
+   "halves",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "yu_radnicki_nis",
+  "name": "Radnički Niš",
+  "shortName": "RNI",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#1c50b8",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_buducnost",
+  "name": "Budućnost",
+  "shortName": "BUD",
+  "prestige": 2,
+  "budget": 1500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_radnicki_kg",
+  "name": "Radnički Kragujevac",
+  "shortName": "RKG",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_hajduk_kula",
+  "name": "Hajduk Kula",
+  "shortName": "HKU",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#1c50b8",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ },
+ {
+  "id": "yu_milicionar",
+  "name": "Milicionar",
+  "shortName": "MIL",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_smederevo",
+  "name": "Sartid Smederevo",
+  "shortName": "SAR",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "yu_proleter",
+  "name": "Proleter Zrenjanin",
+  "shortName": "PRO",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#d01828",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_hajduk_bg",
+  "name": "Hajduk Beograd",
+  "shortName": "HBG",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "yu_mogren",
+  "name": "Mogren Budva",
+  "shortName": "MOG",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "yu_spartak_su",
+  "name": "Spartak Subotica",
+  "shortName": "SSU",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ]
+ },
+ {
+  "id": "yu_borac",
+  "name": "Borac Čačak",
+  "shortName": "BOR",
+  "prestige": 1,
+  "budget": 500000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#d01828",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8",
+   "#1c50b8"
+  ]
+ }
+]

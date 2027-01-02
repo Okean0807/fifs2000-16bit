@@ -1,0 +1,68 @@
+[
+ {
+  "id": "wal_barry_town",
+  "name": "Barry Town",
+  "shortName": "BAR",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#1c50b8",
+   "#f8d000"
+  ],
+  "away": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ]
+ },
+ {
+  "id": "wal_inter_cardiff",
+  "name": "Inter Cardiff",
+  "shortName": "ICF",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#16181e",
+   "#1c50b8",
+   "#16181e",
+   "#16181e"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "wal_cwmbran",
+  "name": "Cwmbran Town",
+  "shortName": "CWM",
+  "prestige": 1,
+  "budget": 400000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000",
+   "#f8d000"
+  ]
+ }
+]

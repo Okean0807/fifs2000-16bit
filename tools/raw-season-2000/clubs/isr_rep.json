@@ -1,0 +1,68 @@
+[
+ {
+  "id": "isr_hapoel_haifa",
+  "name": "Hapoel Haifa",
+  "shortName": "HHA",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#d01828",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "isr_maccabi_haifa",
+  "name": "Maccabi Haifa",
+  "shortName": "MHA",
+  "prestige": 3,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#148038",
+   "#148038",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "isr_hapoel_tel_aviv",
+  "name": "Hapoel Tel Aviv",
+  "shortName": "HTA",
+  "prestige": 3,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#d01828",
+   "#d01828",
+   "#f4f4f4",
+   "#d01828"
+  ],
+  "away": [
+   "plain",
+   "#16181e",
+   "#16181e",
+   "#16181e",
+   "#16181e"
+  ]
+ }
+]

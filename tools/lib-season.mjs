@@ -15,6 +15,10 @@ export const MIN_KEEPERS = 2;
  * (`null`) — только исторические игроки.
  */
 export const FICTIONAL_LIMIT = { 1: 0, 2: 0.5, 3: 1 };
+/** Клубы-представители (`continental_rep`) целиком расчётные; остальные лиги — по тиру. */
+export const fictionalLimit = (league) => (league?.kind === 'continental_rep' ? 1 : FICTIONAL_LIMIT[league?.tier] ?? 0);
+/** Малые страны играют слабее высших лиг своего тира. */
+export const strengthTier = (league) => (league?.kind === 'continental_rep' ? 2 : league.tier);
 /** Тот же порог, что `KIT_CLASH` в `src/games/fifa2000/data/kits.ts`. */
 export const KIT_CLASH = 90;
 

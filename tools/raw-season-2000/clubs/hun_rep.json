@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hun_mtk",
+  "name": "MTK Budapest",
+  "shortName": "MTK",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#1c50b8",
+   "#1c50b8",
+   "#f4f4f4",
+   "#1c50b8"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#1c50b8",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hun_ferencvaros",
+  "name": "Ferencváros",
+  "shortName": "FTC",
+  "prestige": 3,
+  "budget": 2000000,
+  "formation": "4-4-2",
+  "home": [
+   "stripes",
+   "#148038",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#148038",
+   "#f4f4f4"
+  ]
+ },
+ {
+  "id": "hun_ujpest",
+  "name": "Újpest",
+  "shortName": "UTE",
+  "prestige": 2,
+  "budget": 900000,
+  "formation": "4-4-2",
+  "home": [
+   "plain",
+   "#6a2c90",
+   "#6a2c90",
+   "#f4f4f4",
+   "#6a2c90"
+  ],
+  "away": [
+   "plain",
+   "#f4f4f4",
+   "#f4f4f4",
+   "#6a2c90",
+   "#f4f4f4"
+  ]
+ }
+]

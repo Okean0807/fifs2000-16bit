@@ -123,6 +123,11 @@ export interface LeagueData {
   name: string;
   tier: Tier;
   regionalGroup?: string;
+  /**
+   * `continental_rep` — не полный чемпионат, а клубы-представители страны в еврокубках 1999/2000.
+   * Их составы могут быть целиком сгенерированы.
+   */
+  kind?: 'continental_rep';
   teamCount: number;
   promotion: PromotionRule;
   relegation: PromotionRule;
